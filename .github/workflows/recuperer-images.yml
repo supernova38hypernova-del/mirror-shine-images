@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       plan:
-        description: "plan base64 : chemin|url_page|taille par ligne"
+        description: "plan base64 : chemin|url_page|taille par ligne (url_page = - pour supprimer)"
         required: true
 permissions:
   contents: write
@@ -21,6 +21,7 @@ jobs:
           printf '%s' "$PLAN" | base64 -d > /tmp/plan.txt
           while IFS='|' read -r path page size; do
             [ -z "$path" ] && continue
+            if [ "$page" = "-" ]; then rm -f "$path"; echo "supprime $path"; continue; fi
             mkdir -p "$(dirname "$path")"
             html=$(curl -fsSL -A "$UA" --retry 4 --retry-delay 3 "$page")
             signed=$(printf '%s' "$html" | grep -oE 'https://tmpfiles\.org/dl/[^"]+' | sort -u | head -1 || true)
@@ -35,6 +36,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add captures personnages batiments autres
+          git add -A captures personnages batiments autres
           git commit -m "Ajout des captures du jeu et des planches de rendu"
           git push
