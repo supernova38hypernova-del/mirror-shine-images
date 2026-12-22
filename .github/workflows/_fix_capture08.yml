@@ -1,0 +1,33 @@
+name: fix-capture-08
+on:
+  push:
+    paths:
+      - '.github/workflows/_fix_capture08.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Remplacer 08 par la capture corrigee
+        shell: bash
+        run: |
+          set -euo pipefail
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+          curl -fsSL --retry 4 --retry-delay 3 -A "$UA" -H "Accept: image/png,image/*;q=0.8,*/*;q=0.5" -H "Referer: https://qu.ax/" -o /tmp/08.png "https://qu.ax/x/GKbQ7.png"
+          sig=$(head -c 4 /tmp/08.png | od -An -c | tr -d ' \n')
+          if [ "$sig" != "211PNG" ]; then echo "PAS UN PNG"; exit 1; fi
+          sz=$(stat -c %s /tmp/08.png)
+          if [ "$sz" != "1344321" ]; then echo "taille inattendue : $sz"; exit 1; fi
+          sha=$(sha256sum /tmp/08.png | cut -d' ' -f1)
+          if [ "$sha" != "6d88da13844292171e6d3576527ec3057015f91ae7a52ff81b2222c94cfe0321" ]; then echo "sha inattendu : $sha"; exit 1; fi
+          cp /tmp/08.png captures-v2/08_rue_achat_pancarte_coussin.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add captures-v2/08_rue_achat_pancarte_coussin.png
+          git commit -m "captures-v2 : capture 08 corrigee (passant retire de devant la camera)"
+          git push origin HEAD:main
