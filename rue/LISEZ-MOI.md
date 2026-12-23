@@ -1,13 +1,12 @@
 # Rendus — décors de rue (MIRROR SHINE)
 
-Cette branche `rue/rendus` doit recevoir 4 planches PNG (1280×720 par vue, planches composées) :
+Cette branche `rue/rendus` contient les 4 planches PNG publiées (vues 1280×720, planches composées) :
 
-- `rue/rue_avant_apres_bout_ouest.png` — depuis la rue vers le bout ouest : sans / avec les modules.
-- `rue/rue_avant_apres_bout_est.png` — depuis la rue vers le bout est : sans / avec les modules.
-- `rue/rue_bouts_perspectives.png` — planche 2 × 2 : vues plongeantes, devanture « VINS & LIQUEURS », carrefour est.
-- `rue/rue_planche_textures.png` — planche des textures (diffuse / rugosité / normale : pierre, pavés, bois) et des décors peints.
+- `rue/rue_avant_apres_bout_cafe.png` — depuis la rue vers le bout **est, côté café n° 16** (x = +12) : sans / avec les modules.
+- `rue/rue_avant_apres_bout_boulangerie.png` — depuis la rue vers le bout **ouest, côté boulangerie n° 12** (x = −12) : sans / avec les modules.
+- `rue/rue_bouts_perspectives.png` — planche 2 × 2 : vues plongeantes des deux bouts, devanture « VINS & LIQUEURS », carrefour ouest.
+- `rue/rue_planche_textures.png` — planche des textures (diffuse / rugosité / normale : pierre, pavés, bois, zinc) et des décors peints.
 
-URLs brutes une fois poussées :
-`https://raw.githubusercontent.com/supernova38hypernova-del/mirror-shine-images/rue/rendus/rue/<fichier>.png`
+URLs brutes une fois poussées : `https://raw.githubusercontent.com/supernova38hypernova-del/mirror-shine-images/rue/rendus/rue/<fichier>.png`
 
-Elles sont prêtes dans l'espace de travail (chat « décors de rue ») ; le transfert attend un jeton GitHub (`GH_TOKEN`) dans les secrets du projet. Détails, placements et contrôles : dépôt `mirror-shine-models`, branche `rue/decors-rue`, fichier `rue/README.md`.
+Sources, GLB, textures et contrôles : dépôt privé `mirror-shine-models`, branche `rue/decors-rue`, fichier `rue/README.md`.
