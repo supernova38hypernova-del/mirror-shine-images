@@ -1,0 +1,32 @@
+name: h24-p12-images
+on:
+  push:
+    paths:
+      - '.github/workflows/h24-p12-images.yml'
+permissions:
+  contents: write
+jobs:
+  pousser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Telecharger et verifier l'archive
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/img.tgz "https://tmpfiles.org/dl/1798058978.89b0f90333024b05/w5AemBeigfQe/img_p12.tgz"
+          echo "804380ccb7b776941851956a20871d3c8efabde02cc5ce1ba9eb6a17b008294e  /tmp/img.tgz" | sha256sum -c -
+          mkdir -p /tmp/img && tar -xzf /tmp/img.tgz -C /tmp/img
+      - name: Appliquer et pousser
+        run: |
+          set -euo pipefail
+          cp -a /tmp/img/captures-jeu/. captures-jeu/
+          git config user.name "h24-agent"
+          git config user.email "h24-agent@users.noreply.github.com"
+          git add -A captures-jeu
+          git commit -m "Passe 12 : captures avant/apres (8+8 PNG) + README"
+          git rm -q .github/workflows/h24-p12-images.yml
+          git commit -m "Passe 12 : retrait du workflow temporaire"
+          git push origin HEAD:main
