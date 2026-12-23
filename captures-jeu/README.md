@@ -2,10 +2,23 @@
 
 Captures 1280×720 rendues par le jeu Godot 4.8 (`--rendering-driver opengl3` sous Xvfb + llvmpipe), sans retouche. Dossier par passe :
 
+- `passe12/` — **passe 12** : papier peint de l'échoppe (UV planaires, plus d'étirement), carte normale du grand magasin, vrais miroirs temps réel (échoppe, boutique, grand magasin), ombres portées en cube sur les meubles au sol — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe11/` — **passe 11** : finitions de look (ciel raccordé à la brume, papier peint à motif de l'échoppe, grand magasin habillé — verres transparents, bois, laiton, tapis —, ombres portées, ambiance d'intérieur) et H24-14 — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe10/` — **passe 10** : noms flottants retirés, lookdev chaud — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe9/` — **passe 9** : contrôle à l'œil (12 images) + `README.md`.
 - Passe 8 : 6 images à la racine (tableau en bas de page).
+
+## Passe 12 — résumé (détail : `passe12/README.md`)
+
+| Plan | Avant → Après |
+|---|---|
+| `01_rue` … `04_boniment` | inchangés (rue non retouchée) |
+| `05_echoppe` | papier peint étiré en biais près de la porte, aucune ombre → papier peint à la même échelle partout (UV planaires 0,55 tour/m), ombres portées sur le parquet, miroir laiton vieilli avec reflet temps réel |
+| `06_etabli` | inchangé |
+| `07_boutique` | miroir doré en verre gris uni, plafonnier sans ombre → miroir avec reflet temps réel, ombres du comptoir, du présentoir et des clientes sur le parquet |
+| `08_grand_magasin` | niche sans reflet, papier peint lisse, aucune ombre → miroir doré avec reflet temps réel, papier peint à carte normale, ombres des colonnes et des meubles |
+
+FPS des miroirs (llvmpipe, 1280×720) : échoppe 2 213 → 2 572 ms/image (+16 %), grand magasin 3 797 → 4 824 ms/image (+27 %), coupé hors champ. Suites : 415 / 174 / 126 / 213 / 11 / 38 / 47 / 103 / 100 / 1638 / 16 / 37 / 32 OK ; `probe_p4` 15/15, `probe_rue` 56 surfaces, `probe_p11` 29 OK, `probe_p12` 60 OK.
 
 ## Passe 11 — résumé (détail : `passe11/README.md`)
 
