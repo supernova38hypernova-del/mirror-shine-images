@@ -35,14 +35,18 @@ jobs:
           91c9721ca727da2ed7debb11d7cb05e22557c5e70ea17eaa098ac340e3881944 18_fin_ecran.png https://tmpfiles.org/dl/wFAU4p71hdSq/18_fin_ecran.png
           EOF
           python3 - <<'PY'
-          import hashlib, subprocess
+          import hashlib, re, subprocess
+          UA = 'Mozilla/5.0 (X11; Linux x86_64)'
           n_ok = 0
           for line in open('/tmp/manifest.txt'):
               if not line.strip():
                   continue
               h, name, url = line.split()
+              page = subprocess.run(['curl', '-fsSL', '--retry', '4', '--retry-delay', '2', '-A', UA, url], capture_output=True, check=True).stdout
+              m = re.search(rb'href="(https://tmpfiles\.org/dl/[^"]+)"', page)
+              assert m, 'lien direct introuvable: ' + name
               dst = 'persos-integres/' + name
-              subprocess.run(['curl', '-fsSL', '--retry', '4', '--retry-delay', '2', '-o', dst, url], check=True)
+              subprocess.run(['curl', '-fsSL', '--retry', '4', '--retry-delay', '2', '-A', UA, '-o', dst, m.group(1).decode()], check=True)
               data = open(dst, 'rb').read()
               assert data[:8] == b'\x89PNG\r\n\x1a\n', name
               assert hashlib.sha256(data).hexdigest() == h, name
