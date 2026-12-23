@@ -17,7 +17,10 @@ jobs:
       - name: Telecharger et verifier
         run: |
           set -e
-          curl -sSL -o /tmp/img.tgz https://tmpfiles.org/dl/waAcm26M6UHz/img_p13.tgz
+          PAGE=$(curl -sSL https://tmpfiles.org/waAcm26M6UHz/img_p13.tgz)
+          URL=$(printf '%s' "$PAGE" | grep -o 'https://tmpfiles.org/dl/[^"]*img_p13.tgz' | head -1)
+          echo "url=$URL"
+          curl -sSL -o /tmp/img.tgz "$URL"
           echo "8e6500910512d5660013a54f76bdb3f443edee78a3ec1efc6277f79cd9087298  /tmp/img.tgz" | sha256sum -c -
           mkdir -p /tmp/img && tar xzf /tmp/img.tgz -C /tmp/img
           cp -a /tmp/img/captures-jeu/. captures-jeu/
