@@ -2,11 +2,24 @@
 
 Captures 1280×720 rendues par le jeu Godot 4.8 (`--rendering-driver opengl3` sous Xvfb + llvmpipe), sans retouche. Dossier par passe :
 
+- `passe13/` — **passe 13** : miroirs plus nets (480×270, netteté 0,35, sans MSAA), ombres cube allégées (une lampe à ombre par salle, fausses ombres douces des lustres), verre transparent en boutique, stock de 3 à 5 articles par présentoir, meubles M3 des paliers 2–3 — `avant/` (09, 10) et `apres/` (05, 07, 08, 09, 10) + `README.md`.
 - `passe12/` — **passe 12** : papier peint de l'échoppe (UV planaires, plus d'étirement), carte normale du grand magasin, vrais miroirs temps réel (échoppe, boutique, grand magasin), ombres portées en cube sur les meubles au sol — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe11/` — **passe 11** : finitions de look (ciel raccordé à la brume, papier peint à motif de l'échoppe, grand magasin habillé — verres transparents, bois, laiton, tapis —, ombres portées, ambiance d'intérieur) et H24-14 — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe10/` — **passe 10** : noms flottants retirés, lookdev chaud — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe9/` — **passe 9** : contrôle à l'œil (12 images) + `README.md`.
 - Passe 8 : 6 images à la racine (tableau en bas de page).
+
+## Passe 13 — résumé (détail : `passe13/README.md`)
+
+| Plan | Avant → Après |
+|---|---|
+| `05_echoppe` | ombre polygonale sombre au sol, reflet flou → ombre polygonale disparue (coque sans ombre cube), reflet 480×270 + netteté 0,35 |
+| `07_boutique` | verre des vitrines murales opaque → verre transparent (chaussures visibles), article sur les présentoirs, reflet plus net, ombre douce sous le lustre |
+| `08_grand_magasin` | 3 plafonniers à ombre → 1 plafonnier à ombre + ombres douces des 3 lustres, reflet plus net |
+| `09_boutique_m3` | coin est vide → `mur_chaussures`, `chauffeuse`, `presse_a_cirer` (rejoué avec `--sans-m3` pour l'avant) |
+| `10_grand_magasin_m3` | coin nord-est près de la caisse 14 vide → `mur_chaussures`, `banquette`, `chauffeuse` (avant `--sans-m3`) |
+
+Miroirs 480×270 + netteté 0,35 sans MSAA ; 1 lumière à ombre par salle ; fausses ombres douces des lustres ; verre transparent en boutique ; stock 3–5 par présentoir ; meubles M3 ; audio ; souris libre. Mesure A/B llvmpipe (médianes) : échoppe 784 → 762 ms/image (−22 ms, bruit), grand magasin 2 131 → 1 030 ms/image (−1 101 ms, −52 %). Suites : 415 / 174 / 126 / 213 / 11 / 38 / 47 / 105 / 102 / 1335 / 16 / 37 / 32 OK ; `probe_p4` 15/15, `probe_rue` 56 surfaces, `probe_p11` 29 OK, `probe_p12` 62 OK, `probe_p6_room` OK, `probe_p13` 132 OK.
 
 ## Passe 12 — résumé (détail : `passe12/README.md`)
 
