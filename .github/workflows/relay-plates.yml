@@ -8,25 +8,60 @@ permissions:
 jobs:
   relay:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Recuperer les planches et les committer
+      - name: Telecharger les PNG et les committer
         env:
-          BIN: 'pp-test-1797985014'
-          DEST: 'perso-passants/_relay_test'
+          MANIFEST: |
+            perso-passants/_relay_test/probe.png https://tmpfiles.org/wBAw48UyQVNQ/probe.png
         run: |
-          set -euo pipefail
-          curl -fsSL -A 'Mozilla/5.0' -o /tmp/bin.zip "https://filebin.net/archive/${BIN}/zip"
-          rm -rf /tmp/in && mkdir -p /tmp/in && unzip -q /tmp/bin.zip -d /tmp/in
-          find /tmp/in -type f -name '*.png' -print
-          mkdir -p "${DEST}"
-          find /tmp/in -type f -name '*.png' -exec cp {} "${DEST}/" \;
-          ls -la "${DEST}"
+          python3 - <<'PY'
+          import os, re, subprocess, sys, time, urllib.request
+          manifest = [l.split() for l in os.environ['MANIFEST'].strip().splitlines() if l.strip()]
+          ok = 0
+          for dest, page in manifest:
+              html = None
+              for attempt in range(5):
+                  try:
+                      req = urllib.request.Request(page, headers={'User-Agent': 'Mozilla/5.0'})
+                      html = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace')
+                      break
+                  except Exception as e:
+                      print('retry page', page, e)
+                      time.sleep(6)
+              if not html:
+                  print('PAGE KO', page)
+                  sys.exit(1)
+              m = re.search(r'https://tmpfiles\.org/dl/[^"\']+', html)
+              if not m:
+                  print('NO LINK', page)
+                  sys.exit(1)
+              link = m.group(0)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              rc = 1
+              for attempt in range(4):
+                  rc = subprocess.run(['curl', '-sSL', '-m', '240', '-o', dest, link]).returncode
+                  if rc == 0 and os.path.exists(dest):
+                      with open(dest, 'rb') as f:
+                          sig = f.read(8)
+                      if sig == b'\x89PNG\r\n\x1a\n' and os.path.getsize(dest) > 50:
+                          break
+                  time.sleep(5)
+              with open(dest, 'rb') as f:
+                  sig = f.read(8)
+              sz = os.path.getsize(dest) if os.path.exists(dest) else 0
+              good = sig == b'\x89PNG\r\n\x1a\n' and sz > 50
+              print(dest, sz, 'OK' if good else 'BAD')
+              if not good:
+                  sys.exit(1)
+              ok += 1
+          print('downloaded', ok, 'of', len(manifest))
+          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add "${DEST}"
-          git commit -m 'relais planches perso-passants (test)'
+          git add perso-passants/_relay_test
+          git commit -m 'relais planches perso-passants (essai technique)'
           git push
       - name: Retirer le workflow temporaire
         run: |
