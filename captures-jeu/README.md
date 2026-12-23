@@ -2,9 +2,25 @@
 
 Captures 1280×720 rendues par le jeu Godot 4.8 (`--rendering-driver opengl3` sous Xvfb + llvmpipe), sans retouche. Dossier par passe :
 
+- `passe11/` — **passe 11** : finitions de look (ciel raccordé à la brume, papier peint à motif de l'échoppe, grand magasin habillé — verres transparents, bois, laiton, tapis —, ombres portées, ambiance d'intérieur) et H24-14 — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe10/` — **passe 10** : noms flottants retirés, lookdev chaud — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe9/` — **passe 9** : contrôle à l'œil (12 images) + `README.md`.
 - Passe 8 : 6 images à la racine (tableau en bas de page).
+
+## Passe 11 — résumé (détail : `passe11/README.md`)
+
+| Plan | Avant → Après |
+|---|---|
+| `01_rue` | ciel bleu pâle, horizon blanc → ciel assombri gris-bleu et or, raccordé au brouillard `#e0c8a2`, soleil plus net |
+| `02_cireur` | lumière douce → ombres portées plus nettes sur les pavés, lumière ambrée |
+| `03_rue_hud` | rue + HUD, sans nom flottant → idem, fond de rue réchauffé, ombres lisibles |
+| `04_boniment` | bulle 3D « LA FLEURISTE / « Allez, d'accord… » », horizon clair → fond de rue assombri, raccordé à la brume |
+| `05_echoppe` | mur sauge uni, parquet terne, pas d'ombre → papier peint 1880–1900 (rayures, rosaces, losanges, filets or) + carte normale, plancher ambré, ombres sous la table et le cireur |
+| `06_etabli` | établi 3D → inchangé (l'établi garde l'ambiance extérieure) |
+| `07_boutique` | salle laiteuse, plafonnier sans ombre → ambiance d'intérieur, plafonnier à ombre, vert et or, acajou, marbre, tapis |
+| `08_grand_magasin` | présentoirs opaques blanc-cassé, tout clair → verres transparents (chaussures et boîtes visibles), fonds de rayons bronze, papiers et bois teintés, laiton et or, tapis rouge, 3 plafonniers à ombre |
+
+Changements : grand magasin habillé en code (`interieurs.gd _habiller_grand_magasin`), ciel `rue_ciel_panorama_p11.png` + brume qui teint le ciel (0,22), papier peint `rue_papier_echoppe(.png/_n.png)`, ombres portées (plafonniers du grand magasin et de la boutique, lampe du plafond de l'échoppe), ambiance d'intérieur `Interieurs.env_interieur()` (salle seulement), rue nettoyée hors |x| = 12 (H24-14 : 62 → 56 nœuds). Suites : 415 / 174 / 126 / 11 / 38 / 47 / 16 / 37 / 32 / 103 / 100 / 213 / 1638 OK, `probe_p11` 29 OK.
 
 ## Passe 10 — résumé (détail : `passe10/README.md`)
 
