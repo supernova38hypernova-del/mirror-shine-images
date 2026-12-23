@@ -1,0 +1,83 @@
+name: publish-persos-integres
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-persos-integres.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Telecharger les 18 PNG et les committer
+        env:
+          MANIFEST: |
+            persos-integres/01_rue_depart.png https://tmpfiles.org/wbAW4vWBK9b0/01_rue_depart.png
+            persos-integres/02_rue_client.png https://tmpfiles.org/wxAW4iWtKTaj/02_rue_client.png
+            persos-integres/03_rue_ensemble.png https://tmpfiles.org/wAAJ4yWMKH3y/03_rue_ensemble.png
+            persos-integres/04_rue_boniment.png https://tmpfiles.org/wdAY4NWhK3uU/04_rue_boniment.png
+            persos-integres/05_rue_boniment_reponse.png https://tmpfiles.org/weA44BWhK69C/05_rue_boniment_reponse.png
+            persos-integres/06_rue_marche.png https://tmpfiles.org/weAP4zWQKqQm/06_rue_marche.png
+            persos-integres/07_rue_a_louer_300.png https://tmpfiles.org/w4A44rW4KwiK/07_rue_a_louer_300.png
+            persos-integres/08_rue_achat_pancarte_coussin.png https://tmpfiles.org/wfA34YWwKgFe/08_rue_achat_pancarte_coussin.png
+            persos-integres/09_panneau_ameliorations.png https://tmpfiles.org/wFAI4kWmKaDr/09_panneau_ameliorations.png
+            persos-integres/10_etabli_poncage.png https://tmpfiles.org/wWAH4hWlKZS1/10_etabli_poncage.png
+            persos-integres/11_etabli_lissage.png https://tmpfiles.org/wTAE4VWZKpCV/11_etabli_lissage.png
+            persos-integres/12_etabli_mallette_lustrage.png https://tmpfiles.org/w9Av4gWbK9Bi/12_etabli_mallette_lustrage.png
+            persos-integres/13_etabli_paiement.png https://tmpfiles.org/wpA44GWOKMsK/13_etabli_paiement.png
+            persos-integres/14_rue_facade_boulangerie.png https://tmpfiles.org/wtAf4gWiK2hK/14_rue_facade_boulangerie.png
+            persos-integres/15_rue_facade_mirror_shine.png https://tmpfiles.org/wrAm4PWFKLka/15_rue_facade_mirror_shine.png
+            persos-integres/16_rue_vers_est.png https://tmpfiles.org/wDAQ43W9K6mp/16_rue_vers_est.png
+            persos-integres/17_jour_de_paie.png https://tmpfiles.org/wuAQ4jWcK4P6/17_jour_de_paie.png
+            persos-integres/18_fin_ecran.png https://tmpfiles.org/wKAF4iWaKmET/18_fin_ecran.png
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, sys, time, urllib.request
+          manifest = [l.split() for l in os.environ["MANIFEST"].strip().splitlines() if l.strip()]
+          ok = 0
+          for dest, page in manifest:
+              html = None
+              for attempt in range(5):
+                  try:
+                      req = urllib.request.Request(page, headers={"User-Agent": "Mozilla/5.0"})
+                      html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+                      break
+                  except Exception as e:
+                      print("retry page", page, e)
+                      time.sleep(6)
+              if not html:
+                  print("PAGE KO", page)
+                  sys.exit(1)
+              m = re.search("https://tmpfiles[.]org/dl/[^\"']+", html)
+              if not m:
+                  print("NO LINK", page)
+                  sys.exit(1)
+              link = m.group(0)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              rc = 1
+              for attempt in range(4):
+                  rc = subprocess.run(["curl", "-sSL", "-m", "240", "-o", dest, link]).returncode
+                  if rc == 0 and os.path.exists(dest):
+                      with open(dest, "rb") as f:
+                          sig = f.read(8)
+                      if sig == b"\x89PNG\r\n\x1a\n" and os.path.getsize(dest) > 50000:
+                          break
+                  time.sleep(5)
+              with open(dest, "rb") as f:
+                  sig = f.read(8)
+              sz = os.path.getsize(dest) if os.path.exists(dest) else 0
+              good = sig == b"\x89PNG\r\n\x1a\n" and sz > 50000
+              print(dest, sz, "OK" if good else "BAD")
+              if not good:
+                  sys.exit(1)
+              ok += 1
+          print("downloaded", ok, "of", len(manifest))
+          PY
+          test "$(ls persos-integres/*.png | wc -l)" = 18
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add persos-integres
+          git commit -m "Ajoute persos-integres/ : 18 captures 1280x720 avec les personnages v2 integres"
+          git push
