@@ -1,0 +1,30 @@
+name: publish-echoppe-images
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-echoppe-images.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Telecharger les planches
+        run: |
+          set -e
+          PAGE=$(curl -sSL -m 60 "https://tmpfiles.org/woA04BQMUsRP/images.zip")
+          URL=$(echo "$PAGE" | grep -o 'https://tmpfiles.org/dl/[^"]*' | head -1)
+          echo "URL=$URL"
+          curl -sSL -m 240 -o /tmp/images.zip "$URL"
+          ls -la /tmp/images.zip
+          unzip -q -o /tmp/images.zip -d .
+          ls -la mobilier | head -20
+      - name: Commit et push
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mobilier
+          git commit -m "mobilier: echoppe - interieur, mobilier, cirage, finitions et vitrines vues de l'interieur (5 planches PNG)"
+          git push
