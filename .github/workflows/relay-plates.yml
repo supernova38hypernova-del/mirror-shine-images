@@ -1,0 +1,37 @@
+name: relay-plates
+on:
+  push:
+    paths:
+      - '.github/workflows/relay-plates.yml'
+permissions:
+  contents: write
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperer les planches et les committer
+        env:
+          BIN: 'pp-test-1797985014'
+          DEST: 'perso-passants/_relay_test'
+        run: |
+          set -euo pipefail
+          curl -fsSL -A 'Mozilla/5.0' -o /tmp/bin.zip "https://filebin.net/archive/${BIN}/zip"
+          rm -rf /tmp/in && mkdir -p /tmp/in && unzip -q /tmp/bin.zip -d /tmp/in
+          find /tmp/in -type f -name '*.png' -print
+          mkdir -p "${DEST}"
+          find /tmp/in -type f -name '*.png' -exec cp {} "${DEST}/" \;
+          ls -la "${DEST}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "${DEST}"
+          git commit -m 'relais planches perso-passants (test)'
+          git push
+      - name: Retirer le workflow temporaire
+        run: |
+          set -euo pipefail
+          git pull --rebase -q
+          git rm -q .github/workflows/relay-plates.yml
+          git commit -q -m 'retrait du workflow temporaire de relais'
+          git push
