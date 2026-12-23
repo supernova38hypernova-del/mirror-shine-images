@@ -1,0 +1,86 @@
+name: publish-perso-cireur
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-perso-cireur.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Telecharger les PNG et les committer
+        env:
+          MANIFEST: |
+            perso-cireur/planches/equipe.png https://tmpfiles.org/wtA34UUggvO8/equipe.png
+            perso-cireur/planches/leon.png https://tmpfiles.org/wrAP4GUqgGCr/leon.png
+            perso-cireur/planches/louis.png https://tmpfiles.org/wMAO4WUMgV24/louis.png
+            perso-cireur/planches/marius.png https://tmpfiles.org/wUAd47UAgdsE/marius.png
+            perso-cireur/planches/rose.png https://tmpfiles.org/wfA14aUjg1hB/rose.png
+            perso-cireur/renders/louis_face.png https://tmpfiles.org/wVA34DUDgBkb/louis_face.png
+            perso-cireur/renders/louis_tq.png https://tmpfiles.org/w6AB4kU4gc4L/louis_tq.png
+            perso-cireur/renders/louis_profil.png https://tmpfiles.org/w4Ab4oUzgUmp/louis_profil.png
+            perso-cireur/renders/louis_detail.png https://tmpfiles.org/wQAn4xUZgUqZ/louis_detail.png
+            perso-cireur/renders/marius_face.png https://tmpfiles.org/wvAJ4LUXg5Ns/marius_face.png
+            perso-cireur/renders/marius_tq.png https://tmpfiles.org/wDA64qUCgq8g/marius_tq.png
+            perso-cireur/renders/marius_profil.png https://tmpfiles.org/wgAD4JUv68AC/marius_profil.png
+            perso-cireur/renders/marius_detail.png https://tmpfiles.org/wAAw4bU76hel/marius_detail.png
+            perso-cireur/renders/leon_face.png https://tmpfiles.org/wrA44RUQ6Fg9/leon_face.png
+            perso-cireur/renders/leon_tq.png https://tmpfiles.org/wgAQ4jUs6wKr/leon_tq.png
+            perso-cireur/renders/leon_profil.png https://tmpfiles.org/wTAY4pUH62cP/leon_profil.png
+            perso-cireur/renders/leon_detail.png https://tmpfiles.org/wsAh4oUC6qMq/leon_detail.png
+            perso-cireur/renders/rose_face.png https://tmpfiles.org/wtAq4yUQ6TVT/rose_face.png
+            perso-cireur/renders/rose_tq.png https://tmpfiles.org/wyAF4rU463L7/rose_tq.png
+            perso-cireur/renders/rose_profil.png https://tmpfiles.org/wuAq4XUH6Ydc/rose_profil.png
+            perso-cireur/renders/rose_detail.png https://tmpfiles.org/wyAZ4bUV6Eo6/rose_detail.png
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, sys, time, urllib.request
+          manifest = [l.split() for l in os.environ["MANIFEST"].strip().splitlines() if l.strip()]
+          ok = 0
+          for dest, page in manifest:
+              html = None
+              for attempt in range(5):
+                  try:
+                      req = urllib.request.Request(page, headers={"User-Agent": "Mozilla/5.0"})
+                      html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+                      break
+                  except Exception as e:
+                      print("retry page", page, e)
+                      time.sleep(6)
+              if not html:
+                  print("PAGE KO", page)
+                  sys.exit(1)
+              m = re.search(r'https://tmpfiles\.org/dl/[^"\']+', html)
+              if not m:
+                  print("NO LINK", page)
+                  sys.exit(1)
+              link = m.group(0)
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              rc = 1
+              for attempt in range(4):
+                  rc = subprocess.run(["curl", "-sSL", "-m", "240", "-o", dest, link]).returncode
+                  if rc == 0 and os.path.exists(dest):
+                      with open(dest, "rb") as f:
+                          sig = f.read(8)
+                      if sig == b"\x89PNG\r\n\x1a\n" and os.path.getsize(dest) > 50000:
+                          break
+                  time.sleep(5)
+              with open(dest, "rb") as f:
+                  sig = f.read(8)
+              sz = os.path.getsize(dest) if os.path.exists(dest) else 0
+              good = sig == b"\x89PNG\r\n\x1a\n" and sz > 50000
+              print(dest, sz, "OK" if good else "BAD")
+              if not good:
+                  sys.exit(1)
+              ok += 1
+          print("downloaded", ok, "of", len(manifest))
+          PY
+          test -f perso-cireur/planches/equipe.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add perso-cireur
+          git commit -m "art: add perso-cireur boards and renders (MIRROR SHINE)"
+          git push
