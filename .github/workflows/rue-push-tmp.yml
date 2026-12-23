@@ -21,7 +21,7 @@ jobs:
       - name: Telecharger et verifier sha256
         run: |
           set -euo pipefail
-          mkdir -p /tmp/dl/rue
+          mkdir -p /tmp/dl
           cat > /tmp/manifest.txt <<'MANIFEST'
           059ceb99903224e6e1699df1cf262ab4e5bfc748531f781e2d3946b6dc41eae9 1920768 rue/rendus/rue_avant_apres_bout_boulangerie.png https://tmpfiles.org/dl/1798021844.9ca9473b352e3671/wIAg4398pwvu/rue_avant_apres_bout_boulangerie.png
           cd7f1b8f73c8d15c154314103de8dd0d84f7d40bb716a9f6f4767bf823922640 1956488 rue/rendus/rue_avant_apres_bout_cafe.png https://tmpfiles.org/dl/1798021845.c8a6a8c393f0ef5d/w3AD4L9bp6YJ/rue_avant_apres_bout_cafe.png
@@ -30,6 +30,7 @@ jobs:
           MANIFEST
           n=0
           while read -r sha size path url; do
+            mkdir -p "/tmp/dl/$(dirname "$path")"
             curl -fsSL --retry 5 --retry-delay 3 -o "/tmp/dl/$path" "$url"
             echo "$sha  /tmp/dl/$path" | sha256sum -c -
             got=$(stat -c %s "/tmp/dl/$path")
@@ -43,7 +44,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p rue
-          cp /tmp/dl/rue/*.png rue/
+          cp /tmp/dl/rue/rendus/*.png rue/
           git add -A -- rue
           git commit -m "rue: 4 planches PNG (avant/apres cafe et boulangerie, perspectives, textures)"
           git push origin HEAD:rue/rendus
