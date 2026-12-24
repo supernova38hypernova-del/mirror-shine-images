@@ -437,3 +437,118 @@ body { background: var(--parchemin); }
 .plaque .sur-titre, .plaque .sur-titre--or, .plaque--bois .sur-titre, .plaque--nuit .sur-titre { color: var(--or-clair) !important; }
 .medaillon, .banc .medaillon, [data-theme="sombre"] .medaillon, [data-theme="sombre"] .banc .medaillon { background: var(--surface-3) !important; color: var(--texte) !important; border: 1px solid var(--trait-or) !important; box-shadow: none !important; }
 .bois-cadre .plaque .sur-titre, .bois-cadre .plaque .sur-titre--or, .plaque .sur-titre, .plaque .sur-titre--or { color: var(--or-clair) !important; }
+
+/* 13. Invites d'action sur la scène : plus de plaque pleine largeur — touche en cartouche + libellé à halo */
+/* 01 HUD de la rue */
+.coin-bg .etiquette,
+.coin-bg .etiquette--client,
+.coin-bg .etiquette--passant,
+.coin-bg .etiquette--neutre {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: .48rem;
+  align-items: center;
+  width: fit-content;
+  font-family: var(--police-chapeau) !important;
+  font-style: normal;
+  font-weight: 400;
+  font-size: .84rem;
+  letter-spacing: .005em;
+  line-height: 1.2;
+  color: var(--texte) !important;
+  text-shadow:
+    0 0 .16rem var(--parchemin, #F4EFE6),
+    .06rem 0 0 var(--parchemin, #F4EFE6), -.06rem 0 0 var(--parchemin, #F4EFE6),
+    0 .06rem 0 var(--parchemin, #F4EFE6), 0 -.06rem 0 var(--parchemin, #F4EFE6),
+    .05rem .05rem 0 var(--parchemin, #F4EFE6), -.05rem .05rem 0 var(--parchemin, #F4EFE6),
+    .05rem -.05rem 0 var(--parchemin, #F4EFE6), -.05rem -.05rem 0 var(--parchemin, #F4EFE6),
+    0 .12rem .28rem rgba(24, 16, 9, .55) !important;
+}
+.coin-bg .etiquette--client { color: var(--accent) !important; }
+.coin-bg .etiquette--passant { color: var(--vert) !important; }
+.coin-bg .etiquette--neutre { color: var(--texte) !important; }
+[data-theme="sombre"] .coin-bg .etiquette--client { color: var(--carmin-vif) !important; }
+[data-theme="sombre"] .coin-bg .etiquette--passant { color: var(--vert-clair) !important; }
+[data-theme="sombre"] .coin-bg .etiquette--neutre { color: #F3EAD7 !important; }
+.coin-bg .etiquette .touche,
+.coin-bg .etiquette .touche--claire {
+  background: var(--surface) !important;
+  background-image: none !important;
+  color: var(--texte) !important;
+  border: 1px solid var(--or-nuit) !important;
+  border-bottom-width: 2px !important;
+  border-radius: var(--rayon-petit) !important;
+  min-width: 1.46rem; height: 1.46rem; padding: 0 .26rem;
+  font-size: .64rem; font-weight: 700;
+  box-shadow: 0 1px 2px rgba(24, 16, 9, .5), 0 0 0 1px rgba(251, 248, 241, .72) !important;
+  text-shadow: none !important;
+}
+[data-theme="sombre"] .coin-bg .etiquette .touche,
+[data-theme="sombre"] .coin-bg .etiquette .touche--claire {
+  background: #2A2319 !important;
+  color: var(--or-clair) !important;
+  border-color: var(--or) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .65), 0 0 0 1px rgba(195, 160, 102, .4) !important;
+}
+/* état actif de l'invite (cliente à prendre en charge) : touche carmin plein, lettre ivoire */
+.coin-bg .etiquette--client .touche,
+.coin-bg .etiquette--client .touche--claire,
+[data-theme="sombre"] .coin-bg .etiquette--client .touche,
+[data-theme="sombre"] .coin-bg .etiquette--client .touche--claire {
+  background: var(--accent) !important;
+  color: var(--accent-texte) !important;
+  border-color: var(--accent-appui) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .5), 0 0 0 1px rgba(251, 248, 241, .55) !important;
+}
+/* 05 Comptoir : repères posés sur l'aperçu, sans plaque */
+.reperes .repere {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: .52rem;
+  width: fit-content;
+  font-family: var(--police-chapeau) !important;
+  font-weight: 400;
+  font-size: .84rem;
+  color: var(--texte) !important;
+  text-shadow:
+    0 0 .16rem var(--parchemin, #F4EFE6),
+    .06rem 0 0 var(--parchemin, #F4EFE6), -.06rem 0 0 var(--parchemin, #F4EFE6),
+    0 .06rem 0 var(--parchemin, #F4EFE6), 0 -.06rem 0 var(--parchemin, #F4EFE6),
+    .05rem .05rem 0 var(--parchemin, #F4EFE6), -.05rem .05rem 0 var(--parchemin, #F4EFE6),
+    .05rem -.05rem 0 var(--parchemin, #F4EFE6), -.05rem -.05rem 0 var(--parchemin, #F4EFE6),
+    0 .12rem .28rem rgba(24, 16, 9, .55) !important;
+}
+.reperes .repere b { color: var(--or-nuit) !important; font-size: .66rem; letter-spacing: .12em; text-shadow: inherit !important; }
+[data-theme="sombre"] .reperes .repere { color: #F3EAD7 !important; }
+[data-theme="sombre"] .reperes .repere b { color: var(--or-clair) !important; }
+.reperes .repere .etat { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--or-nuit) !important; }
+[data-theme="sombre"] .reperes .repere .etat { color: var(--or-clair) !important; }
+.reperes .repere .etat::before {
+  width: .46rem; height: .46rem;
+  background: var(--or-nuit) !important;
+  box-shadow: 0 0 0 .1rem rgba(251, 248, 241, .9), 0 0 0 .15rem var(--or-nuit), 0 1px 3px rgba(24, 16, 9, .55) !important;
+}
+[data-theme="sombre"] .reperes .repere .etat::before {
+  background: var(--or-clair) !important;
+  box-shadow: 0 0 0 .1rem rgba(16, 12, 8, .85), 0 0 0 .15rem var(--or), 0 1px 3px rgba(0, 0, 0, .6) !important;
+}
+/* 14. Repères du comptoir : texte clair à halo sombre dans les deux thèmes (l'aperçu est sombre en bas à gauche) */
+.reperes .repere, [data-theme="sombre"] .reperes .repere {
+  color: #F6EDDA !important;
+  text-shadow:
+    0 0 .14rem #17130E, .055rem 0 0 #17130E, -.055rem 0 0 #17130E, 0 .055rem 0 #17130E, 0 -.055rem 0 #17130E,
+    .045rem .045rem 0 #17130E, -.045rem .045rem 0 #17130E, .045rem -.045rem 0 #17130E, -.045rem -.045rem 0 #17130E,
+    0 .12rem .3rem rgba(0, 0, 0, .65) !important;
+}
+.reperes .repere b, [data-theme="sombre"] .reperes .repere b { color: var(--or-clair) !important; }
+.reperes .repere .etat, [data-theme="sombre"] .reperes .repere .etat { color: var(--or-clair) !important; }
+.reperes .repere .etat::before, [data-theme="sombre"] .reperes .repere .etat::before {
+  background: var(--or-clair) !important;
+  box-shadow: 0 0 0 .1rem rgba(16, 12, 8, .85), 0 0 0 .15rem var(--or-clair), 0 1px 3px rgba(0, 0, 0, .6) !important;
+}
