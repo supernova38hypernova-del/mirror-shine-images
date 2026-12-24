@@ -552,3 +552,6 @@ body { background: var(--parchemin); }
   background: var(--or-clair) !important;
   box-shadow: 0 0 0 .1rem rgba(16, 12, 8, .85), 0 0 0 .15rem var(--or-clair), 0 1px 3px rgba(0, 0, 0, .6) !important;
 }
+/* 15. Invite « passant » en thème clair : vert forêt plus foncé, distinct de l'encre */
+.coin-bg .etiquette--passant, [data-theme="clair"] .coin-bg .etiquette--passant { color: #22402F !important; }
+[data-theme="sombre"] .coin-bg .etiquette--passant { color: var(--vert-clair) !important; }
