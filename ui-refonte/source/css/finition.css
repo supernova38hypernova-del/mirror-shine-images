@@ -1,0 +1,407 @@
+/* ==========================================================================
+   MIRROR SHINE — Finition « composée à la main »
+   Chargée après ui.css et les styles de page. Aplatit les effets, resserre
+   les filets, réserve les ornements à quelques points clés.
+   Fonctionne pour les deux thèmes : tout passe par les variables de tokens.css.
+   ========================================================================== */
+
+/* 1. On retire les effets empilés : grain, vignette, ombres portées, dégradés. */
+.grain, .vignette, .fleurons,
+.ombre, .ombre--carte, .ombre--bouton, .ombre--plaque,
+.ombres, .degrades, .degrade { display: none !important; }
+.hud .fleurons { display: none !important; }
+
+.ecran, .ecran *, .ecran *::before, .ecran *::after {
+  text-shadow: none !important;
+  transition: none !important;
+}
+.ecran .fond img { image-rendering: auto; }
+[data-theme="sombre"] .decor { filter: invert(.9) sepia(.45) saturate(.9) brightness(.66) contrast(.95) hue-rotate(-12deg); }
+
+/* Fonds photographiques : flou léger, voile plat */
+.fond--flou { filter: none !important; }
+.fond--flou img, .fond > img { filter: blur(.28rem) brightness(.96) saturate(.9); }
+[data-theme="sombre"] .fond--flou img, [data-theme="sombre"] .fond > img { filter: blur(.28rem) brightness(.42) saturate(.75); }
+.voile, .voile--panneau, .voile--chapitre, .voile--cote, .voile--dialogue,
+.voile--epilogue, .voile--pause {
+  background: var(--voile) !important;
+  background-image: none !important;
+}
+.voile--panneau, .voile--dialogue, .voile--pause { background: var(--voile-fort) !important; }
+
+/* 2. Base typographique plus sobre */
+.ecran { color: var(--texte); background: var(--papier, var(--parchemin)); }
+.titre { font-family: var(--police-titre); font-weight: 700; letter-spacing: 0; color: var(--texte); }
+.sur-titre, .sur-titre--or {
+  font-family: var(--police-cartel); font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--texte-3);
+}
+.sous-titre { color: var(--texte-2); font-style: italic; }
+.texte-doux { color: var(--texte-2); }
+.texte-pale { color: var(--texte-3); }
+.lettrine::first-letter {
+  font-family: var(--police-titre); font-weight: 700; color: var(--carmin);
+  background: none !important; box-shadow: none !important; text-shadow: none !important;
+}
+.filet-titre::before, .filet-titre::after,
+.filet-titre--or::before, .filet-titre--or::after {
+  background: var(--trait-or) !important; height: 1px !important; opacity: 1 !important;
+}
+.filet-titre i, .filet-titre--or i {
+  background: var(--carmin) !important; box-shadow: none !important;
+  width: .34rem !important; height: .34rem !important; transform: rotate(45deg);
+}
+
+/* 3. Panneaux, plaques, cartes : surfaces planes, filet d'or fin */
+.panneau, .panneau--kraft {
+  background: var(--surface) !important;
+  background-image: none !important;
+  color: var(--texte);
+  border: 1px solid var(--trait-or) !important;
+  border-radius: var(--rayon) !important;
+  box-shadow: inset 0 0 0 1px var(--trait-doux) !important;
+}
+.bois-cadre {
+  background: var(--bois-fonce) !important;
+  background-image: none !important;
+  border: 1px solid var(--bois-nuit) !important;
+  border-radius: var(--rayon) !important;
+  box-shadow: none !important;
+  color: var(--texte-inverse);
+}
+.plaque, .plaque--bois, .plaque--nuit {
+  background: var(--plaque-fond) !important;
+  background-image: none !important;
+  color: var(--plaque-texte) !important;
+  border: 1px solid var(--bois-nuit) !important;
+  border-radius: var(--rayon-petit) !important;
+  box-shadow: none !important;
+}
+.carte {
+  background: var(--surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--trait-doux) !important;
+  border-radius: var(--rayon) !important;
+  box-shadow: none !important;
+}
+.carte--achete, .amelio--achete, .meuble--installe {
+  background: var(--surface-3) !important;
+  background-image: none !important;
+}
+.amelio--bloque, .meuble--cher { background: var(--surface-2) !important; }
+
+/* 4. Boutons : un aplat, un filet, des états réguliers */
+.btn, .btn--carmin, .btn--bois, .btn--parchemin {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  border-radius: var(--rayon-petit) !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+}
+.btn--carmin {
+  background: var(--accent) !important;
+  color: var(--accent-texte) !important;
+  border-color: var(--accent-appui) !important;
+}
+.btn--carmin:hover, .btn--carmin.est-survol { background: var(--accent-survol) !important; }
+.btn--carmin:active, .btn--carmin.est-appui {
+  background: var(--accent-appui) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .28) !important;
+}
+.btn--bois {
+  background: var(--bois) !important;
+  color: var(--or-pale) !important;
+  border-color: var(--bois-nuit) !important;
+}
+.btn--bois:hover, .btn--bois.est-survol { background: var(--bois-clair) !important; }
+.btn--bois:active, .btn--bois.est-appui {
+  background: var(--bois-fonce) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .35) !important;
+}
+.btn--parchemin {
+  background: var(--surface-2) !important;
+  color: var(--texte) !important;
+  border-color: var(--trait) !important;
+}
+.btn--parchemin:hover, .btn--parchemin.est-survol { background: var(--surface-3) !important; }
+.btn--parchemin:active, .btn--parchemin.est-appui {
+  background: var(--surface-enfonce) !important;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .14) !important;
+}
+.btn:disabled, .btn.est-inactif,
+.btn--carmin:disabled, .btn--carmin.est-inactif,
+.btn--bois:disabled, .btn--bois.est-inactif,
+.btn--parchemin:disabled, .btn--parchemin.est-inactif {
+  background: var(--surface-3) !important;
+  color: var(--texte-3) !important;
+  border-color: var(--trait-doux) !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow: none !important;
+  cursor: default;
+}
+.btn:focus-visible, .btn-rond:focus-visible, .choix:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+.touche, .btn--parchemin .touche, .touche--claire {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--texte-2) !important;
+  border: 1px solid var(--trait) !important;
+  border-bottom-width: 2px !important;
+  border-radius: var(--rayon-petit) !important;
+  box-shadow: none !important;
+  font-family: var(--police-cartel); font-weight: 600;
+}
+.btn--carmin .touche, .btn--bois .touche {
+  background: rgba(0, 0, 0, .22) !important;
+  color: inherit !important;
+  border-color: rgba(255, 255, 255, .28) !important;
+}
+.btn-rond, .btn-rond--or, .btn-rond--carmin, .btn-rond--pause {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--texte) !important;
+  border: 1px solid var(--trait-or) !important;
+  box-shadow: none !important;
+}
+.btn-rond--carmin { background: var(--accent) !important; color: var(--accent-texte) !important; border-color: var(--accent-appui) !important; }
+.btn-rond:hover { border-color: var(--carmin-vif) !important; }
+.btn-caisse {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--trait) !important;
+  box-shadow: none !important;
+}
+.btn-caisse:hover { background: var(--surface-3) !important; }
+.piece, .caisse-mini .piece {
+  background: var(--or) !important;
+  background-image: none !important;
+  color: var(--bois-nuit) !important;
+  border: 1px solid var(--or-nuit) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* 5. Jauges, curseurs, interrupteurs, cases, listes */
+.jauge__piste {
+  background: var(--surface-enfonce) !important;
+  background-image: none !important;
+  border: 1px solid var(--trait-doux) !important;
+  box-shadow: none !important;
+  border-radius: var(--rayon-petit) !important;
+}
+.jauge__piste::before, .jauge__piste::after { display: none !important; }
+.jauge__remplissage, .jauge--vert .jauge__remplissage, .jauge--carmin .jauge__remplissage, .jauge--nuit .jauge__remplissage {
+  background: var(--vert) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.jauge--carmin .jauge__remplissage { background: var(--carmin) !important; }
+[data-theme="sombre"] .jauge__remplissage { background: var(--vert-clair) !important; }
+[data-theme="sombre"] .jauge--carmin .jauge__remplissage { background: var(--carmin-clair) !important; }
+.jauge__cadran {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--texte) !important;
+  border: 1px solid var(--trait-or) !important;
+  box-shadow: none !important;
+}
+.curseur__piste {
+  background: var(--surface-enfonce) !important;
+  background-image: none !important;
+  border: 1px solid var(--trait-doux) !important;
+  box-shadow: none !important;
+}
+.curseur__remplissage { background: var(--or-fonce) !important; background-image: none !important; }
+.curseur__bouton, .curseur__bouton::after {
+  background: var(--accent) !important;
+  background-image: none !important;
+  border: 1px solid var(--accent-appui) !important;
+  box-shadow: none !important;
+}
+.interrupteur {
+  background: var(--surface-enfonce) !important;
+  background-image: none !important;
+  border: 1px solid var(--trait) !important;
+  box-shadow: none !important;
+}
+.interrupteur i { background: var(--texte-3) !important; box-shadow: none !important; }
+.interrupteur.est-actif { background: var(--vert) !important; border-color: var(--vert-fonce) !important; }
+[data-theme="sombre"] .interrupteur.est-actif { background: #4F6659 !important; border-color: var(--vert-fonce) !important; }
+.interrupteur.est-actif i { background: var(--or-pale) !important; }
+.interrupteur span { color: var(--texte-3) !important; }
+.interrupteur.est-actif span { color: var(--ivoire) !important; }
+.case, .radio, .select {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--trait) !important;
+  color: var(--texte) !important;
+  box-shadow: none !important;
+}
+.case.est-coche, .case.est-cochee, .radio.est-coche {
+  background: var(--accent) !important;
+  border-color: var(--accent-appui) !important;
+  color: var(--accent-texte) !important;
+}
+
+/* 6. Ornements : sceaux, rubans, médaillons — plats, réservés aux moments clés */
+.ruban, .ruban--carmin, .ruban--lg, .ruban--sm {
+  background: var(--accent) !important;
+  background-image: none !important;
+  color: var(--accent-texte) !important;
+  box-shadow: none !important;
+  border-radius: var(--rayon-petit) !important;
+}
+.ruban-cell { background: none !important; box-shadow: none !important; }
+.sceau, .sceau--carmin, .sceau--or, .sceau--vert, .sceau--nuit,
+.sceau--lg, .sceau--xl, .sceau-paie, .sceau-carnet, .sceau-fin, .sceau-final, .sceau-resume {
+  background: var(--cire) !important;
+  background-image: none !important;
+  color: var(--ivoire) !important;
+  border: 2px solid var(--cire-claire) !important;
+  box-shadow: inset 0 0 0 1px var(--cire-fonce) !important;
+}
+.sceau--or { background: var(--or-fonce) !important; border-color: var(--or) !important; color: var(--ivoire) !important; }
+.sceau--vert { background: var(--vert) !important; border-color: var(--vert-clair) !important; color: var(--ivoire) !important; }
+.medaillon {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--texte) !important;
+  border: 1px solid var(--trait-or) !important;
+  box-shadow: none !important;
+}
+[data-theme="sombre"] .medaillon { background: var(--surface-3) !important; color: var(--or-clair) !important; }
+
+/* 7. Étiquettes, pastilles, prix, états, totaux */
+.etiquette, .etiquette--client, .etiquette--neutre, .etiquette--passant {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--texte-2) !important;
+  border: 1px solid var(--trait-doux) !important;
+  box-shadow: none !important;
+}
+.etiquette--client { color: var(--carmin) !important; border-color: var(--trait-or-clair) !important; }
+[data-theme="sombre"] .etiquette--client { color: var(--carmin-vif) !important; }
+.pastille, .pastille--or, .pastille--carmin, .pastille--vert {
+  border: 1px solid var(--trait-doux) !important;
+  box-shadow: none !important;
+}
+.jeton {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--trait) !important;
+  box-shadow: none !important;
+  color: var(--texte-2);
+}
+.prix { color: var(--texte); }
+.prix--carmin { color: var(--carmin) !important; }
+[data-theme="sombre"] .prix--carmin { color: var(--carmin-vif) !important; }
+.prix--paye { color: var(--vert) !important; }
+[data-theme="sombre"] .prix--paye { color: var(--vert-clair) !important; }
+.etat {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--trait-doux) !important;
+  box-shadow: none !important;
+  color: var(--texte-2) !important;
+}
+.etat--ok { color: var(--vert) !important; border-color: var(--vert) !important; }
+.etat--non { color: var(--texte-3) !important; }
+.etat--attente, .etat--or { background: var(--surface-3) !important; color: var(--or-nuit) !important; border-color: var(--trait-or) !important; }
+[data-theme="sombre"] .etat--ok { color: var(--vert-clair) !important; border-color: var(--vert) !important; }
+[data-theme="sombre"] .etat--attente, [data-theme="sombre"] .etat--or { color: var(--or-clair) !important; }
+.ligne--total, .recap, .chiffres { color: var(--texte); }
+
+/* 8. Éléments propres aux écrans (couleurs autrefois codées en dur) */
+.bulle, .bulle--carmin {
+  background: var(--surface) !important;
+  background-image: none !important;
+  color: var(--texte) !important;
+  border: 1px solid var(--trait-or) !important;
+  box-shadow: none !important;
+}
+.bulle--carmin { background: var(--accent) !important; color: var(--accent-texte) !important; border-color: var(--accent-appui) !important; }
+.bulle__qui { color: var(--texte-3) !important; }
+.b-resultat {
+  background: var(--surface) !important;
+  background-image: none !important;
+  color: var(--texte) !important;
+  border: 1px solid var(--trait-or) !important;
+  box-shadow: none !important;
+}
+.toast {
+  background: var(--plaque-fond) !important;
+  background-image: none !important;
+  color: var(--plaque-texte) !important;
+  border: 1px solid var(--bois-nuit) !important;
+  box-shadow: none !important;
+}
+.choix, .choix:hover, .choix.est-survol {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--texte) !important;
+  border: 1px solid var(--trait) !important;
+  box-shadow: none !important;
+}
+.choix:hover, .choix.est-survol { border-color: var(--carmin) !important; background: var(--surface-3) !important; }
+.choix .touche, .choix:hover .touche, .choix.est-survol .touche { background: var(--surface) !important; color: var(--accent) !important; border-color: var(--trait-or) !important; }
+[data-theme="sombre"] .choix .touche { color: var(--carmin-vif) !important; }
+.qualite { background: var(--surface-2) !important; background-image: none !important; border: 1px solid var(--trait-doux) !important; box-shadow: none !important; color: var(--texte) !important; }
+.qualite.est-choisi { background: var(--surface-3) !important; border-color: var(--carmin) !important; color: var(--texte) !important; }
+[data-theme="sombre"] .qualite.est-choisi { border-color: var(--or) !important; }
+.page--gauche, .page--droite, .livre::after, .conseil {
+  background: var(--surface) !important;
+  background-image: none !important;
+  color: var(--texte) !important;
+  box-shadow: none !important;
+}
+.conseil { border: 1px solid var(--trait-doux) !important; }
+.chapitre__num, .chapitre--courant .chapitre__num, .chapitre--avenir .chapitre__num {
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--texte-3) !important;
+  border: 1px solid var(--trait-doux) !important;
+  box-shadow: none !important;
+}
+.chapitre--courant .chapitre__num { background: var(--accent) !important; color: var(--accent-texte) !important; border-color: var(--accent-appui) !important; }
+.confirme__note { background: var(--surface-2) !important; background-image: none !important; border: 1px solid var(--trait-doux) !important; box-shadow: none !important; color: var(--texte-2) !important; }
+.dialogue__portrait, .apercu-hg, .chapitre-cadre, .paie-cadre, .epilogue-cadre, .fin-recap, .recap {
+  box-shadow: none !important;
+}
+.epilogue-cadre, .chapitre-cadre, .paie-cadre { background: var(--surface) !important; background-image: none !important; border: 1px solid var(--trait-or) !important; }
+.toast__txt b, .toast b { color: var(--or-clair) !important; }
+
+/* 9. Fond d'écran sans photo : papier uni */
+body { background: var(--parchemin); }
+
+/* 10. Correctifs de thème : pastilles, blocs de comptes, sur-titres sur plaque */
+.pastille, .pastille--or {
+  background: var(--surface-3) !important;
+  color: var(--texte-2) !important;
+  border: 1px solid var(--trait-doux) !important;
+  box-shadow: none !important;
+  border-radius: 2px !important;
+}
+.pastille--carmin { background: var(--accent) !important; color: var(--accent-texte) !important; border-color: var(--accent-appui) !important; }
+.pastille--vert { background: #3E5148 !important; color: #F5EBD5 !important; border-color: #2C3B34 !important; }
+.pastille--or { color: var(--or-nuit) !important; border-color: var(--trait-or) !important; }
+[data-theme="sombre"] .pastille--or { color: var(--or-clair) !important; }
+[data-theme="sombre"] .pastille--carmin { background: var(--accent) !important; color: var(--accent-texte) !important; }
+.compte, .compte--paie {
+  background: var(--surface-2) !important;
+  background-image: none !important;
+  color: var(--texte) !important;
+  border: 1px solid var(--trait-doux) !important;
+  border-radius: var(--rayon) !important;
+  box-shadow: none !important;
+}
+.compte__section, .compte .ligne small { color: var(--texte-3) !important; }
+.compte .ligne--total { border-top: 1px solid var(--trait) !important; }
+.plaque .sur-titre, .plaque .sur-titre--or, .bois-cadre .sur-titre, .bois-cadre .sur-titre--or { color: var(--or-clair) !important; }
+[data-theme="sombre"] .plaque .sur-titre, [data-theme="sombre"] .plaque .sur-titre--or { color: var(--or-clair) !important; }
+.btn-rond--pause { background: var(--surface-3) !important; color: var(--texte) !important; border: 1px solid var(--trait-or) !important; }
+[data-theme="sombre"] .amelio__acte .cartel, [data-theme="sombre"] .meuble__acte .cartel { color: var(--or-clair) !important; }

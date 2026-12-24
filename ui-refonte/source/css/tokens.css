@@ -1,7 +1,8 @@
 /* ==========================================================================
    MIRROR SHINE — Variables de style « Campagne éditoriale 1880 »
-   Base de conception : écran 1280 × 720 (1rem = 16px).
-   À 1920 × 1080, 1rem = 24px : la mise en page est identique, agrandie × 1,5.
+   Deux thèmes : « clair » (parchemin, par défaut) et « sombre » (soir).
+   Bascule : <html data-theme="sombre"> — ou data-theme sur n'importe quel bloc.
+   Base de conception : écran 1280 × 720 (1rem = 16px) ; à 1920 × 1080, 1rem = 24px.
    ========================================================================== */
 
 @font-face { font-family: "Playfair Display"; src: url("../polices/PlayfairDisplay.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
@@ -13,94 +14,117 @@
 @font-face { font-family: "Libre Baskerville"; src: url("../polices/LibreBaskerville-Italic.ttf") format("truetype"); font-weight: 400 700; font-style: italic; }
 @font-face { font-family: "Bodoni Moda"; src: url("../polices/BodoniModa.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
 
-:root {
-  /* ---------------------------------------------------------------------
-     COULEURS
-     --------------------------------------------------------------------- */
-  /* Papiers & parchemins */
-  --parchemin:        #F4EFE6; /* crème — fond de référence */
-  --parchemin-clair:  #FBF7EF; /* cartes surélevées */
-  --parchemin-ombre:  #E9DFCC; /* bas de carte, papier vieilli */
-  --kraft:            #E6DEC8; /* papier kraft — fonds secondaires */
-  --kraft-fonce:      #D3C4A4; /* plis, champs, pieds de page */
+/* --------------------------------------------------------------------------
+   THÈME CLAIR — papier, encre sépia, carmin et or vieilli
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="clair"] {
+  color-scheme: light;
+
+  /* Papiers */
+  --parchemin:        #F4EFE6;
+  --parchemin-clair:  #FBF8F1;
+  --parchemin-ombre:  #ECE3D1;
+  --kraft:            #E6DEC8;
+  --kraft-fonce:      #D6C7A9;
 
   /* Encres */
-  --encre:            #2B2118; /* sépia — texte principal */
-  --encre-douce:      #5B4936; /* texte secondaire */
-  --encre-pale:       #8B775D; /* légendes, mentions */
-  --ivoire:           #FBF4E4; /* texte sur fond sombre */
+  --encre:            #2B2118;
+  --encre-douce:      #55432F;
+  --encre-pale:       #6A563E;
+  --ivoire:           #FBF4E4;
 
-  /* Rouge carmin — actions */
+  /* Accents */
   --carmin:           #7A2021;
-  --carmin-clair:     #9A3232;
-  --carmin-vif:       #B0403A;
-  --carmin-fonce:     #551214;
-  --carmin-nuit:      #360A0C;
-
-  /* Or vieilli — filets & ornements */
+  --carmin-clair:     #963232;
+  --carmin-vif:       #A8433D;
+  --carmin-fonce:     #611719;
+  --carmin-nuit:      #4E1113;
   --or:               #B5945B;
-  --or-clair:         #E1C68F;
-  --or-pale:          #F0DEB8;
-  --or-fonce:         #8A6A38;
-  --or-nuit:          #5C4524;
+  --or-clair:         #D9BC84;
+  --or-pale:          #E9D8AF;
+  --or-fonce:         #8A6D3D;
+  --or-nuit:          #6E5630;
 
-  /* Bois laqué & bordeaux verni */
+  /* Matières */
   --bois:             #4A2F1B;
-  --bois-clair:       #6A4527;
-  --bois-fonce:       #2E1B0F;
-  --bois-nuit:        #1C1009;
+  --bois-clair:       #5E3E25;
+  --bois-fonce:       #33200F;
+  --bois-nuit:        #22150A;
   --bordeaux:         #5A1618;
-  --bordeaux-clair:   #7E2426;
-  --bordeaux-fonce:   #3A0C0E;
-
-  /* Accents de statut */
+  --bordeaux-clair:   #74201F;
+  --bordeaux-fonce:   #3C0E10;
   --vert:             #3E5148;
-  --vert-clair:       #5E7A6B;
-  --vert-fonce:       #29382F;
-  --nuit:             #1C2430; /* fond des jauges, bleu de Prusse */
-  --nuit-2:           #10161F;
+  --vert-clair:       #4F6659;
+  --vert-fonce:       #2C3B34;
+  --cire:             #8E2A2A;
+  --cire-claire:      #B0423C;
+  --cire-fonce:       #611719;
+  --gravure:          #2B2118;
+  --gravure-claire:   #5B4936;
+  --nuit:             #1B1511;
+  --nuit-2:           #241C16;
 
-  /* ---------------------------------------------------------------------
-     TYPOGRAPHIE
-     --------------------------------------------------------------------- */
-  --police-titre:     "Playfair Display", "Bodoni Moda", Georgia, serif; /* titres, chiffres d'apparat */
-  --police-cartel:    "Cinzel", "Playfair Display", Georgia, serif;      /* cartouches, boutons, petites capitales */
-  --police-texte:     "EB Garamond", "Libre Baskerville", Georgia, serif;/* texte courant, dialogues */
-  --police-chapeau:   "Libre Baskerville", "EB Garamond", Georgia, serif;/* chapeaux, étiquettes */
-  --police-chiffres:  "Bodoni Moda", "Playfair Display", Georgia, serif; /* prix, caisse, compteurs (chiffres tabulaires) */
+  /* Rôles des surfaces et du texte */
+  --surface:          #FBF8F1;   /* panneaux */
+  --surface-2:        #F4EFE6;   /* fond de page, zones creuses */
+  --surface-3:        #ECE3D1;   /* cartes, lignes alternées, désactivé */
+  --surface-enfonce:  #E0D4BC;   /* pistes de jauges, champs */
+  --plaque-fond:      #3A2717;   /* bandeaux bois */
+  --plaque-texte:     #F1E3C6;
+  --texte:            #2B2118;
+  --texte-2:          #55432F;
+  --texte-3:          #6A563E;
+  --texte-inverse:    #FBF4E4;
+  --trait:            rgba(43, 33, 24, 0.42);
+  --trait-doux:       rgba(43, 33, 24, 0.18);
+  --trait-or:         rgba(138, 109, 61, 0.72);
+  --trait-or-clair:   rgba(181, 148, 91, 0.55);
+  --voile:            rgba(24, 16, 10, 0.66);
+  --voile-fort:       rgba(18, 12, 8, 0.82);
+
+  /* Actions */
+  --accent:           #7A2021;
+  --accent-survol:    #8E2A2A;
+  --accent-appui:     #5E1517;
+  --accent-texte:     #FBF4E4;
+  --focus:            #8A6D3D;
+
+  /* Polices */
+  --police-titre:     "Playfair Display", Georgia, serif;
+  --police-cartel:    "Cinzel", "Playfair Display", Georgia, serif;
+  --police-texte:     "EB Garamond", "Libre Baskerville", Georgia, serif;
+  --police-chapeau:   "Libre Baskerville", "EB Garamond", Georgia, serif;
+  --police-chiffres:  "Bodoni Moda", "Playfair Display", Georgia, serif;
 
   --graisse-normale:  500;
   --graisse-forte:    700;
-  --interlettre-cartel: 0.14em;
-  --interlettre-caps:   0.09em;
+  --interlettre-cartel: 0.12em;
+  --interlettre-caps:   0.08em;
 
-  /* Échelle typographique (en rem, base 16 px à 720p) */
-  --t-petit:   0.70rem;  /* légendes, petites capitales */
-  --t-courant: 0.92rem;  /* étiquettes, boutons */
-  --t-texte:   1.06rem;  /* texte courant */
-  --t-para:    1.18rem;  /* paragraphes, dialogues */
-  --t-sous:    1.45rem;  /* sous-titres */
-  --t-titre:   2.05rem;  /* titres de panneau */
-  --t-apparat: 2.85rem;  /* titres d'écran */
-  --t-lettrine: 3.9rem;  /* lettrine */
+  /* Échelle typographique (rem, base 16 px à 720p) */
+  --t-petit:   0.70rem;
+  --t-courant: 0.92rem;
+  --t-texte:   1.06rem;
+  --t-para:    1.18rem;
+  --t-sous:    1.4rem;
+  --t-titre:   1.95rem;
+  --t-apparat: 2.55rem;
+  --t-lettrine: 3.4rem;
 
-  /* ---------------------------------------------------------------------
-     FILETS, CADRES, RAYONS
-     --------------------------------------------------------------------- */
-  --filet:           1px;                /* filet simple */
-  --filet-double:    0.30rem;            /* écart du double filet (≈ 5 px) */
-  --filet-or:        rgba(181, 148, 91, 0.95);
-  --filet-or-doux:   rgba(181, 148, 91, 0.38);
-  --filet-encre:     rgba(43, 33, 24, 0.22);
-  --rayon-petit:     0.22rem;
-  --rayon:           0.34rem;
-  --rayon-cadre:     0.52rem;
+  /* Filets, cadres, rayons */
+  --filet:           1px;
+  --filet-double:    0.22rem;
+  --filet-or:        rgba(138, 109, 61, 0.72);
+  --filet-or-doux:   rgba(138, 109, 61, 0.34);
+  --filet-encre:     rgba(43, 33, 24, 0.3);
+  --rayon-petit:     2px;
+  --rayon:           3px;
+  --rayon-cadre:     4px;
   --rayon-rond:      99rem;
-  --fleurons-taille: 2.05rem;
+  --fleurons-taille: 1.7rem;
 
-  /* ---------------------------------------------------------------------
-     ESPACEMENTS (grille de 4 px à 720p : 0,25 rem)
-     --------------------------------------------------------------------- */
+  /* Espacements (grille de 4 px à 720p) */
   --es-1: 0.25rem;
   --es-2: 0.50rem;
   --es-3: 0.75rem;
@@ -109,24 +133,98 @@
   --es-6: 2.00rem;
   --es-7: 3.00rem;
   --es-8: 4.00rem;
-
   --marge-ecran: 1.5rem;
-  --padding-panneau: 1.55rem 1.9rem;
+  --padding-panneau: 1.35rem 1.6rem;
 
-  /* ---------------------------------------------------------------------
-     OMBRES & RELIEFS
-     --------------------------------------------------------------------- */
-  --ombre-panneau: 0 0.9rem 2rem rgba(14, 8, 4, 0.55), 0 0.2rem 0.45rem rgba(14, 8, 4, 0.42);
-  --ombre-carte:   0 0.3rem 0.7rem rgba(14, 8, 4, 0.22), 0 0.08rem 0.2rem rgba(14, 8, 4, 0.18);
-  --ombre-plaque:  0 0.55rem 1.25rem rgba(6, 3, 2, 0.58), 0 0.12rem 0.3rem rgba(6, 3, 2, 0.45);
-  --ombre-bouton:  0 0.2rem 0 var(--carmin-nuit), 0 0.5rem 0.85rem rgba(8, 4, 2, 0.42);
-  --ombre-bouton-bois: 0 0.2rem 0 #150B06, 0 0.5rem 0.85rem rgba(8, 4, 2, 0.42);
-  --ombre-bouton-parchemin: 0 0.16rem 0 var(--or-fonce), 0 0.4rem 0.7rem rgba(8, 4, 2, 0.32);
-  --lueur-or:      0 0 0.9rem rgba(225, 198, 143, 0.35);
+  /* Relief : volontairement discret (un liseré, pas d'ombre portée) */
+  --ombre-panneau:  0 1px 0 rgba(43, 33, 24, 0.16);
+  --ombre-carte:    0 1px 0 rgba(43, 33, 24, 0.1);
+  --ombre-plaque:   0 1px 0 rgba(43, 33, 24, 0.22);
+  --ombre-bouton:   0 1px 0 rgba(43, 33, 24, 0.22);
+  --ombre-bouton-bois: 0 1px 0 rgba(20, 13, 7, 0.35);
+  --ombre-bouton-parchemin: 0 1px 0 rgba(43, 33, 24, 0.2);
+  --grain:          none;
+  --grain-opacite:  0;
+  --lueur-or:       none;
+}
 
-  /* ---------------------------------------------------------------------
-     GRAIN DE PAPIER (motif SVG, à poser en superposition multiply)
-     --------------------------------------------------------------------- */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .11  0 0 0 0 .06  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grain-opacite: 0.085;
+/* --------------------------------------------------------------------------
+   THÈME SOMBRE — brun-noir et vert bouteille, texte clair, mêmes accents
+   -------------------------------------------------------------------------- */
+[data-theme="sombre"] {
+  color-scheme: dark;
+
+  --parchemin:        #1C1A15;
+  --parchemin-clair:  #252019;
+  --parchemin-ombre:  #17140F;
+  --kraft:            #24201A;
+  --kraft-fonce:      #2E281F;
+
+  --encre:            #ECE2CE;
+  --encre-douce:      #CBBCA0;
+  --encre-pale:       #A6957B;
+  --ivoire:           #F5EBD5;
+
+  --carmin:           #D07B72;
+  --carmin-clair:     #B6504A;
+  --carmin-vif:       #D07B72;
+  --carmin-fonce:     #6E2021;
+  --carmin-nuit:      #521719;
+  --or:               #C3A066;
+  --or-clair:         #E0C68F;
+  --or-pale:          #EAD9B4;
+  --or-fonce:         #B39258;
+  --or-nuit:          #6A5734;
+
+  --bois:             #3B2A1C;
+  --bois-clair:       #4B3826;
+  --bois-fonce:       #2A1D13;
+  --bois-nuit:        #1B130C;
+  --bordeaux:         #6B1E20;
+  --bordeaux-clair:   #842928;
+  --bordeaux-fonce:   #4A1315;
+  --vert:             #7F9C8C;
+  --vert-clair:       #97B2A3;
+  --vert-fonce:       #5B7568;
+  --cire:             #8E2C2B;
+  --cire-claire:      #B24A43;
+  --cire-fonce:       #5E1A1B;
+  --gravure:          #CFC2AA;
+  --gravure-claire:   #9A8B73;
+  --nuit:             #100F0C;
+  --nuit-2:           #1A1712;
+
+  --surface:          #252019;
+  --surface-2:        #1C1A15;
+  --surface-3:        #2E281F;
+  --surface-enfonce:  #15130F;
+  --plaque-fond:      #1E1B15;
+  --plaque-texte:     #E6D4AF;
+  --texte:            #ECE2CE;
+  --texte-2:          #CBBCA0;
+  --texte-3:          #A6957B;
+  --texte-inverse:    #1B1712;
+  --trait:            rgba(236, 226, 206, 0.28);
+  --trait-doux:       rgba(236, 226, 206, 0.13);
+  --trait-or:         rgba(195, 160, 102, 0.55);
+  --trait-or-clair:   rgba(195, 160, 102, 0.34);
+  --voile:            rgba(8, 9, 7, 0.72);
+  --voile-fort:       rgba(6, 7, 5, 0.86);
+
+  --accent:           #8E2C2B;
+  --accent-survol:    #A63F3A;
+  --accent-appui:     #6E2021;
+  --accent-texte:     #FBF4E4;
+  --focus:            #D9BC84;
+
+  --filet-or:        rgba(195, 160, 102, 0.55);
+  --filet-or-doux:   rgba(195, 160, 102, 0.3);
+  --filet-encre:     rgba(236, 226, 206, 0.24);
+
+  --ombre-panneau:  0 1px 0 rgba(0, 0, 0, 0.45);
+  --ombre-carte:    0 1px 0 rgba(0, 0, 0, 0.35);
+  --ombre-plaque:   0 1px 0 rgba(0, 0, 0, 0.5);
+  --ombre-bouton:   0 1px 0 rgba(0, 0, 0, 0.45);
+  --ombre-bouton-bois: 0 1px 0 rgba(0, 0, 0, 0.5);
+  --ombre-bouton-parchemin: 0 1px 0 rgba(0, 0, 0, 0.4);
 }
