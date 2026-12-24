@@ -1,0 +1,21 @@
+name: p22_img_push
+on:
+  push:
+    paths:
+      - '.github/workflows/p22_img_push.yml'
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Recuperer l'archive et pousser
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/p22_images.tgz "https://tmpfiles.org/dl/1798145750.294d8c5926c45af0/wcAOPLHTdU39/p22_images.tgz"
+          curl -fsSL -o /tmp/p22_img_push.sh "https://tmpfiles.org/dl/1798145753.47180242dae802a9/wVALPmHcdSz3/p22_img_push.sh"
+          bash /tmp/p22_img_push.sh
