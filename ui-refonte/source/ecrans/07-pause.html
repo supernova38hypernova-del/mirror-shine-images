@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Menu pause</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  .fond--pause { filter: blur(.24rem) sepia(.12) brightness(.8) saturate(.95); transform: scale(1.05); }
+  .voile--pause { background:
+      linear-gradient(90deg, rgba(10, 6, 3, .86) 0%, rgba(12, 7, 4, .68) 34%, rgba(14, 8, 4, .34) 64%, rgba(12, 7, 3, .52) 100%),
+      radial-gradient(110% 90% at 50% 46%, rgba(14, 8, 4, .08) 0%, rgba(10, 6, 3, .55) 100%); }
+
+  .pause { position: absolute; left: 5.2rem; top: 5.4rem; z-index: 4; width: 24rem; }
+  .pause .sur-titre { font-size: .72rem; letter-spacing: .26em; }
+  .pause h1 { font-family: var(--police-titre); font-weight: 900; font-size: 4.3rem; line-height: .98; color: var(--ivoire); text-shadow: 0 .25rem .8rem rgba(0, 0, 0, .6); margin-top: .45rem; }
+  .pause__sous { font-family: var(--police-chapeau); font-style: italic; font-size: .96rem; color: rgba(251, 244, 228, .82); margin-top: .55rem; }
+  .pause__menu { display: flex; flex-direction: column; gap: .68rem; margin-top: 1.55rem; width: 21.5rem; }
+  .pause__menu .btn { justify-content: flex-start; padding-left: 1.15rem; padding-right: 1rem; }
+  .pause__menu .btn .touche { margin-left: auto; }
+  .pause__menu .btn b { flex: 1; text-align: left; font-weight: 700; }
+  .pause__note { display: flex; align-items: center; gap: .55rem; margin-top: 1.25rem; font-family: var(--police-texte); font-size: .92rem; color: rgba(251, 244, 228, .72); }
+  .pause__note b { color: var(--or-clair); font-weight: 600; }
+
+  .resume { position: absolute; right: 4rem; top: 5.9rem; width: 27.5rem; z-index: 4; padding: 1.5rem 1.65rem 1.4rem; }
+  .resume .titre { font-size: 1.85rem; margin-top: .22rem; line-height: 1.05; }
+  .resume__caisse { margin-top: .8rem; border-radius: .45rem; padding: .8rem 1rem .75rem; }
+  .resume__val { display: block; font-family: var(--police-chiffres); font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--ivoire); margin-top: .26rem; text-shadow: 0 2px 3px rgba(0,0,0,.5); white-space: nowrap; }
+  .resume__val small { font-family: var(--police-titre); font-size: .8em; }
+  .resume__val--petit { font-size: 1.36rem; color: var(--or-pale); }
+  .resume__caisse .jauge { margin-top: .7rem; }
+  .resume__caisse .cartel { display: block; color: rgba(251, 244, 228, .76); font-size: .54rem; margin-top: .45rem; letter-spacing: .14em; }
+  .resume__liste { margin-top: .7rem; display: flex; flex-direction: column; }
+  .resume__liste > div { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .42rem .1rem; border-top: 1px dotted rgba(138, 106, 56, .55); }
+  .resume__liste dt { font-family: var(--police-cartel); font-weight: 700; font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--or-fonce); }
+  .resume__liste dd { font-family: var(--police-texte); font-weight: 600; font-size: 1.02rem; color: var(--encre); text-align: right; line-height: 1.2; }
+  .resume__liste dd small { font-weight: 400; font-style: italic; color: var(--encre-douce); font-size: .86rem; }
+  .resume .pastille { font-size: .5rem; padding: .12rem .5rem; vertical-align: middle; }
+  .resume__citation { font-family: var(--police-texte); font-style: italic; font-size: .95rem; color: var(--encre-douce); margin-top: .7rem; line-height: 1.3; }
+  .sceau-resume { position: absolute; right: -1.6rem; bottom: -1.8rem; transform: rotate(-10deg); z-index: 6; filter: drop-shadow(0 .45rem .6rem rgba(6, 3, 2, .5)); }
+  .sceau-resume .sceau > span { font-size: .82rem; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="fond fond--pause" style="background-image:url(../img/boutique.png)"></div>
+  <div class="voile voile--pause"></div>
+
+  <section class="pause">
+    <div class="sur-titre sur-titre--or">Partie en cours</div>
+    <h1>Pause</h1>
+    <div class="filet-titre filet-titre--or" style="width:22rem;margin-top:.85rem;"><i></i></div>
+    <p class="pause__sous">Semaine 7 — L'échoppe, quai de Conti</p>
+
+    <nav class="pause__menu">
+      <button class="btn btn--carmin btn--lg"><b>Reprendre</b><span class="touche">Échap</span></button>
+      <button class="btn btn--bois btn--lg"><b>Options</b><span class="touche">O</span></button>
+      <button class="btn btn--bois btn--lg"><b>Quitter la partie</b><span class="touche">Q</span></button>
+      <button class="btn btn--parchemin btn--lg"><b>Quitter le jeu</b><span class="touche">Alt F4</span></button>
+    </nav>
+
+    <div class="pause__note"><span class="etat etat--or"></span><span><b>Sauvegarde automatique</b> — entrée de l'échoppe, il y a 2 minutes.</span></div>
+  </section>
+
+  <aside class="panneau resume">
+    <i class="fleurons"></i>
+
+    <div class="sur-titre">Où j'en suis</div>
+    <h2 class="titre">Semaine 7 · Jour 12</h2>
+    <div class="filet-titre" style="margin-top:.55rem;"><i></i></div>
+
+    <div class="plaque plaque--bois resume__caisse">
+      <div class="rangee entre" style="position:relative;z-index:1;">
+        <div>
+          <span class="sur-titre sur-titre--or" style="font-size:.54rem;">Caisse</span>
+          <span class="resume__val">202 <small>€</small></span>
+        </div>
+        <div class="droite">
+          <span class="sur-titre sur-titre--or" style="font-size:.54rem;">Objectif</span>
+          <span class="resume__val resume__val--petit">900 <small>€</small></span>
+        </div>
+      </div>
+      <div class="jauge" style="--v:22" role="progressbar" aria-valuenow="22" aria-valuemin="0" aria-valuemax="100">
+        <div class="jauge__piste"><div class="jauge__remplissage"></div></div>
+        <div class="jauge__cadran">22%</div>
+      </div>
+      <span class="cartel">Prochain palier : La boutique — rue de la Paix</span>
+    </div>
+
+    <dl class="resume__liste">
+      <div><dt>Chapitre</dt><dd>II — L'échoppe <span class="pastille pastille--carmin">En cours</span></dd></div>
+      <div><dt>Clients servis</dt><dd class="chiffres">47</dd></div>
+      <div><dt>Réputation</dt><dd>14 <small>— bien vue du quartier</small></dd></div>
+      <div><dt>Équipe</dt><dd>Léon <small>apprenti</small> · Rose <small>confirmée</small></dd></div>
+    </dl>
+
+    <p class="resume__citation">« Un coup de brosse, et Paris brille. »</p>
+
+    <div class="sceau-resume">
+      <span class="sceau sceau--carmin"><span>II<small>Chapitre</small></span><i class="goutte"></i></span>
+    </div>
+  </aside>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

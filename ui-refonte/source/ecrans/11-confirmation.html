@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Fenêtre de confirmation</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  .ecran { display: grid; place-items: center; }
+  .bois-cadre--confirme { position: relative; z-index: 3; width: 36.5rem; }
+  .confirme { padding: 1.65rem 2.1rem 1.6rem; text-align: center; }
+  .confirme__sceau { display: flex; justify-content: center; margin-bottom: .85rem; }
+  .confirme .titre { font-size: 2.05rem; line-height: 1.05; }
+  .confirme__texte { font-family: var(--police-texte); font-size: 1.1rem; line-height: 1.36; color: var(--encre-douce); margin-top: .65rem; }
+  .confirme__texte b { color: var(--encre); font-weight: 700; }
+  .confirme__note { display: flex; align-items: center; justify-content: center; gap: .6rem; margin-top: 1rem; padding: .5rem .9rem; border-radius: .3rem; background: linear-gradient(180deg, #f7efdd, #ebdfc6); border: 1px solid rgba(160,124,72,.55); font-family: var(--police-texte); font-size: .95rem; color: var(--encre-douce); }
+  .confirme__note .etat { flex: none; }
+  .confirme__actions { display: flex; justify-content: center; gap: .8rem; margin-top: 1.25rem; }
+  .confirme__actions .btn { min-width: 11.5rem; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="fond fond--flou" style="background-image:url(../img/boutique.png)"></div>
+  <div class="voile" style="background:radial-gradient(100% 90% at 50% 48%, rgba(14,8,4,.66) 0%, rgba(10,6,3,.86) 70%, rgba(6,3,2,.95) 100%);backdrop-filter:blur(.2rem);"></div>
+
+  <div class="bois-cadre bois-cadre--confirme">
+    <section class="panneau confirme">
+      <i class="fleurons"></i>
+
+      <div class="confirme__sceau">
+        <span class="sceau sceau--carmin sceau--lg"><span class="gros">?</span><i class="goutte"></i></span>
+      </div>
+
+      <div class="sur-titre">Confirmation</div>
+      <h1 class="titre" style="margin-top:.25rem;">Quitter la partie ?</h1>
+      <div class="filet-titre" style="width:56%;margin:.7rem auto 0;"><i></i></div>
+
+      <p class="confirme__texte">La journée en cours sera perdue. <b>La tournée reprendra à la dernière sauvegarde automatique</b>, à l'entrée de l'échoppe.</p>
+
+      <div class="confirme__note">
+        <span class="etat etat--ok">Sauvegarde</span>
+        <span>Dernière sauvegarde automatique : il y a 2 minutes.</span>
+      </div>
+
+      <div class="confirme__actions">
+        <button class="btn btn--carmin btn--lg"><span class="touche">Échap</span> Rester</button>
+        <button class="btn btn--parchemin btn--lg"><span class="touche">Q</span> Quitter</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

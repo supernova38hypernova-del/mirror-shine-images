@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — HUD de la rue</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  /* ---------- Décor : rue haussmannienne 1880, gravure en sépia (SVG inline) ---------- */
+  .decor { position: absolute; inset: 0; z-index: 0; }
+  .decor svg { width: 100%; height: 100%; }
+  .decor::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(26, 15, 8, .48) 0%, rgba(26, 15, 8, .1) 20%, rgba(26, 15, 8, 0) 36%, rgba(22, 13, 7, .26) 100%),
+      radial-gradient(118% 96% at 50% 46%, rgba(22, 13, 7, 0) 55%, rgba(16, 9, 5, .56) 100%);
+  }
+
+  /* ---------- Calque HUD ---------- */
+  .hud { position: absolute; inset: 0; z-index: 10; }
+  .hud .coin-hg { position: absolute; left: 1.5rem; top: 1.25rem; width: 24rem; }
+  .hud .coin-hd { position: absolute; right: 1.5rem; top: 1.25rem; display: flex; align-items: flex-start; gap: .6rem; }
+  .hud .centre-haut { position: absolute; left: 50%; top: 1.3rem; transform: translateX(-50%); }
+  .hud .coin-bg { position: absolute; left: 1.5rem; bottom: 4.55rem; display: flex; flex-direction: column; gap: .42rem; }
+  .hud .coin-bd { position: absolute; right: 1.5rem; bottom: 4.55rem; width: 20rem; display: flex; flex-direction: column; gap: .5rem; }
+  .hud .bas-centre { position: absolute; left: 50%; bottom: 1.35rem; transform: translateX(-50%); }
+
+  /* Bandeau objectif */
+  .objectif { padding: 1rem 1.25rem .92rem; }
+  .objectif__titre { margin-top: .3rem; font-family: var(--police-titre); font-weight: 800; font-size: 1.6rem; line-height: 1.08; color: var(--ivoire); text-shadow: 0 2px 3px rgba(0, 0, 0, .55); letter-spacing: .005em; }
+  .objectif__titre .euros { font-family: var(--police-titre); }
+  .objectif__titre .euros small { color: var(--or-pale); }
+  .objectif__jauge { margin-top: .72rem; display: flex; align-items: center; gap: .75rem; }
+  .objectif__caisse { font-family: var(--police-chiffres); font-weight: 800; font-size: 1.92rem; line-height: 1; color: var(--or-pale); text-shadow: 0 2px 3px rgba(0, 0, 0, .55); white-space: nowrap; }
+  .objectif__caisse small { font-family: var(--police-titre); font-size: .84em; font-weight: 700; color: var(--or-pale); margin-left: .08em; }
+  .objectif__sur { font-family: var(--police-chapeau); font-style: italic; font-size: .76rem; color: rgba(251, 244, 228, .74); white-space: nowrap; margin-top: .38rem; }
+  .objectif__jauge .jauge { flex: 1; margin-left: .1rem; }
+  .objectif__pied { margin-top: .72rem; padding-top: .62rem; border-top: 1px solid rgba(225, 198, 143, .28); display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; }
+  .stat { display: flex; flex-direction: column; gap: .18rem; }
+  .stat__cle { font-family: var(--police-cartel); font-weight: 700; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(225, 198, 143, .78); }
+  .stat__val { font-family: var(--police-chiffres); font-weight: 700; font-size: 1.16rem; line-height: 1; color: var(--ivoire); font-variant-numeric: tabular-nums lining-nums; }
+  .stat__val small { font-family: var(--police-texte); font-size: .84em; font-weight: 500; color: rgba(251, 244, 228, .72); }
+  .stat + .stat { padding-left: .85rem; border-left: 1px solid rgba(225, 198, 143, .22); }
+
+  /* Bouton caisse */
+  .btn-caisse { padding: 0 1.05rem 0 .68rem; gap: .62rem; height: 3.1rem; }
+  .piece {
+    width: 2.05rem; height: 2.05rem; border-radius: 50%; display: grid; place-items: center; flex: none;
+    font-family: var(--police-titre); font-weight: 800; font-size: 1.12rem; color: #3a2712; text-shadow: 0 1px 0 rgba(255, 245, 220, .6); letter-spacing: 0;
+    background: radial-gradient(circle at 36% 28%, #f9ebcd 0%, #ddbd80 44%, #8a6a38 100%);
+    border: .11rem solid #5c421f;
+    box-shadow: inset 0 .06rem .1rem rgba(255, 255, 255, .75), inset 0 -.12rem .18rem rgba(80, 52, 20, .5), 0 .14rem .26rem rgba(0, 0, 0, .5);
+  }
+  .btn-caisse__txt { display: flex; flex-direction: column; align-items: flex-start; gap: .12rem; line-height: 1; }
+  .btn-caisse__txt small { font-family: var(--police-chapeau); font-style: italic; font-weight: 400; font-size: .64rem; letter-spacing: .02em; text-transform: none; color: rgba(251, 244, 228, .8); }
+  .btn-caisse__txt b { font-family: var(--police-cartel); font-weight: 700; font-size: .86rem; letter-spacing: .16em; }
+  .btn-rond--pause { font-size: .54rem; letter-spacing: .12em; }
+
+  /* Toast */
+  .toast { padding: .42rem 1.15rem .46rem .5rem; }
+  .toast .sceau { --taille: 2.35rem; }
+  .toast__txt { display: block; font-size: 1rem; line-height: 1.18; }
+  .toast__txt b { display: block; color: var(--carmin); margin: 0 0 .08rem; font-size: .6rem; }
+
+  /* Étiquettes & bulles */
+  .etiquette { font-size: .8rem; padding: .32rem .9rem .32rem .5rem; }
+  .bulle { background: linear-gradient(180deg, #fdf9f0 0%, #f0e4cc 100%); }
+  .bulle__txt { font-size: 1rem; }
+  .b-resultat { display: inline-flex; align-items: center; gap: .6rem; padding: .28rem .9rem .28rem .4rem; width: fit-content; border-radius: .28rem; background: linear-gradient(180deg, #47301d, #2b1a0f); border: 1px solid rgba(225, 198, 143, .55); box-shadow: 0 .3rem .6rem rgba(8, 4, 2, .45); color: var(--ivoire); font-family: var(--police-texte); font-size: .92rem; }
+  .b-resultat .sceau { --taille: 2.2rem; }
+  .b-resultat b { font-family: var(--police-cartel); font-size: .58rem; letter-spacing: .14em; color: var(--or-clair); text-transform: uppercase; margin-right: .3rem; }
+
+  /* Aide */
+  .aide { display: inline-flex; align-items: center; gap: .5rem; padding: .42rem 1.15rem; border-radius: .32rem; background: linear-gradient(180deg, rgba(48, 31, 18, .92), rgba(26, 15, 9, .94)); border: 1px solid rgba(181, 148, 91, .6); box-shadow: 0 .35rem .75rem rgba(6, 3, 2, .5), inset 0 0 0 .13rem rgba(225, 198, 143, .22); color: rgba(251, 244, 228, .9); font-family: var(--police-chapeau); font-size: .7rem; letter-spacing: .02em; }
+  .aide i { width: 1px; height: .8rem; background: rgba(225, 198, 143, .4); }
+  .aide b { font-family: var(--police-cartel); font-weight: 700; font-size: .6rem; letter-spacing: .1em; color: var(--or-clair); }
+</style>
+</head>
+<body>
+<div class="ecran">
+
+  <!-- ====================== DÉCOR : GRAVURE DE LA RUE ====================== -->
+  <div class="decor" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0E5CE"/><stop offset=".5" stop-color="#E5D6B9"/><stop offset="1" stop-color="#D2BD97"/></linearGradient>
+        <linearGradient id="murD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFE4CC"/><stop offset=".55" stop-color="#E4D4B6"/><stop offset="1" stop-color="#CFB993"/></linearGradient>
+        <linearGradient id="murG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3D3B3"/><stop offset="1" stop-color="#C7B18B"/></linearGradient>
+        <linearGradient id="zinc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A3AEB1"/><stop offset="1" stop-color="#7B8A91"/></linearGradient>
+        <linearGradient id="vitre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5C5040"/><stop offset=".55" stop-color="#3D342A"/><stop offset="1" stop-color="#2A241D"/></linearGradient>
+        <linearGradient id="vitrine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B0"/><stop offset=".55" stop-color="#ECB96C"/><stop offset="1" stop-color="#C07C33"/></linearGradient>
+        <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DCC3"/><stop offset="1" stop-color="#BFA981"/></linearGradient>
+        <linearGradient id="enseigne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C322B"/><stop offset="1" stop-color="#1A1F1A"/></linearGradient>
+        <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE2A0" stop-opacity=".92"/><stop offset=".45" stop-color="#FFD98C" stop-opacity=".36"/><stop offset="1" stop-color="#FFD98C" stop-opacity="0"/></radialGradient>
+        <pattern id="hachure" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#2E2217" stroke-width="1.1" opacity=".5"/></pattern>
+        <pattern id="pierre" width="88" height="28" patternUnits="userSpaceOnUse">
+          <path d="M0 0H88" stroke="#8E7656" stroke-width="1" opacity=".32"/>
+          <path d="M22 0v14M66 14v14" stroke="#8E7656" stroke-width="1" opacity=".2"/>
+        </pattern>
+        <pattern id="paves" width="120" height="56" patternUnits="userSpaceOnUse">
+          <rect width="120" height="56" fill="#CDBA98"/>
+          <g fill="#D9C8A8" stroke="#8E7A5E" stroke-width="1.6" opacity=".9">
+            <rect x="2" y="3" width="34" height="10" rx="4"/><rect x="40" y="3" width="36" height="10" rx="4"/><rect x="80" y="3" width="36" height="10" rx="4"/>
+            <rect x="-14" y="17" width="40" height="11" rx="4"/><rect x="30" y="17" width="42" height="11" rx="4"/><rect x="76" y="17" width="40" height="11" rx="4"/>
+            <rect x="4" y="32" width="46" height="12" rx="5"/><rect x="54" y="32" width="46" height="12" rx="5"/><rect x="104" y="32" width="44" height="12" rx="5" transform="translate(-28,0)"/>
+            <rect x="-18" y="48" width="52" height="13" rx="5"/><rect x="38" y="48" width="52" height="13" rx="5"/><rect x="94" y="48" width="52" height="13" rx="5"/>
+          </g>
+        </pattern>
+        <pattern id="fer" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0M7 14V0" stroke="#241C14" stroke-width="2"/><path d="M0 4H14M0 10H14" stroke="#241C14" stroke-width="1.2" opacity=".8"/></pattern>
+      </defs>
+
+      <!-- Ciel -->
+      <rect width="1600" height="900" fill="url(#ciel)"/>
+      <ellipse cx="560" cy="260" rx="430" ry="230" fill="#FFF3D6" opacity=".6"/>
+
+      <!-- ===== Paris lointain (entre les deux immeubles) ===== -->
+      <g opacity=".7">
+        <path d="M330 752V566l34-24 34 20 38-52 46 30 30-20V752Z" fill="#CDB994"/>
+        <path d="M470 752V500c0-36 26-62 56-62s56 26 56 62v252Z" fill="#D8C5A2"/>
+        <path d="M526 436c24 0 38 22 38 46s-14 40-38 40-38-16-38-40 14-46 38-46Z" fill="#C0AA83" opacity=".85"/>
+        <path d="M522 424h8v22h-8z" fill="#C0AA83"/>
+        <path d="M600 752V604l38-16 38 14 28-22V752Z" fill="#D2BE9A"/>
+        <path d="M690 752V650l26-10 26 10v102Z" fill="#D8C7A6"/>
+        <g fill="#9D8765" opacity=".6">
+          <rect x="508" y="522" width="11" height="28" rx="5"/><rect x="540" y="522" width="11" height="28" rx="5"/><rect x="508" y="574" width="11" height="28" rx="5"/><rect x="540" y="574" width="11" height="28" rx="5"/>
+          <rect x="448" y="640" width="14" height="30" rx="4"/><rect x="486" y="640" width="14" height="30" rx="4"/><rect x="616" y="656" width="12" height="28" rx="4"/><rect x="652" y="656" width="12" height="28" rx="4"/>
+        </g>
+        <g stroke="#9D8765" stroke-width="4" opacity=".5"><path d="M372 580v-74M406 574v-64M578 470v-40M474 500v-56"/></g>
+      </g>
+      <!-- Arbres lointains -->
+      <g opacity=".62">
+        <path d="M622 752v-64M624 700l-18-22M624 690l16-20" stroke="#7B6647" stroke-width="5" fill="none"/>
+        <ellipse cx="616" cy="660" rx="48" ry="40" fill="#BBA57E"/><ellipse cx="648" cy="676" rx="34" ry="28" fill="#C4AF89"/>
+        <path d="M716 752v-56" stroke="#7B6647" stroke-width="5" fill="none"/>
+        <ellipse cx="716" cy="672" rx="42" ry="36" fill="#BBA57E"/>
+        <path d="M356 752v-54" stroke="#7B6647" stroke-width="4" fill="none"/>
+        <ellipse cx="356" cy="674" rx="38" ry="34" fill="#BBA57E"/>
+      </g>
+
+      <!-- ===== Immeuble de gauche : BOULANGERIE ===== -->
+      <g>
+        <rect x="-40" y="16" width="374" height="736" fill="url(#murG)"/>
+        <rect x="-40" y="16" width="374" height="736" fill="url(#pierre)" opacity=".55"/>
+        <!-- Toit de zinc -->
+        <rect x="-40" y="6" width="378" height="102" fill="url(#zinc)"/>
+        <g stroke="#5F6E75" stroke-width="2.5" opacity=".65"><path d="M24 6V108M94 6V108M164 6V108M234 6V108M304 6V108"/></g>
+        <rect x="-40" y="100" width="378" height="17" fill="#CDB993"/>
+        <path d="M-40 117H338" stroke="#8E7656" stroke-width="2.5"/>
+        <!-- Fenêtres (3 colonnes) -->
+        <g transform="translate(10 140)">
+          <rect width="84" height="102" fill="#F1E4C8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="70" height="88" fill="url(#vitre)"/><path d="M42 7v88M7 51h70" stroke="#EFE2C8" stroke-width="4.5"/><path d="M12 26L46 10" stroke="#FFF3D6" stroke-width="3.5" opacity=".22"/>
+        </g>
+        <g transform="translate(124 140)">
+          <rect width="84" height="102" fill="#F1E4C8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="70" height="88" fill="url(#vitrine)" opacity=".88"/><path d="M42 7v88M7 51h70" stroke="#EFE2C8" stroke-width="4.5"/>
+        </g>
+        <g transform="translate(238 140)">
+          <rect width="84" height="102" fill="#F1E4C8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="70" height="88" fill="url(#vitre)"/><path d="M42 7v88M7 51h70" stroke="#EFE2C8" stroke-width="4.5"/>
+        </g>
+        <rect x="-20" y="250" width="352" height="6" fill="#3A3027"/><rect x="-20" y="259" width="352" height="20" fill="url(#fer)" opacity=".82"/><path d="M-20 279H332" stroke="#241C14" stroke-width="4"/>
+        <g transform="translate(0 30)">
+          <g transform="translate(10 140)">
+            <rect width="84" height="102" fill="#F1E4C8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="70" height="88" fill="url(#vitre)"/><path d="M42 7v88M7 51h70" stroke="#EFE2C8" stroke-width="4.5"/><path d="M12 26L46 10" stroke="#FFF3D6" stroke-width="3.5" opacity=".2"/>
+          </g>
+          <g transform="translate(124 140)">
+            <rect width="84" height="102" fill="#F1E4C8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="70" height="88" fill="url(#vitre)"/><path d="M42 7v88M7 51h70" stroke="#EFE2C8" stroke-width="4.5"/><path d="M12 26L46 10" stroke="#FFF3D6" stroke-width="3.5" opacity=".2"/>
+          </g>
+          <g transform="translate(238 140)">
+            <rect width="84" height="102" fill="#F1E4C8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="70" height="88" fill="url(#vitre)"/><path d="M42 7v88M7 51h70" stroke="#EFE2C8" stroke-width="4.5"/><path d="M12 26L46 10" stroke="#FFF3D6" stroke-width="3.5" opacity=".2"/>
+          </g>
+        </g>
+        <rect x="-20" y="438" width="352" height="6" fill="#3A3027"/><rect x="-20" y="447" width="352" height="18" fill="url(#fer)" opacity=".8"/><path d="M-20 465H332" stroke="#241C14" stroke-width="4"/>
+        <!-- Boutique : boulangerie -->
+        <rect x="-40" y="556" width="374" height="14" fill="#CDB993"/>
+        <path d="M-40 570H334" stroke="#8E7656" stroke-width="2.5"/>
+        <rect x="-40" y="570" width="374" height="190" fill="#2A3630"/>
+        <rect x="-40" y="570" width="374" height="190" fill="none" stroke="#B5945B" stroke-width="3"/>
+        <text x="140" y="606" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="23" letter-spacing="5" fill="#E1C68F">BOULANGERIE</text>
+        <!-- Auvent rayé -->
+        <g>
+          <path d="M-20 616H320L306 662H-34Z" fill="#F1E5CC"/>
+          <g fill="#7A2021">
+            <path d="M-16 616h26l-5 46h-25zM36 616h26l-5 46h-25zM88 616h26l-5 46h-25zM140 616h26l-5 46h-25zM192 616h26l-5 46h-25zM244 616h26l-5 46h-25zM292 616h22l-4 46h-22z"/>
+          </g>
+          <path d="M-34 662H306" stroke="#3A2A1C" stroke-width="3"/>
+          <g fill="#F1E5CC" stroke="#3A2A1C" stroke-width="2">
+            <path d="M-34 662a12 12 0 0 0 24 0ZM-10 662a12 12 0 0 0 24 0ZM14 662a12 12 0 0 0 24 0ZM38 662a12 12 0 0 0 24 0ZM62 662a12 12 0 0 0 24 0ZM86 662a12 12 0 0 0 24 0ZM110 662a12 12 0 0 0 24 0ZM134 662a12 12 0 0 0 24 0ZM158 662a12 12 0 0 0 24 0ZM182 662a12 12 0 0 0 24 0ZM206 662a12 12 0 0 0 24 0ZM230 662a12 12 0 0 0 24 0ZM254 662a12 12 0 0 0 24 0ZM278 662a12 12 0 0 0 24 0Z"/>
+          </g>
+        </g>
+        <!-- Vitrine chaude et porte -->
+        <rect x="-12" y="678" width="222" height="68" fill="url(#vitrine)" stroke="#B5945B" stroke-width="4"/>
+        <path d="M64 678v68M140 678v68" stroke="#2A241C" stroke-width="4"/>
+        <g fill="#B9762F" opacity=".85"><ellipse cx="26" cy="724" rx="22" ry="9"/><ellipse cx="102" cy="724" rx="24" ry="10"/><ellipse cx="180" cy="724" rx="22" ry="9"/></g>
+        <g stroke="#7A4A1E" stroke-width="2" fill="none" opacity=".55"><path d="M14 724c6-4 14-4 20 0M90 724c8-5 18-5 24 0M168 724c6-4 14-4 20 0"/></g>
+        <rect x="232" y="672" width="74" height="88" fill="#1D2621" stroke="#B5945B" stroke-width="4"/>
+        <rect x="243" y="684" width="52" height="42" fill="url(#vitrine)" opacity=".85"/>
+        <circle cx="296" cy="726" r="4" fill="#E1C68F"/>
+        <rect x="310" y="570" width="24" height="190" fill="url(#hachure)" opacity=".4"/>
+      </g>
+
+      <!-- ===== Immeuble de droite : MIRROR SHINE, n° 14 ===== -->
+      <g>
+        <rect x="770" y="-10" width="850" height="762" fill="url(#murD)"/>
+        <rect x="770" y="-10" width="850" height="762" fill="url(#pierre)" opacity=".5"/>
+        <!-- Toit de zinc -->
+        <rect x="756" y="-10" width="870" height="104" fill="url(#zinc)"/>
+        <g stroke="#5F6E75" stroke-width="2.5" opacity=".7">
+          <path d="M810 -10V94M888 -10V94M966 -10V94M1044 -10V94M1122 -10V94M1200 -10V94M1278 -10V94M1356 -10V94M1434 -10V94M1512 -10V94M1590 -10V94"/>
+        </g>
+        <rect x="756" y="84" width="870" height="12" fill="#6F7E85"/>
+        <rect x="758" y="96" width="866" height="17" fill="#D8C6A4"/>
+        <path d="M758 113H1626" stroke="#8E7656" stroke-width="2.5"/>
+        <!-- Refends -->
+        <g stroke="#B7A07B" stroke-width="2" opacity=".5"><path d="M1144 113V600M1332 113V600M1520 113V600"/></g>
+
+        <!-- Étage 1 : 6 fenêtres -->
+        <g>
+          <g transform="translate(837 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".24"/></g>
+          <g transform="translate(969 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".24"/></g>
+          <g transform="translate(1101 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".24"/></g>
+          <g transform="translate(1233 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitrine)" opacity=".92"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M10 104c14-22 24-24 34-10 10-8 20-6 28 6v14H10Z" fill="#8F5A2A" opacity=".45"/></g>
+          <g transform="translate(1365 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".24"/></g>
+          <g transform="translate(1497 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".24"/></g>
+        </g>
+        <!-- Balcon filant 1 -->
+        <rect x="796" y="268" width="820" height="7" fill="#3A3027"/>
+        <rect x="796" y="278" width="820" height="22" fill="url(#fer)" opacity=".85"/>
+        <path d="M796 300H1616" stroke="#241C14" stroke-width="4"/>
+        <rect x="796" y="304" width="820" height="10" fill="#2E2217" opacity=".22"/>
+
+        <!-- Étage 2 -->
+        <g transform="translate(0 36)">
+          <g transform="translate(837 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".2"/></g>
+          <g transform="translate(969 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitrine)" opacity=".88"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M10 104c14-22 24-24 34-10 10-8 20-6 28 6v14H10Z" fill="#8F5A2A" opacity=".4"/></g>
+          <g transform="translate(1101 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".2"/></g>
+          <g transform="translate(1233 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".2"/></g>
+          <g transform="translate(1365 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".2"/></g>
+          <g transform="translate(1497 146)"><rect width="86" height="118" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="104" fill="url(#vitre)"/><path d="M43 7v104M7 57h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 32L50 10" stroke="#FFF3D6" stroke-width="4" opacity=".2"/></g>
+        </g>
+        <rect x="796" y="442" width="820" height="7" fill="#3A3027"/>
+        <rect x="796" y="452" width="820" height="18" fill="url(#fer)" opacity=".82"/>
+        <path d="M796 470H1616" stroke="#241C14" stroke-width="4"/>
+
+        <!-- Étage 3 -->
+        <g>
+          <g transform="translate(837 486)"><rect width="86" height="90" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="76" fill="url(#vitre)"/><path d="M43 7v76M7 45h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 28L46 10" stroke="#FFF3D6" stroke-width="3.5" opacity=".22"/></g>
+          <g transform="translate(969 486)"><rect width="86" height="90" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="76" fill="url(#vitre)"/><path d="M43 7v76M7 45h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 28L46 10" stroke="#FFF3D6" stroke-width="3.5" opacity=".22"/></g>
+          <g transform="translate(1101 486)"><rect width="86" height="90" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="76" fill="url(#vitre)"/><path d="M43 7v76M7 45h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 28L46 10" stroke="#FFF3D6" stroke-width="3.5" opacity=".22"/></g>
+          <g transform="translate(1233 486)"><rect width="86" height="90" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="76" fill="url(#vitrine)" opacity=".9"/><path d="M43 7v76M7 45h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M10 76c14-18 24-20 34-8 10-6 20-4 28 6v10H10Z" fill="#8F5A2A" opacity=".4"/></g>
+          <g transform="translate(1365 486)"><rect width="86" height="90" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="76" fill="url(#vitre)"/><path d="M43 7v76M7 45h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 28L46 10" stroke="#FFF3D6" stroke-width="3.5" opacity=".22"/></g>
+          <g transform="translate(1497 486)"><rect width="86" height="90" fill="#F5ECD8" stroke="#8E7656" stroke-width="2.5"/><rect x="7" y="7" width="72" height="76" fill="url(#vitre)"/><path d="M43 7v76M7 45h72" stroke="#F1E5CC" stroke-width="4.5"/><path d="M12 28L46 10" stroke="#FFF3D6" stroke-width="3.5" opacity=".22"/></g>
+        </g>
+
+        <!-- Corniche du rez-de-chaussée -->
+        <rect x="758" y="584" width="866" height="20" fill="#D8C6A4"/>
+        <path d="M758 584H1626M758 604H1626" stroke="#8E7656" stroke-width="2.5"/>
+
+        <!-- Devanture MIRROR SHINE -->
+        <rect x="778" y="604" width="848" height="158" fill="url(#enseigne)"/>
+        <rect x="778" y="604" width="848" height="158" fill="none" stroke="#B5945B" stroke-width="3"/>
+        <rect x="786" y="612" width="832" height="142" fill="none" stroke="#B5945B" stroke-width="1" opacity=".55"/>
+        <text x="806" y="649" font-family="Cinzel, serif" font-weight="700" font-size="36" letter-spacing="6" fill="#E1C68F" style="paint-order: stroke; stroke: #2a1a0c; stroke-width: 2px;">MIRROR SHINE</text>
+        <text x="808" y="667" font-family="Cinzel, serif" font-weight="600" font-size="10.5" letter-spacing="5" fill="#C9A566">CIREUR — N° 14</text>
+        <!-- Vitrines -->
+        <rect x="796" y="680" width="284" height="70" fill="url(#vitrine)" stroke="#B5945B" stroke-width="4"/>
+        <path d="M890 680v70M984 680v70" stroke="#2A241C" stroke-width="4"/>
+        <g fill="#2E2218">
+          <path d="M804 736c7-9 17-9 23-3 6-4 16-5 23 3v7h-46Z"/><path d="M898 738c7-9 17-9 23-3 6-4 16-5 23 3v5h-46Z"/><path d="M992 736c7-9 17-9 23-3 6-4 16-5 23 3v7h-46Z"/>
+        </g>
+        <g fill="#7A2021" opacity=".85"><path d="M802 744h48v4h-48zM896 744h48v4h-48zM990 744h48v4h-48z"/></g>
+        <!-- Porte -->
+        <rect x="1096" y="674" width="72" height="88" fill="#243029" stroke="#B5945B" stroke-width="4"/>
+        <rect x="1107" y="685" width="50" height="46" fill="url(#vitrine)" opacity=".9"/>
+        <circle cx="1161" cy="726" r="4.5" fill="#E1C68F"/>
+        <!-- Vitrines de droite -->
+        <rect x="1186" y="680" width="222" height="70" fill="url(#vitrine)" stroke="#B5945B" stroke-width="4"/>
+        <path d="M1260 680v70M1334 680v70" stroke="#2A241C" stroke-width="4"/>
+        <g fill="#2E2218">
+          <path d="M1194 736c7-9 17-9 23-3 6-4 16-5 23 3v7h-46Z"/><path d="M1268 738c7-9 17-9 23-3 6-4 16-5 23 3v5h-46Z"/><path d="M1342 736c7-9 17-9 23-3 6-4 16-5 23 3v7h-46Z"/>
+        </g>
+        <g fill="#7A2021" opacity=".85"><path d="M1192 744h48v4h-48zM1266 744h48v4h-48zM1340 744h48v4h-48z"/></g>
+        <rect x="1426" y="680" width="176" height="70" fill="url(#vitrine)" stroke="#B5945B" stroke-width="4"/>
+        <path d="M1484 680v70M1542 680v70" stroke="#2A241C" stroke-width="4"/>
+        <g fill="#2E2218">
+          <path d="M1434 736c7-9 17-9 23-3 6-4 16-5 23 3v7h-46Z"/><path d="M1492 738c7-9 17-9 23-3 6-4 16-5 23 3v5h-46Z"/><path d="M1550 736c7-9 17-9 23-3 6-4 16-5 23 3v7h-46Z"/>
+        </g>
+        <g fill="#7A2021" opacity=".85"><path d="M1432 744h48v4h-48zM1490 744h48v4h-48zM1548 744h48v4h-48z"/></g>
+        <!-- Enseigne suspendue ovale -->
+        <path d="M796 620H752" stroke="#241C14" stroke-width="4"/>
+        <ellipse cx="744" cy="640" rx="27" ry="35" fill="#243029" stroke="#B5945B" stroke-width="4"/>
+        <ellipse cx="744" cy="640" rx="19" ry="27" fill="none" stroke="#B5945B" stroke-width="1.4" opacity=".7"/>
+        <text x="744" y="650" text-anchor="middle" font-family="'Playfair Display', serif" font-weight="800" font-size="29" fill="#E1C68F">14</text>
+        <!-- Hachures d'ombre -->
+        <rect x="1520" y="113" width="106" height="471" fill="url(#hachure)" opacity=".22"/>
+      </g>
+
+      <!-- ===== Sol : trottoir, chaussée pavée ===== -->
+      <rect x="0" y="752" width="1600" height="148" fill="url(#sol)"/>
+      <rect x="0" y="752" width="1600" height="9" fill="#F1E6CF"/>
+      <path d="M0 752H1600" stroke="#7C684D" stroke-width="3"/>
+      <path d="M0 812H1600" stroke="#7C684D" stroke-width="4"/>
+      <rect x="0" y="816" width="1600" height="84" fill="url(#paves)"/>
+      <rect x="0" y="816" width="1600" height="84" fill="url(#hachure)" opacity=".13"/>
+      <g stroke="#9C8768" stroke-width="2" opacity=".55">
+        <path d="M0 782H1600M180 752L80 812M470 752L420 812M770 752L790 812M1070 752L1160 812M1360 752L1510 812"/>
+      </g>
+      <path d="M0 758H770L1000 816H0Z" fill="#33261A" opacity=".2"/>
+      <path d="M0 812L1000 816L760 900H0Z" fill="#33261A" opacity=".17"/>
+
+      <!-- Réverbère à gaz -->
+      <g>
+        <circle cx="362" cy="352" r="185" fill="url(#halo)"/>
+        <ellipse cx="362" cy="802" rx="26" ry="8" fill="#2A2017" opacity=".55"/>
+        <path d="M350 800h24l-4-120h-16Z" fill="#22271F"/>
+        <rect x="354" y="430" width="16" height="262" fill="#22271F"/>
+        <rect x="349" y="560" width="26" height="8" rx="3" fill="#3A4036"/>
+        <rect x="351" y="700" width="22" height="10" rx="3" fill="#3A4036"/>
+        <path d="M334 350c0-14 12-22 28-22s28 8 28 22l-8 44h-40Z" fill="#FFE2A0" stroke="#22271F" stroke-width="5"/>
+        <path d="M342 350v44M362 334v60M382 350v44" stroke="#22271F" stroke-width="3"/>
+        <path d="M330 398h64l-6 10h-52Z" fill="#22271F"/>
+        <path d="M334 334l28-22 28 22Z" fill="#22271F"/>
+        <rect x="358" y="304" width="8" height="12" fill="#22271F"/>
+      </g>
+
+      <!-- Réverbère d'arrière-plan -->
+      <g opacity=".85">
+        <circle cx="1572" cy="430" r="110" fill="url(#halo)"/>
+        <rect x="1568" y="470" width="9" height="300" fill="#22271F"/>
+        <path d="M1552 476c0-8 8-14 20-14s20 6 20 14l-5 30h-30Z" fill="#FFE2A0" stroke="#22271F" stroke-width="4"/>
+        <path d="M1548 506h48l-5 8h-38Z" fill="#22271F"/>
+      </g>
+
+      <!-- Passants en silhouette -->
+      <g fill="#2C2118">
+        <!-- Monsieur en haut-de-forme, canne à la main -->
+        <g transform="translate(452 0)">
+          <ellipse cx="42" cy="797" rx="36" ry="8" opacity=".4"/>
+          <rect x="26" y="608" width="31" height="33" rx="4"/>
+          <ellipse cx="41" cy="642" rx="28" ry="5.5"/>
+          <circle cx="41" cy="659" r="13"/>
+          <path d="M18 674c8-6 40-6 48 0l12 72H8Z"/>
+          <path d="M8 684c-8 20-9 36-5 52" stroke="#2C2118" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path d="M66 682c10 14 12 30 10 44" stroke="#2C2118" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <path d="M77 722L88 792" stroke="#2C2118" stroke-width="4" stroke-linecap="round"/>
+          <rect x="20" y="744" width="16" height="46"/><rect x="46" y="744" width="16" height="46"/>
+          <ellipse cx="25" cy="793" rx="15" ry="5.5"/><ellipse cx="57" cy="793" rx="18" ry="5.5"/>
+        </g>
+        <!-- Dame au chapeau, longue robe et manchon -->
+        <g transform="translate(576 0)">
+          <ellipse cx="34" cy="797" rx="46" ry="8" opacity=".4"/>
+          <ellipse cx="36" cy="630" rx="27" ry="8"/>
+          <path d="M22 630c-2-16 4-24 14-24s16 8 14 24Z"/>
+          <path d="M48 610c8-6 16-6 20-2" stroke="#2C2118" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <circle cx="36" cy="648" r="12"/>
+          <circle cx="53" cy="645" r="8"/>
+          <path d="M22 662c8-4 20-4 28 0l6 40H16Z"/>
+          <path d="M16 698h40l30 94H-20Z"/>
+          <path d="M30 706l-8 80M46 706l10 80" stroke="#59452F" stroke-width="2" opacity=".55"/>
+          <path d="M60 678c10 6 12 18 8 30" stroke="#2C2118" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <ellipse cx="72" cy="716" rx="11" ry="13"/>
+        </g>
+        <!-- Gavroche au béret -->
+        <g transform="translate(668 0)">
+          <ellipse cx="22" cy="797" rx="20" ry="5" opacity=".35"/>
+          <path d="M8 702h28l4 26H4Z"/>
+          <ellipse cx="21" cy="702" rx="17" ry="5"/>
+          <circle cx="21" cy="692" r="10"/>
+          <path d="M6 690c4-12 26-12 30 0Z"/>
+          <path d="M2 694c-4 10-2 18 4 24" stroke="#2C2118" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <rect x="8" y="728" width="9" height="34"/><rect x="25" y="728" width="9" height="34"/>
+          <rect x="5" y="760" width="13" height="32"/><rect x="23" y="760" width="13" height="32"/>
+          <ellipse cx="10" cy="793" rx="10" ry="4"/><ellipse cx="30" cy="793" rx="10" ry="4"/>
+        </g>
+      </g>
+
+      <!-- Caisse et tabouret du cireur -->
+      <g>
+        <rect x="706" y="764" width="50" height="30" rx="3" fill="#3A2B1D" stroke="#B5945B" stroke-width="3"/>
+        <rect x="710" y="768" width="42" height="6" fill="#7A2021"/>
+        <path d="M728 756c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="#B5945B" stroke-width="3"/>
+        <ellipse cx="742" cy="742" rx="23" ry="6" fill="#7A2021" stroke="#3A0C0E" stroke-width="2"/>
+        <path d="M724 748l6 42M760 748l-6 42" stroke="#2C2118" stroke-width="4"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ====================== HUD ====================== -->
+  <div class="hud">
+
+    <!-- Bandeau objectif -->
+    <section class="plaque plaque--bois objectif coin-hg">
+      <i class="fleurons" style="--fleurons-taille:1.55rem;filter:brightness(1.45) saturate(.75) drop-shadow(0 1px 1px rgba(0,0,0,.6));"></i>
+      <div class="rangee entre" style="position:relative;z-index:1;">
+        <span class="sur-titre sur-titre--or">Objectif</span>
+        <span class="cartel" style="color:rgba(251,244,228,.72);font-size:.58rem;">Jour 4</span>
+      </div>
+      <div class="objectif__titre" style="position:relative;z-index:1;">300 <span class="euros">€</span> pour louer le local</div>
+      <div class="objectif__jauge" style="position:relative;z-index:1;">
+        <div class="colonne">
+          <span class="objectif__caisse">118 <small>€</small></span>
+          <span class="objectif__sur">sur 300 €</span>
+        </div>
+        <div class="jauge" role="progressbar" aria-valuenow="39" aria-valuemin="0" aria-valuemax="100" style="--v:39">
+          <div class="jauge__piste"><div class="jauge__remplissage"></div></div>
+          <div class="jauge__cadran">39%</div>
+        </div>
+      </div>
+      <div class="objectif__pied" style="position:relative;z-index:1;">
+        <div class="stat"><span class="stat__cle">Clients servis</span><span class="stat__val">2 <small>/ 4</small></span></div>
+        <div class="stat"><span class="stat__cle">Jour</span><span class="stat__val">4</span></div>
+        <div class="stat"><span class="stat__cle">Banc</span><span class="stat__val">4 <small>clients</small></span></div>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div class="centre-haut">
+      <div class="toast" role="status">
+        <span class="sceau sceau--carmin"><span class="gros">C</span><i class="goutte"></i></span>
+        <span class="toast__txt"><b>Carnet</b>Chapitre I — Mme Berthe t'attend près de la boulangerie.</span>
+      </div>
+    </div>
+
+    <!-- Bouton caisse + pause -->
+    <div class="coin-hd">
+      <button class="btn btn--carmin btn--lg btn-caisse" aria-label="Ouvrir la caisse">
+        <span class="piece">€</span>
+        <span class="btn-caisse__txt"><small>Tenir le livre</small><b>Caisse</b></span>
+        <span class="touche" style="margin-left:.25rem;">C</span>
+      </button>
+      <button class="btn-rond btn-rond--or btn-rond--pause" aria-label="Pause">PAUSE<br><span style="font-size:.46rem;opacity:.75;">Échap</span></button>
+    </div>
+
+    <!-- Étiquettes du monde -->
+    <div class="coin-bg">
+      <div class="etiquette etiquette--client"><span class="touche touche--claire">E</span> Prendre en charge Mme Berthe</div>
+      <div class="etiquette etiquette--passant"><span class="touche touche--claire">E</span> Passant — Inviter</div>
+      <div class="etiquette etiquette--neutre"><span class="touche touche--claire">E</span> Panneau — Améliorations</div>
+    </div>
+
+    <!-- Bulles du boniment -->
+    <div class="coin-bd">
+      <div class="bulle">
+        <div class="bulle__qui">Le cireur</div>
+        <div class="bulle__txt">« Approchez, monsieur ! Un lustre comme au grand bal, en trois gestes et sans une éclaboussure. »</div>
+      </div>
+      <div class="bulle bulle--carmin">
+        <div class="bulle__qui">M. Trotignon — il s'assoit</div>
+        <div class="bulle__txt">« Va pour un lustre. Mais pas une goutte sur mes guêtres. »</div>
+      </div>
+      <div class="b-resultat"><span class="sceau sceau--or"><span class="gros" style="font-size:.72rem;">+1</span></span><span><b>Résultat</b>Client ajouté à la tournée · 14 €</span></div>
+    </div>
+
+    <!-- Aide -->
+    <div class="bas-centre">
+      <div class="aide">
+        <span><b>ZQSD</b> marcher</span><i></i><span><b>E</b> agir</span><i></i><span><b>CLIC DROIT</b> caméra</span><i></i><span><b>MOLETTE</b> zoom</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

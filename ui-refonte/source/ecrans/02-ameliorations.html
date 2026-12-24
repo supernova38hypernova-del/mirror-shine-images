@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Améliorations</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  .panneau--amelio { position: absolute; left: 8.8rem; top: 1.8rem; width: 62.4rem; padding: 1.25rem 1.65rem 1.15rem; }
+  .amelio-entete { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .amelio-entete .titre { font-size: 2.1rem; line-height: 1; margin-top: .18rem; }
+  .caisse-mini { display: flex; align-items: center; gap: .8rem; padding: .55rem .9rem .55rem .75rem; border-radius: .45rem; }
+  .caisse-mini .piece { width: 1.95rem; height: 1.95rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--police-titre); font-weight: 800; font-size: 1.08rem; color: #3a2712; background: radial-gradient(circle at 36% 28%, #f9ebcd 0%, #ddbd80 44%, #8a6a38 100%); border: .1rem solid #5c421f; box-shadow: inset 0 .06rem .1rem rgba(255,255,255,.75), inset 0 -.12rem .18rem rgba(80,52,20,.5), 0 .14rem .26rem rgba(0,0,0,.5); }
+  .caisse-mini__val { font-family: var(--police-chiffres); font-weight: 800; font-size: 1.6rem; line-height: 1; color: var(--or-pale); text-shadow: 0 1px 2px rgba(0,0,0,.5); white-space: nowrap; }
+  .caisse-mini__val small { font-family: var(--police-titre); font-size: .84em; }
+  .caisse-mini .sur-titre { display: block; margin-bottom: .22rem; }
+
+  .grille-amelio { display: flex; flex-direction: column; gap: .3rem; margin-top: .8rem; }
+  .amelio { display: grid; grid-template-columns: minmax(0, 1fr) 10.4rem 5.2rem 11.4rem; align-items: center; gap: .8rem; padding: .4rem .55rem .4rem .95rem; border-left: .24rem solid var(--or); }
+  .amelio--achete { border-left-color: var(--vert); background: linear-gradient(165deg, #f4eee1 0%, #ebe1cc 100%); }
+  .amelio--bloque { border-left-color: var(--encre-pale); background: linear-gradient(165deg, #f3ecdf 0%, #e8dfcc 100%); }
+  .amelio__nom .titre--petit { font-size: 1.11rem; line-height: 1.16; }
+  .amelio--achete .titre--petit { color: var(--encre-douce); }
+  .amelio__desc { font-size: .93rem; line-height: 1.2; color: var(--encre-douce); margin-top: .05rem; }
+  .amelio__prix { text-align: right; }
+  .amelio__prix .prix { font-size: 1.22rem; }
+  .prix--paye { color: var(--encre-pale); text-decoration: line-through; text-decoration-color: rgba(138,106,56,.6); text-decoration-thickness: 1px; }
+  .amelio__acte { justify-self: end; display: flex; justify-content: flex-end; }
+  .amelio__acte .btn--sm { min-width: 8.6rem; }
+  .amelio__acte .cartel { color: var(--or-fonce); font-size: .6rem; }
+  .amelio__etat { display: flex; }
+  .amelio__etat .pastille { white-space: nowrap; }
+  .amelio .etat { font-size: .58rem; }
+
+  .amelio-pied { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .85rem; }
+  .amelio-pied p { font-family: var(--police-texte); font-style: italic; font-size: .95rem; color: var(--encre-douce); line-height: 1.2; }
+  .amelio-pied p b { font-style: normal; font-weight: 700; color: var(--encre); }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="fond fond--flou" style="background-image:url(../img/boutique.png)"></div>
+  <div class="voile voile--panneau"></div>
+
+  <main class="panneau panneau--amelio">
+    <i class="fleurons"></i>
+
+    <header class="amelio-entete">
+      <div>
+        <div class="sur-titre">Le matériel du cireur</div>
+        <h1 class="titre">Améliorations</h1>
+        <div class="sous-titre" style="margin-top:.3rem;">Banc de la rue — deux acquisitions sur huit.</div>
+      </div>
+      <div class="plaque plaque--bois caisse-mini">
+        <span class="piece">€</span>
+        <div>
+          <span class="sur-titre sur-titre--or" style="font-size:.54rem;">Caisse</span>
+          <span class="caisse-mini__val">202 <small>€</small></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="filet-titre" style="margin-top:.65rem;"><i></i></div>
+
+    <div class="grille-amelio">
+
+      <!-- 1 — achetée -->
+      <article class="carte amelio amelio--achete">
+        <div class="amelio__nom">
+          <h3 class="titre--petit">Brosse large</h3>
+          <p class="amelio__desc">Chaque lustrage rend 15 % de plus.</p>
+        </div>
+        <div class="amelio__etat"><span class="pastille pastille--vert">Acquis</span></div>
+        <div class="amelio__prix"><span class="prix prix--paye">25 <small>€</small></span></div>
+        <div class="amelio__acte"><span class="cartel">Payé · jour 2</span></div>
+      </article>
+
+      <!-- 2 — achetée -->
+      <article class="carte amelio amelio--achete">
+        <div class="amelio__nom">
+          <h3 class="titre--petit">Coussin du tabouret</h3>
+          <p class="amelio__desc">Le client s'assoit mieux et patiente plus longtemps.</p>
+        </div>
+        <div class="amelio__etat"><span class="pastille pastille--vert">Acquis</span></div>
+        <div class="amelio__prix"><span class="prix prix--paye">35 <small>€</small></span></div>
+        <div class="amelio__acte"><span class="cartel">Payé · jour 3</span></div>
+      </article>
+
+      <!-- 3 — abordable -->
+      <article class="carte amelio">
+        <div class="amelio__nom">
+          <h3 class="titre--petit">Pancarte au pochoir</h3>
+          <p class="amelio__desc">Plus de passants s'arrêtent devant le banc.</p>
+        </div>
+        <div class="amelio__etat"></div>
+        <div class="amelio__prix"><span class="prix">60 <small>€</small></span></div>
+        <div class="amelio__acte"><button class="btn btn--carmin btn--sm">Acheter</button></div>
+      </article>
+
+      <!-- 4 — abordable -->
+      <article class="carte amelio">
+        <div class="amelio__nom">
+          <h3 class="titre--petit">Enseigne lumineuse</h3>
+          <p class="amelio__desc">La rue remarque le banc de loin, même au crépuscule.</p>
+        </div>
+        <div class="amelio__etat"></div>
+        <div class="amelio__prix"><span class="prix">140 <small>€</small></span></div>
+        <div class="amelio__acte"><button class="btn btn--carmin btn--sm">Acheter</button></div>
+      </article>
+
+      <!-- 5 — abordable, prérequis rempli -->
+      <article class="carte amelio">
+        <div class="amelio__nom">
+          <h3 class="titre--petit">Tabouret de barbier</h3>
+          <p class="amelio__desc">Un siège à dossier : le service monte en gamme.</p>
+        </div>
+        <div class="amelio__etat"><span class="pastille">Coussin acquis</span></div>
+        <div class="amelio__prix"><span class="prix">180 <small>€</small></span></div>
+        <div class="amelio__acte"><button class="btn btn--carmin btn--sm">Acheter</button></div>
+      </article>
+
+      <!-- 6 — trop cher -->
+      <article class="carte amelio">
+        <div class="amelio__nom">
+          <h3 class="titre--petit">Vitrine du quartier</h3>
+          <p class="amelio__desc">Expose tes plus belles paires derrière la vitre.</p>
+        </div>
+        <div class="amelio__etat"></div>
+        <div class="amelio__prix"><span class="prix prix--carmin">320 <small>€</small></span></div>
+        <div class="amelio__acte"><button class="btn btn--parchemin btn--sm est-inactif" disabled>Fonds insuffisants</button></div>
+      </article>
+
+      <!-- 7 — trop cher -->
+      <article class="carte amelio">
+        <div class="amelio__nom">
+          <h3 class="titre--petit">Ceinture à 4 boucles</h3>
+          <p class="amelio__desc">Deux clients servis de front, sans faire attendre.</p>
+        </div>
+        <div class="amelio__etat"></div>
+        <div class="amelio__prix"><span class="prix prix--carmin">350 <small>€</small></span></div>
+        <div class="amelio__acte"><button class="btn btn--parchemin btn--sm est-inactif" disabled>Fonds insuffisants</button></div>
+      </article>
+
+      <!-- 8 — verrouillée -->
+      <article class="carte amelio amelio--bloque">
+        <div class="amelio__nom">
+          <h3 class="titre--petit">Fauteuil de la maison</h3>
+          <p class="amelio__desc">Demande d'abord le Tabouret de barbier.</p>
+        </div>
+        <div class="amelio__etat"><span class="etat etat--attente">Verrouillé</span></div>
+        <div class="amelio__prix"><span class="prix texte-pale">500 <small>€</small></span></div>
+        <div class="amelio__acte"><button class="btn btn--parchemin btn--sm est-inactif" disabled>Verrouillé</button></div>
+      </article>
+    </div>
+
+    <footer class="amelio-pied">
+      <p><b>Chaque achat est définitif</b> et s'applique dès la prochaine tournée.</p>
+      <div class="rangee gap-3">
+        <button class="btn btn--parchemin"><span class="touche">K</span> Carnet</button>
+        <button class="btn btn--bois"><span class="touche">Échap</span> Fermer</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

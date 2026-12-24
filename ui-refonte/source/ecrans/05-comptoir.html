@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Comptoir de la boutique</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  .fond--comptoir { filter: blur(.06rem) saturate(.98) brightness(.96); transform: scale(1.01); }
+  .voile--cote { background:
+      linear-gradient(270deg, rgba(12, 7, 3, .8) 0%, rgba(14, 8, 4, .55) 34%, rgba(16, 9, 5, .16) 62%, rgba(16, 9, 5, .38) 100%),
+      linear-gradient(180deg, rgba(16, 9, 5, .32) 0%, rgba(16, 9, 5, .05) 30%, rgba(14, 8, 4, .5) 100%); }
+
+  .apercu-hg { position: absolute; left: 1.6rem; top: 1.5rem; z-index: 4; width: 21.5rem; padding: 1rem 1.2rem .95rem; }
+  .apercu-hg .titre { font-family: var(--police-titre); font-weight: 800; font-size: 1.7rem; color: var(--ivoire); line-height: 1.05; margin-top: .28rem; text-shadow: 0 2px 3px rgba(0,0,0,.55); }
+  .apercu-hg p { font-family: var(--police-texte); font-size: .95rem; line-height: 1.28; color: rgba(251,244,228,.8); margin-top: .4rem; }
+  .apercu-hg .rangee { margin-top: .65rem; }
+  .reperes { position: absolute; left: 1.6rem; bottom: 1.6rem; z-index: 4; display: flex; flex-direction: column; gap: .5rem; }
+  .repere { display: inline-flex; align-items: center; gap: .55rem; padding: .36rem .9rem .36rem .5rem; width: fit-content; border-radius: .26rem; background: linear-gradient(180deg, rgba(70,47,27,.94), rgba(38,24,13,.96)); border: 1px solid rgba(225,198,143,.62); box-shadow: 0 .35rem .7rem rgba(6,3,2,.5), inset 0 0 0 .1rem rgba(225,198,143,.18); color: var(--ivoire); font-family: var(--police-chapeau); font-size: .78rem; }
+  .repere b { font-family: var(--police-cartel); font-weight: 700; font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; color: var(--or-clair); }
+
+  /* Panneau du comptoir */
+  .panneau--comptoir { position: absolute; right: 1.5rem; top: 1.5rem; bottom: 1.5rem; width: 40.5rem; padding: 1.2rem 1.55rem 1.1rem; display: flex; flex-direction: column; }
+  .comptoir-entete { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; }
+  .comptoir-entete .titre { font-size: 1.92rem; line-height: 1.02; margin-top: .2rem; }
+  .comptoir-entete .sous-titre { margin-top: .28rem; }
+  .caisse-mini { display: flex; align-items: center; gap: .65rem; padding: .45rem .8rem .45rem .6rem; border-radius: .42rem; flex: none; }
+  .caisse-mini .piece { width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--police-titre); font-weight: 800; font-size: .98rem; color: #3a2712; background: radial-gradient(circle at 36% 28%, #f9ebcd 0%, #ddbd80 44%, #8a6a38 100%); border: .1rem solid #5c421f; box-shadow: inset 0 .06rem .1rem rgba(255,255,255,.75), inset 0 -.12rem .18rem rgba(80,52,20,.5), 0 .14rem .26rem rgba(0,0,0,.5); }
+  .caisse-mini__val { font-family: var(--police-chiffres); font-weight: 800; font-size: 1.4rem; line-height: 1; color: var(--or-pale); text-shadow: 0 1px 2px rgba(0,0,0,.5); white-space: nowrap; }
+  .caisse-mini__val small { font-family: var(--police-titre); font-size: .84em; }
+  .caisse-mini .sur-titre { display: block; margin-bottom: .18rem; }
+
+  .inventaire-strip { margin-top: .75rem; border-radius: .45rem; padding: .62rem 1rem .58rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .compteur { display: flex; flex-direction: column; gap: .2rem; }
+  .compteur__cle { font-family: var(--police-cartel); font-weight: 700; font-size: .53rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(243,226,192,.94); }
+  .compteur__val { font-family: var(--police-chiffres); font-weight: 700; font-size: 1.08rem; line-height: 1; color: var(--ivoire); white-space: nowrap; }
+  .compteur__val small { font-family: var(--police-texte); font-size: .82em; font-weight: 500; color: rgba(251,244,228,.68); }
+
+  .liste-meubles { display: flex; flex-direction: column; gap: .32rem; margin-top: .8rem; }
+  .meuble { display: grid; grid-template-columns: 4.9rem minmax(0, 1fr) 4rem 10.3rem; align-items: center; gap: .65rem; padding: .5rem .5rem .5rem .7rem; border-left: .24rem solid var(--or); }
+  .meuble--installe { border-left-color: var(--vert); background: linear-gradient(165deg, #f4eee1 0%, #ebe1cc 100%); }
+  .meuble--cher { border-left-color: var(--encre-pale); }
+  .meuble .pastille { justify-content: center; padding-left: .35rem; padding-right: .45rem; font-size: .56rem; letter-spacing: .1em; }
+  .meuble__nom .titre--petit { font-size: 1.12rem; line-height: 1.14; }
+  .meuble--installe .titre--petit { color: var(--encre-douce); }
+  .meuble__desc { font-family: var(--police-texte); font-size: .9rem; line-height: 1.2; color: var(--encre-douce); margin-top: .06rem; }
+  .meuble__prix { text-align: right; }
+  .meuble__prix .prix { font-size: 1.14rem; }
+  .meuble__acte { justify-self: end; display: flex; justify-content: flex-end; }
+  .meuble__acte .btn--sm { min-width: 7.4rem; }
+  .meuble__acte .pastille { padding: .2rem .62rem; }
+  .meuble__acte .cartel { color: var(--or-fonce); font-size: .58rem; }
+
+  .comptoir-pied { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: .75rem; border-top: 1px solid rgba(181,148,91,.45); }
+  .comptoir-pied p { font-family: var(--police-texte); font-style: italic; font-size: .92rem; line-height: 1.22; color: var(--encre-douce); }
+  .comptoir-pied p b { font-style: normal; font-weight: 700; color: var(--encre); }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="fond fond--comptoir" style="background-image:url(../img/boutique.png)"></div>
+  <div class="voile voile--cote"></div>
+
+  <!-- Aperçu du comptoir -->
+  <aside class="plaque plaque--bois apercu-hg">
+    <i class="fleurons" style="--fleurons-taille:1.4rem;filter:brightness(1.45) saturate(.75) drop-shadow(0 1px 1px rgba(0,0,0,.6));"></i>
+    <div style="position:relative;z-index:1;">
+      <span class="sur-titre sur-titre--or">Aperçu du comptoir</span>
+      <div class="titre">L'échoppe</div>
+      <p>Chaque meuble installé se voit ici : le client juge le salon avant de s'asseoir.</p>
+      <div class="rangee gap-2">
+        <span class="pastille pastille--or">Palier II</span>
+        <span class="pastille pastille--vert">Propre et lustré</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="reperes">
+    <div class="repere"><span class="etat etat--or"></span><b>Presse à cirer</b>&nbsp;installée</div>
+    <div class="repere"><span class="etat etat--or"></span><b>Lampe à pétrole</b>&nbsp;installée</div>
+  </div>
+
+  <!-- Panneau du comptoir -->
+  <main class="panneau panneau--comptoir">
+    <i class="fleurons"></i>
+
+    <header class="comptoir-entete">
+      <div>
+        <div class="sur-titre">Le comptoir</div>
+        <h1 class="titre">Meubler la boutique</h1>
+        <div class="sous-titre">Palier II — L'échoppe, quai de Conti.</div>
+      </div>
+      <div class="plaque plaque--bois caisse-mini">
+        <span class="piece">€</span>
+        <div>
+          <span class="sur-titre sur-titre--or" style="font-size:.5rem;">Caisse</span>
+          <span class="caisse-mini__val">202 <small>€</small></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="plaque plaque--bois inventaire-strip">
+      <div class="compteur"><span class="compteur__cle">Places</span><span class="compteur__val">1 <small>/ 2</small></span></div>
+      <div class="compteur"><span class="compteur__cle">Machines</span><span class="compteur__val">1 <small>/ 1</small></span></div>
+      <div class="compteur"><span class="compteur__cle">Vitrines</span><span class="compteur__val">1 <small>/ 1</small></span></div>
+      <div class="compteur"><span class="compteur__cle">Décors</span><span class="compteur__val">2 <small>/ 3</small></span></div>
+      <div class="compteur"><span class="compteur__cle">Attrait</span><span class="compteur__val" style="color:var(--or-pale);">68 <small>%</small></span></div>
+    </div>
+
+    <div class="liste-meubles">
+
+      <article class="carte meuble">
+        <span class="pastille pastille--or">Place</span>
+        <div class="meuble__nom">
+          <h3 class="titre--petit">Fauteuil de l'employé</h3>
+          <p class="meuble__desc">Un second siège pour Léon, l'apprenti.</p>
+        </div>
+        <div class="meuble__prix"><span class="prix">80 <small>€</small></span></div>
+        <div class="meuble__acte"><button class="btn btn--carmin btn--sm">Installer</button></div>
+      </article>
+
+      <article class="carte meuble">
+        <span class="pastille pastille--or">Place</span>
+        <div class="meuble__nom">
+          <h3 class="titre--petit">Chauffeuse</h3>
+          <p class="meuble__desc">Pour ceux qui attendent leur tour.</p>
+        </div>
+        <div class="meuble__prix"><span class="prix">70 <small>€</small></span></div>
+        <div class="meuble__acte"><button class="btn btn--carmin btn--sm">Installer</button></div>
+      </article>
+
+      <article class="carte meuble meuble--installe">
+        <span class="pastille">Machine</span>
+        <div class="meuble__nom">
+          <h3 class="titre--petit">Presse à cirer</h3>
+          <p class="meuble__desc">Le lustre tient trois jours de plus.</p>
+        </div>
+        <div class="meuble__prix"><span class="prix texte-pale">100 <small>€</small></span></div>
+        <div class="meuble__acte"><span class="pastille pastille--vert">Installée</span></div>
+      </article>
+
+      <article class="carte meuble meuble--installe">
+        <span class="pastille pastille--vert">Décor</span>
+        <div class="meuble__nom">
+          <h3 class="titre--petit">Lampe à pétrole</h3>
+          <p class="meuble__desc">Une lumière chaude sur le comptoir.</p>
+        </div>
+        <div class="meuble__prix"><span class="prix texte-pale">50 <small>€</small></span></div>
+        <div class="meuble__acte"><span class="pastille pastille--vert">Installée</span></div>
+      </article>
+
+      <article class="carte meuble">
+        <span class="pastille pastille--vert">Décor</span>
+        <div class="meuble__nom">
+          <h3 class="titre--petit">Tapis de velours</h3>
+          <p class="meuble__desc">Un tapis bordeaux pour le salon.</p>
+        </div>
+        <div class="meuble__prix"><span class="prix">180 <small>€</small></span></div>
+        <div class="meuble__acte"><button class="btn btn--carmin btn--sm">Installer</button></div>
+      </article>
+
+      <article class="carte meuble meuble--cher">
+        <span class="pastille pastille--vert">Décor</span>
+        <div class="meuble__nom">
+          <h3 class="titre--petit">Mur des chaussures</h3>
+          <p class="meuble__desc">Trente paires alignées chez le bottier.</p>
+        </div>
+        <div class="meuble__prix"><span class="prix prix--carmin">250 <small>€</small></span></div>
+        <div class="meuble__acte"><button class="btn btn--parchemin btn--sm est-inactif" disabled>Fonds insuffisants</button></div>
+      </article>
+    </div>
+
+    <footer class="comptoir-pied">
+      <p><b>Palier II :</b> 2 places, 1 machine, 1 vitrine, 3 décors. Le grand magasin en offrira davantage.</p>
+      <div class="rangee gap-3">
+        <button class="btn btn--parchemin btn--sm" style="height:2.3rem;"><span class="touche">K</span> Carnet</button>
+        <button class="btn btn--bois btn--sm" style="height:2.3rem;"><span class="touche">Échap</span> Fermer</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

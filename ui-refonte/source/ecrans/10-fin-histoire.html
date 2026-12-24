@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Fin de l'histoire</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  .ecran { display: grid; place-items: center; }
+  .fond--epilogue { filter: blur(.2rem) saturate(1.05) brightness(.82) sepia(.12); transform: scale(1.05); }
+  .voile--epilogue { background:
+      radial-gradient(95% 85% at 50% 46%, rgba(22, 13, 7, .44) 0%, rgba(13, 8, 4, .8) 68%, rgba(8, 4, 2, .94) 100%),
+      linear-gradient(180deg, rgba(46, 24, 10, .35) 0%, rgba(12, 7, 4, .6) 100%); }
+
+  .epilogue-cadre { position: relative; z-index: 4; width: 52rem; margin-top: 2.6rem; }
+  .panneau--epilogue { padding: 4.15rem 3rem 1.8rem; text-align: center; }
+  .sceau-final { position: absolute; top: -3.35rem; left: 50%; transform: translateX(-50%) rotate(-6deg); z-index: 7; filter: drop-shadow(0 .5rem .7rem rgba(6, 3, 2, .55)); }
+  .sceau-final .sceau > span { text-shadow: 0 1px 1px rgba(25, 4, 6, .85); }
+  .epilogue__marque { font-family: var(--police-cartel); font-weight: 800; font-size: 2.75rem; letter-spacing: .16em; line-height: 1; color: var(--carmin); margin-top: .3rem; text-shadow: 0 1px 0 rgba(255, 250, 238, .8); }
+  .epilogue__sous { font-family: var(--police-titre); font-style: italic; font-weight: 500; font-size: 1.5rem; color: var(--encre-douce); margin-top: .35rem; }
+  .epilogue__texte { font-family: var(--police-texte); font-size: 1.16rem; line-height: 1.46; color: var(--encre); max-width: 40rem; margin: 1rem auto 0; }
+  .epilogue__dedicace { font-family: var(--police-chapeau); font-style: italic; font-size: .84rem; color: var(--encre-douce); margin-top: .8rem; }
+  .epilogue__stats { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; margin-top: 1.05rem; border-radius: .45rem; padding: .82rem 1.3rem .78rem; }
+  .epilogue__stats .stat { text-align: left; }
+  .epilogue__stats .stat + .stat { padding-left: 1.1rem; }
+  .epilogue__stats .stat__val { font-size: 1.42rem; }
+  .epilogue-actions { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1.2rem; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="fond fond--epilogue" style="background-image:url(../img/grand-magasin.png)"></div>
+  <div class="voile voile--epilogue"></div>
+
+  <div class="bois-cadre epilogue-cadre">
+    <section class="panneau panneau--epilogue">
+      <i class="fleurons"></i>
+
+      <div class="sceau-final">
+        <span class="sceau sceau--carmin sceau--xl"><span class="gros" style="font-size:1.9rem;letter-spacing:.08em;">FIN</span><i class="goutte"></i></span>
+      </div>
+
+      <div class="sur-titre">Épilogue · Boulevard des Capucines</div>
+      <h1 class="epilogue__marque">MIRROR SHINE</h1>
+      <div class="epilogue__sous">Shoeshine Stories</div>
+      <div class="filet-titre" style="width:58%;margin:.7rem auto 0;"><i></i></div>
+
+      <p class="epilogue__texte">Deux sous dans la rue, un banc, une échoppe, une boutique, un grand magasin. Ce soir, les vitrines du boulevard brillent un peu plus fort — et Paris, comme chaque client, repart lustré.</p>
+
+      <div class="plaque plaque--bois epilogue__stats">
+        <div class="stat" style="position:relative;z-index:1;"><span class="stat__cle">Semaines</span><span class="stat__val">34</span></div>
+        <div class="stat" style="position:relative;z-index:1;"><span class="stat__cle">Clients servis</span><span class="stat__val">1 248</span></div>
+        <div class="stat" style="position:relative;z-index:1;"><span class="stat__cle">Caisse</span><span class="stat__val">4 620 <small>€</small></span></div>
+        <div class="stat" style="position:relative;z-index:1;"><span class="stat__cle">Équipe</span><span class="stat__val">4 <small>cireurs</small></span></div>
+      </div>
+
+      <p class="epilogue__dedicace">À ceux qui ont commencé avec une seule brosse.</p>
+
+      <div class="epilogue-actions">
+        <button class="btn btn--parchemin btn--lg"><span class="touche">C</span> Crédits</button>
+        <button class="btn btn--carmin btn--lg"><span class="touche">Entrée</span> Continuer à jouer</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

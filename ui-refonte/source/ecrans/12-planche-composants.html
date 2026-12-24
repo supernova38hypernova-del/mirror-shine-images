@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Planche de composants</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<link rel="stylesheet" href="../css/planche.css">
+<style>
+  .grille-planche { position: absolute; left: 2.55rem; right: 2.55rem; top: 6.68rem; bottom: 3rem; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 0.68rem; z-index: 3; }
+  .spec + .spec { margin-top: 0.5rem; }
+  .jauge-ligne { display: grid; grid-template-columns: 4.9rem 1fr; align-items: center; gap: 0.35rem; margin-top: 0.26rem; }
+  .fiche .pastille { white-space: nowrap; padding: 0.14rem 0.5rem; font-size: 0.5rem; letter-spacing: 0.08em; }
+  .fiche .pastille--carmin, .fiche .pastille--or { padding: 0.14rem 0.52rem; }
+  .jauge-ligne > span { font-family: var(--police-chapeau); font-style: italic; font-size: 0.68rem; color: var(--encre-douce); line-height: 1.15; }
+  .curseurs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 0.5rem; }
+  .curseurs .etat-case { align-items: stretch; gap: 0.15rem; }
+  .curseurs .etat-case > span { text-align: center; }
+  .reglages { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: 0.42rem; }
+  .reglages .etat-case { gap: 0.3rem; }
+</style>
+</head>
+<body>
+<div class="ecran planche">
+  <i class="fleurons"></i>
+
+  <header class="planche__entete">
+    <div class="sur-titre">Mirror Shine — Shoeshine Stories</div>
+    <h1>Planche de composants</h1>
+    <p>Tous les éléments d'interface, leurs états et leurs mesures — Campagne éditoriale 1880.</p>
+  </header>
+
+  <div class="grille-planche">
+
+    <!-- 1. Boutons principaux -->
+    <section class="fiche">
+      <div class="fiche__titre">Boutons principaux</div>
+      <div class="groupe-titre">Carmin · action principale</div>
+      <div class="etats">
+        <div class="etat-case"><button class="btn btn--carmin">Acheter</button><span class="cap">Normal</span></div>
+        <div class="etat-case"><button class="btn btn--carmin est-survol">Acheter</button><span class="cap">Survol</span></div>
+        <div class="etat-case"><button class="btn btn--carmin est-appui">Acheter</button><span class="cap">Appui</span></div>
+        <div class="etat-case"><button class="btn btn--carmin est-inactif" disabled>Acheter</button><span class="cap">Désactivé</span></div>
+      </div>
+      <div class="groupe-titre">Bois laqué · action secondaire</div>
+      <div class="etats">
+        <div class="etat-case"><button class="btn btn--bois">Fermer</button><span class="cap">Normal</span></div>
+        <div class="etat-case"><button class="btn btn--bois est-survol">Fermer</button><span class="cap">Survol</span></div>
+        <div class="etat-case"><button class="btn btn--bois est-appui">Fermer</button><span class="cap">Appui</span></div>
+        <div class="etat-case"><button class="btn btn--bois est-inactif" disabled>Fermer</button><span class="cap">Désactivé</span></div>
+      </div>
+    </section>
+
+    <!-- 2. Titres, filets & lettrine -->
+    <section class="fiche">
+      <div class="fiche__titre">Titres, filets &amp; lettrine</div>
+      <div class="spec">
+        <span class="spec__tag">Titre d'écran — Playfair Display 800 · 2,05 rem</span>
+        <div class="titre" style="font-size:1.6rem;line-height:1.04;">300 € pour louer le local</div>
+      </div>
+      <div class="spec">
+        <span class="spec__tag">Sur-titre — Cinzel 700 · 0,68 rem · interlettre 0,24 em</span>
+        <div class="rangee gap-5">
+          <span class="sur-titre">Objectif</span>
+          <span class="sur-titre" style="color:var(--or-fonce);">Le matériel du cireur</span>
+        </div>
+      </div>
+      <div class="spec">
+        <span class="spec__tag">Filet-titre — losange carmin, filet or dégradé</span>
+        <div class="filet-titre"><i></i></div>
+      </div>
+      <div class="spec">
+        <span class="spec__tag">Chapeau &amp; petites capitales — Libre Baskerville</span>
+        <div class="rangee gap-5" style="align-items:baseline;">
+          <span class="petites-capitales" style="font-size:1.22rem;color:var(--carmin);font-weight:700;">La Comtesse</span>
+          <span class="sous-titre">Semaine 7 — L'échoppe</span>
+        </div>
+      </div>
+      <div class="spec">
+        <span class="spec__tag">Texte &amp; lettrine — EB Garamond 500 · 1,06 rem · lettrine Playfair 900 carmin</span>
+        <p class="lettrine" style="font-size:.96rem;line-height:1.34;">Le lustre se gagne en trois gestes : la brosse, le cirage, le chiffon de laine. Le client regarde ses souliers avant de me regarder.</p>
+      </div>
+    </section>
+
+    <!-- 3. Sceaux, rubans & messages -->
+    <section class="fiche">
+      <div class="fiche__titre">Sceaux, rubans &amp; messages</div>
+      <div class="rangee centre gap-4" style="align-items:center;">
+        <span class="sceau sceau--carmin" style="--taille:4.25rem;"><span>Payé<small>Semaine 7</small></span><i class="goutte"></i></span>
+        <span class="sceau sceau--or" style="--taille:2.65rem;"><span class="gros">V</span></span>
+        <span class="sceau sceau--vert" style="--taille:2.65rem;"><span class="gros">C</span></span>
+        <span class="sceau sceau--nuit" style="--taille:2.65rem;"><span class="gros">F</span></span>
+      </div>
+      <div class="ruban-cell"><span class="ruban ruban--carmin ruban--sm">Chapitre III — La boutique</span></div>
+      <div class="rangee centre gap-2" style="flex-wrap:nowrap;">
+        <span class="pastille pastille--vert">Acquis</span>
+        <span class="pastille pastille--carmin">En cours</span>
+        <span class="pastille">À venir</span>
+        <span class="pastille pastille--or">Cliente fidèle</span>
+      </div>
+      <div class="bulle" style="margin-top:.55rem;padding:.5rem .75rem .55rem .95rem;">
+        <div class="bulle__qui" style="margin-bottom:.12rem;">Le cireur</div>
+        <div class="bulle__txt" style="font-size:.9rem;">« Un lustre comme au bal, en trois gestes ! »</div>
+      </div>
+      <div class="rangee gap-3" style="margin-top:.5rem;justify-content:center;">
+        <span class="etat etat--ok">Abordable</span>
+        <span class="etat etat--non">Fonds insuffisants</span>
+        <span class="etat etat--attente">Verrouillé</span>
+      </div>
+    </section>
+
+    <!-- 4. Boutons secondaires & touches -->
+    <section class="fiche">
+      <div class="fiche__titre">Boutons doux, touches &amp; boutons ronds</div>
+      <div class="groupe-titre">Parchemin · action douce</div>
+      <div class="etats">
+        <div class="etat-case"><button class="btn btn--parchemin">Carnet</button><span class="cap">Normal</span></div>
+        <div class="etat-case"><button class="btn btn--parchemin est-survol">Carnet</button><span class="cap">Survol</span></div>
+        <div class="etat-case"><button class="btn btn--parchemin est-appui">Carnet</button><span class="cap">Appui</span></div>
+        <div class="etat-case"><button class="btn btn--parchemin est-inactif" disabled>Carnet</button><span class="cap">Désactivé</span></div>
+      </div>
+      <div class="groupe-titre">Touches de raccourci &amp; boutons ronds</div>
+      <div class="rangee entre" style="align-items:center;">
+        <div class="rangee gap-2">
+          <span class="touche">E</span><span class="touche">C</span><span class="touche">K</span><span class="touche">Échap</span><span class="touche">Entrée</span>
+        </div>
+        <div class="rangee gap-2">
+          <span class="btn-rond btn-rond--or" style="width:2.5rem;height:2.5rem;font-family:var(--police-titre);font-size:1rem;">€</span>
+          <span class="btn-rond btn-rond--carmin" style="width:2.5rem;height:2.5rem;font-size:.85rem;">C</span>
+          <span class="btn-rond" style="width:2.5rem;height:2.5rem;font-size:.68rem;">14</span>
+        </div>
+      </div>
+      <div class="spec" style="margin-top:.45rem;">
+        <span class="spec__tag">Tailles — petit · normal · grand</span>
+        <div class="rangee gap-2">
+          <button class="btn btn--bois btn--sm">Carnet</button>
+          <button class="btn btn--bois">Fermer</button>
+          <button class="btn btn--bois btn--lg">Continuer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Jauges, curseurs & réglages -->
+    <section class="fiche">
+      <div class="fiche__titre">Jauges, curseurs &amp; réglages</div>
+      <div class="jauge-ligne"><span>Or 39 %</span>
+        <div class="jauge" style="--v:39"><div class="jauge__piste"><div class="jauge__remplissage"></div></div><div class="jauge__cadran">39%</div></div>
+      </div>
+      <div class="jauge-ligne"><span>Vert 72 %</span>
+        <div class="jauge jauge--vert" style="--v:72"><div class="jauge__piste"><div class="jauge__remplissage"></div></div><div class="jauge__cadran">72%</div></div>
+      </div>
+      <div class="jauge-ligne"><span>Carmin 55 %</span>
+        <div class="jauge jauge--carmin" style="--v:55"><div class="jauge__piste"><div class="jauge__remplissage"></div></div><div class="jauge__cadran">55%</div></div>
+      </div>
+      <div class="curseurs">
+        <div class="etat-case">
+          <div class="curseur" style="--v:65"><div class="curseur__piste"><div class="curseur__remplissage"></div></div><div class="curseur__bouton"></div></div>
+          <span class="cap">Curseur or · 65 %</span>
+        </div>
+        <div class="etat-case">
+          <div class="curseur" style="--v:35"><div class="curseur__piste"><div class="curseur__remplissage"></div></div><div class="curseur__bouton"></div></div>
+          <span class="cap">Curseur or · 35 %</span>
+        </div>
+      </div>
+      <div class="reglages">
+        <div class="etat-case"><span class="interrupteur est-actif"><i></i><span>ON</span><span>OFF</span></span><span class="cap">Interrupteur actif</span></div>
+        <div class="etat-case"><span class="interrupteur"><i></i><span>ON</span><span>OFF</span></span><span class="cap">Interrupteur au repos</span></div>
+        <div class="etat-case"><span class="case est-cochee"></span><span class="cap">Case cochée</span></div>
+        <div class="etat-case"><span class="case radio est-coche"></span><span class="cap">Radio choisi</span></div>
+      </div>
+    </section>
+
+    <!-- 6. Cadres, plaques & ornements -->
+    <section class="fiche">
+      <div class="fiche__titre">Cadres, plaques &amp; ornements</div>
+      <div class="rangee gap-3">
+        <div class="plaque plaque--bois" style="flex:1;padding:.5rem .85rem .55rem;border-radius:.4rem;">
+          <span class="sur-titre sur-titre--or" style="display:block;font-size:.48rem;margin-bottom:.2rem;">Plaque bois laqué</span>
+          <span class="stat__val">202 <small>€</small></span>
+        </div>
+        <div class="plaque" style="flex:1;padding:.5rem .85rem .55rem;border-radius:.4rem;">
+          <span class="sur-titre" style="display:block;font-size:.48rem;color:var(--or-clair);margin-bottom:.2rem;">Bordeaux verni</span>
+          <span class="stat__val">Payé</span>
+        </div>
+      </div>
+      <div class="panneau" style="padding:.55rem .85rem .6rem;margin-top:.55rem;border-radius:.38rem;">
+        <i class="fleurons" style="--fleurons-taille:1.1rem;"></i>
+        <div class="rangee entre" style="align-items:center;">
+          <div>
+            <span class="sur-titre" style="font-size:.48rem;">Panneau parchemin</span>
+            <div class="titre--petit" style="font-size:.98rem;margin-top:.08rem;">Double filet d'or, coins à fleurons</div>
+          </div>
+          <span class="prix" style="font-size:1.05rem;">60 <small>€</small></span>
+        </div>
+      </div>
+      <div class="rangee gap-3" style="margin-top:.55rem;">
+        <div class="etiquette etiquette--client"><span class="touche touche--claire">E</span> Prendre en charge</div>
+        <div class="etiquette etiquette--passant"><span class="touche touche--claire">E</span> Inviter</div>
+      </div>
+      <div class="rangee gap-4" style="margin-top:.55rem;align-items:center;justify-content:center;">
+        <img src="../decors/filet-or.svg" style="height:.85rem;width:11rem;" alt="">
+        <img src="../decors/fleuron-hg.svg" style="height:1.9rem;width:1.9rem;" alt="">
+        <img src="../decors/fleuron-bd.svg" style="height:1.9rem;width:1.9rem;" alt="">
+      </div>
+      <p style="font-family:var(--police-texte);font-style:italic;font-size:.74rem;color:var(--encre-douce);text-align:center;margin-top:.5rem;">Aucune icône vectorielle générique : ornements, sceaux et lettres.</p>
+    </section>
+  </div>
+
+  <footer class="planche__pied">MIRROR SHINE — Planche de composants · 1 rem = 16 px à 1280 × 720, 24 px à 1920 × 1080 · Variables détaillées : « Variables de style ».</footer>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

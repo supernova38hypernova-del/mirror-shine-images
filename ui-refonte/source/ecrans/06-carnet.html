@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Carnet et inventaire</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  .haut { position: absolute; top: 2.75rem; left: 0; right: 0; display: flex; justify-content: center; z-index: 6; isolation: isolate; }
+
+  .livre { position: absolute; left: 6rem; top: 4.9rem; width: 68rem; height: 35.2rem; display: flex; z-index: 3; border-radius: .55rem; box-shadow: 0 1.7rem 3.2rem rgba(4, 2, 1, .72), 0 .3rem .6rem rgba(4, 2, 1, .5), 0 0 0 .1rem rgba(60, 38, 18, .8); }
+  .page { position: relative; flex: 1; padding: 1.95rem 2.6rem 1.5rem; border: 1px solid var(--or-fonce); overflow: hidden; isolation: isolate; }
+  .page--gauche { border-radius: .55rem 0 0 .55rem; background: radial-gradient(120% 95% at 16% 0%, #fdf9f0 0%, #f5eddd 52%, #e8dcc3 100%); box-shadow: inset 0 0 0 .14rem rgba(255, 252, 244, .68), inset 0 0 0 .3rem rgba(181, 148, 91, .3), inset -2.6rem 0 2.6rem -1.9rem rgba(56, 36, 16, .5); }
+  .page--droite { border-radius: 0 .55rem .55rem 0; background: radial-gradient(120% 95% at 84% 0%, #fdf9f0 0%, #f5eddd 52%, #e8dcc3 100%); box-shadow: inset 0 0 0 .14rem rgba(255, 252, 244, .68), inset 0 0 0 .3rem rgba(181, 148, 91, .3), inset 2.6rem 0 2.6rem -1.9rem rgba(56, 36, 16, .5); }
+  .page .fleurons { inset: .08rem; --fleurons-taille: 1.75rem; opacity: .85; }
+  .page > * { position: relative; z-index: 3; }
+  .livre::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2.8rem; transform: translateX(-50%); z-index: 5; pointer-events: none; background: linear-gradient(90deg, rgba(48, 30, 12, 0) 0%, rgba(48, 30, 12, .3) 42%, rgba(26, 15, 6, .55) 50%, rgba(48, 30, 12, .3) 58%, rgba(48, 30, 12, 0) 100%); }
+  .livre::after { content: ""; position: absolute; left: .3rem; right: .3rem; bottom: -.28rem; height: .4rem; z-index: -1; border-radius: 0 0 .5rem .5rem; background: repeating-linear-gradient(180deg, #efe6d2 0 .1rem, #cfc0a1 .1rem .2rem); box-shadow: 0 .3rem .5rem rgba(0, 0, 0, .45); }
+
+  .page-entete .titre { font-size: 2.05rem; line-height: 1; margin-top: .22rem; }
+  .page-entete .sous-titre { margin-top: .28rem; font-size: .8rem; }
+
+  /* Chapitres */
+  .chapitres { margin-top: .7rem; display: flex; flex-direction: column; }
+  .chapitre { display: flex; align-items: center; gap: .7rem; padding: .34rem .15rem; border-top: 1px dotted rgba(138, 106, 56, .5); }
+  .chapitre:last-child { border-bottom: 1px dotted rgba(138, 106, 56, .5); }
+  .chapitre__num { width: 1.85rem; height: 1.85rem; flex: none; display: grid; place-items: center; border-radius: 50%; font-family: var(--police-cartel); font-weight: 700; font-size: .56rem; letter-spacing: 0; color: #3a2712; background: radial-gradient(circle at 36% 28%, #f7e8c8 0%, #d9bc82 46%, #96743f 100%); border: 1px solid #7a5a2c; box-shadow: inset 0 1px 0 rgba(255, 250, 235, .7), 0 .1rem .2rem rgba(8, 4, 2, .3); }
+  .chapitre--courant .chapitre__num { background: radial-gradient(circle at 36% 28%, #b0403a 0%, #7a2021 46%, #430e10 100%); color: #f8e9cb; border-color: #2a0709; }
+  .chapitre__titre { flex: 1; font-family: var(--police-titre); font-weight: 700; font-size: 1.08rem; line-height: 1.1; color: var(--encre); }
+  .chapitre__titre small { font-family: var(--police-texte); font-style: italic; font-weight: 400; font-size: .84rem; color: var(--encre-douce); margin-left: .35rem; }
+  .chapitre--avenir .chapitre__titre { color: var(--encre-pale); font-weight: 400; }
+  .chapitre--avenir .chapitre__num { background: linear-gradient(180deg, #f3ecdd, #e2d6bd); color: var(--encre-pale); box-shadow: none; }
+  .chapitre .pastille { padding: .14rem .55rem; font-size: .5rem; }
+
+  .journal { margin-top: .85rem; }
+  .journal__date { font-family: var(--police-cartel); font-weight: 700; font-size: .6rem; letter-spacing: .18em; text-transform: uppercase; color: var(--carmin); }
+  .journal__texte { font-family: var(--police-texte); font-size: 1.04rem; line-height: 1.38; color: var(--encre); margin-top: .4rem; }
+  .journal__signature { text-align: right; font-family: var(--police-chapeau); font-style: italic; font-size: .8rem; color: var(--encre-douce); margin-top: .25rem; }
+
+  /* Inventaire */
+  .section-titre { display: flex; align-items: center; gap: .6rem; font-family: var(--police-cartel); font-weight: 700; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--or-fonce); margin-top: .8rem; }
+  .section-titre::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(181, 148, 91, .8), rgba(181, 148, 91, 0)); }
+  .stock { display: flex; flex-direction: column; margin-top: .35rem; }
+  .stock__ligne { display: flex; align-items: baseline; gap: .6rem; padding: .28rem .1rem; }
+  .stock__nom { font-family: var(--police-texte); font-weight: 600; font-size: 1.08rem; color: var(--encre); white-space: nowrap; }
+  .stock__points { flex: 1; border-bottom: 1.5px dotted rgba(138, 106, 56, .6); transform: translateY(-.22rem); }
+  .stock__qte { font-family: var(--police-chiffres); font-weight: 700; font-size: 1.06rem; color: var(--encre); white-space: nowrap; }
+  .stock__qte small { font-family: var(--police-chapeau); font-style: italic; font-weight: 400; font-size: .72rem; color: var(--encre-douce); margin-left: .25rem; }
+  .stock__etat { flex: none; width: 6.4rem; display: flex; justify-content: flex-end; }
+
+  .conseil { margin-top: auto; display: flex; align-items: center; gap: .8rem; padding: .62rem .85rem; border-radius: .3rem; background: linear-gradient(180deg, #f8f0de, #ecdfc6); border: 1px solid rgba(160, 124, 72, .55); box-shadow: inset 0 0 0 .1rem rgba(255, 252, 244, .55); }
+  .conseil .pastille { flex: none; }
+  .conseil p { font-family: var(--police-texte); font-style: italic; font-size: .95rem; line-height: 1.24; color: var(--encre-douce); }
+  .conseil p b { font-style: normal; font-weight: 700; color: var(--encre); }
+
+  .pied-page { display: flex; align-items: center; justify-content: space-between; margin-top: .7rem; font-family: var(--police-chapeau); font-style: italic; font-size: .72rem; color: var(--encre-pale); }
+  .pied-page .cartel { font-style: normal; font-size: .52rem; letter-spacing: .2em; color: var(--encre-pale); }
+  .page--droite { display: flex; flex-direction: column; }
+  .page--droite .pied-page { padding-right: 5.6rem; }
+
+  .sceau-carnet { position: absolute; right: 3.1rem; bottom: 2.25rem; z-index: 8; transform: rotate(9deg); filter: drop-shadow(0 .45rem .6rem rgba(6, 3, 2, .45)); }
+  .sceau-carnet .sceau > span { font-size: 1rem; letter-spacing: .06em; }
+  .sceau-carnet .sceau > span small { margin-top: .1rem; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="fond fond--flou" style="background-image:url(../img/boutique.png)"></div>
+  <div class="voile" style="background:radial-gradient(105% 90% at 50% 46%, rgba(16,9,5,.5) 0%, rgba(12,7,4,.82) 70%, rgba(8,4,2,.94) 100%);"></div>
+
+  <div class="haut">
+    <span class="ruban ruban--carmin">Carnet de comptes</span>
+  </div>
+
+  <div class="livre">
+    <!-- Page de gauche : chapitres et journal -->
+    <section class="page page--gauche">
+      <i class="fleurons"></i>
+      <header class="page-entete">
+        <div class="sur-titre">Carnet de la maison</div>
+        <h1 class="titre">Les chapitres</h1>
+        <div class="sous-titre">Ce que la rue m'a appris, semaine après semaine.</div>
+      </header>
+      <div class="filet-titre" style="margin-top:.55rem;"><i></i></div>
+
+      <ol class="chapitres">
+        <li class="chapitre">
+          <span class="chapitre__num">0</span>
+          <span class="chapitre__titre">Prologue<small>Le banc de la rue</small></span>
+          <span class="pastille pastille--vert">Fait</span>
+        </li>
+        <li class="chapitre">
+          <span class="chapitre__num">I</span>
+          <span class="chapitre__titre">Le banc<small>Mme Berthe et les premiers sous</small></span>
+          <span class="pastille pastille--vert">Fait</span>
+        </li>
+        <li class="chapitre chapitre--courant">
+          <span class="chapitre__num">II</span>
+          <span class="chapitre__titre">L'échoppe<small>Quai de Conti</small></span>
+          <span class="pastille pastille--carmin">En cours</span>
+        </li>
+        <li class="chapitre chapitre--avenir">
+          <span class="chapitre__num">III</span>
+          <span class="chapitre__titre">La boutique<small>Rue de la Paix</small></span>
+          <span class="pastille">À venir</span>
+        </li>
+        <li class="chapitre chapitre--avenir">
+          <span class="chapitre__num">IV</span>
+          <span class="chapitre__titre">Le grand magasin<small>Boulevard des Capucines</small></span>
+          <span class="pastille">À venir</span>
+        </li>
+        <li class="chapitre chapitre--avenir">
+          <span class="chapitre__num">V</span>
+          <span class="chapitre__titre">Épilogue<small>Ceux qui restent</small></span>
+          <span class="pastille">À venir</span>
+        </li>
+      </ol>
+
+      <div class="journal">
+        <div class="journal__date">Samedi 12 mars 1881</div>
+        <p class="journal__texte lettrine">Madame Berthe m'a confié ses bottines du dimanche, et Rose tient déjà les comptes mieux que moi. En trois semaines, le banc est devenu une petite affaire : les passants me connaissent et l'échoppe, enfin, porte mon nom sur sa vitrine.</p>
+        <div class="journal__signature">— Le cireur, n° 14</div>
+      </div>
+
+      <footer class="pied-page"><span class="cartel">Mirror Shine</span><span>— 13 —</span></footer>
+    </section>
+
+    <!-- Page de droite : inventaire -->
+    <section class="page page--droite">
+      <i class="fleurons"></i>
+      <header class="page-entete">
+        <div class="sur-titre">Ce que je possède</div>
+        <h1 class="titre">Inventaire</h1>
+        <div class="sous-titre">Matières, outils et acquisitions de la maison.</div>
+      </header>
+      <div class="filet-titre" style="margin-top:.55rem;"><i></i></div>
+
+      <div class="section-titre">Matières</div>
+      <div class="stock">
+        <div class="stock__ligne"><span class="stock__nom">Cire noire</span><span class="stock__points"></span><span class="stock__qte">4 <small>pots</small></span></div>
+        <div class="stock__ligne"><span class="stock__nom">Cire brune</span><span class="stock__points"></span><span class="stock__qte">2 <small>pots</small></span></div>
+        <div class="stock__ligne"><span class="stock__nom">Cire incolore</span><span class="stock__points"></span><span class="stock__qte">1 <small>pot</small></span></div>
+        <div class="stock__ligne"><span class="stock__nom">Chiffons de laine</span><span class="stock__points"></span><span class="stock__qte">6 <small>pièces</small></span></div>
+      </div>
+
+      <div class="section-titre" style="margin-top:.7rem;">Outils &amp; acquisitions</div>
+      <div class="stock">
+        <div class="stock__ligne">
+          <span class="stock__nom">Brosse large</span><span class="stock__points"></span>
+          <span class="stock__etat"><span class="pastille pastille--vert">Acquise</span></span>
+        </div>
+        <div class="stock__ligne">
+          <span class="stock__nom">Coussin du tabouret</span><span class="stock__points"></span>
+          <span class="stock__etat"><span class="pastille pastille--vert">Acquis</span></span>
+        </div>
+        <div class="stock__ligne">
+          <span class="stock__nom">Presse à cirer</span><span class="stock__points"></span>
+          <span class="stock__etat"><span class="pastille pastille--vert">Installée</span></span>
+        </div>
+        <div class="stock__ligne">
+          <span class="stock__nom">Tabouret de barbier</span><span class="stock__points"></span>
+          <span class="stock__etat"><span class="pastille">Au panneau</span></span>
+        </div>
+      </div>
+
+      <div class="conseil">
+        <span class="pastille pastille--carmin">Conseil</span>
+        <p><b>Pancarte au pochoir — 60 €</b> au panneau des améliorations : plus de passants s'arrêteront devant le banc.</p>
+      </div>
+
+      <footer class="pied-page"><span class="cartel">Semaine 7 · Jour 12</span><span>— 14 —</span></footer>
+    </section>
+  </div>
+
+  <div class="sceau-carnet">
+    <span class="sceau sceau--or sceau--lg"><span>MS<small>N° 14</small></span><i class="goutte"></i></span>
+  </div>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Variables de style</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<link rel="stylesheet" href="../css/planche.css">
+<style>
+  .grille-vars { position: absolute; left: 2.55rem; right: 2.55rem; top: 6.68rem; bottom: 3rem; display: grid; grid-template-columns: 1.06fr 1fr 1.04fr; gap: .72rem; z-index: 3; }
+  .grille-vars .groupe-titre { margin: .34rem 0 .2rem; }
+  .grille-vars .groupe-titre:first-of-type { margin-top: 0; }
+
+  /* Couleurs */
+  .coul { display: flex; align-items: center; gap: .55rem; padding: .05rem 0; }
+  .coul__pastille { width: 1.38rem; height: 1.38rem; flex: none; border-radius: .24rem; border: 1px solid rgba(43, 33, 24, .35); box-shadow: inset 0 0 0 .1rem rgba(255, 255, 255, .28), 0 1px 2px rgba(0, 0, 0, .22); }
+  .coul__nom { flex: 1; min-width: 0; line-height: 1.08; }
+  .coul__nom b { font-family: var(--police-chapeau); font-weight: 700; font-size: .78rem; color: var(--encre); }
+  .coul__nom small { display: block; font-family: var(--police-texte); font-style: italic; font-size: .66rem; line-height: 1.15; color: var(--encre-douce); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .coul code { font-family: var(--police-chiffres); font-weight: 700; font-size: .76rem; color: var(--encre-douce); letter-spacing: .03em; white-space: nowrap; }
+  .degrades { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; margin-top: .32rem; }
+  .degrade { height: 1.5rem; border-radius: .24rem; border: 1px solid rgba(43, 33, 24, .45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 .12rem .25rem rgba(0, 0, 0, .25); }
+  .degrades__cle { font-family: var(--police-cartel); font-weight: 700; font-size: .5rem; letter-spacing: .14em; text-transform: uppercase; color: var(--or-fonce); margin-top: .26rem; text-align: center; }
+
+  /* Typographie */
+  .police { padding: .56rem 0 .6rem; border-bottom: 1px dotted rgba(138, 106, 56, .5); }
+  .police:first-of-type { padding-top: .05rem; }
+  .police__tete { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; margin-bottom: .12rem; }
+  .police__tete b { font-family: var(--police-chapeau); font-weight: 700; font-size: .78rem; color: var(--encre); }
+  .police__tete span { font-family: var(--police-texte); font-style: italic; font-size: .68rem; color: var(--encre-douce); text-align: right; line-height: 1.15; }
+  .police__specimen { line-height: 1.14; color: var(--encre); }
+  .echelle { display: flex; align-items: flex-end; justify-content: space-between; gap: .35rem; margin-top: .3rem; }
+  .echelle__item { display: flex; flex-direction: column; align-items: center; gap: .18rem; }
+  .echelle__item i { font-style: normal; font-family: var(--police-titre); font-weight: 800; line-height: 1; color: var(--encre); }
+  .echelle__item span { font-family: var(--police-chiffres); font-size: .62rem; color: var(--encre-douce); white-space: nowrap; }
+
+  /* Filets, espaces & ombres */
+  .jetons { display: grid; grid-template-columns: 1fr 1fr; gap: .18rem .7rem; margin-top: .35rem; }
+  .jeton { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; border-bottom: 1px dotted rgba(138, 106, 56, .45); padding: .1rem 0; }
+  .jeton span { font-family: var(--police-chapeau); font-size: .64rem; color: var(--encre-douce); white-space: nowrap; }
+  .grain-echantier { position: relative; height: 2.25rem; border-radius: .3rem; border: 1px solid rgba(160, 124, 72, .55); background: linear-gradient(160deg, #EFE7D4, #D8CBAE); display: grid; place-items: center; overflow: hidden; font-family: var(--police-chapeau); font-style: italic; font-size: .68rem; color: var(--encre-douce); }
+  .grain-echantier::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 13.75rem 13.75rem; opacity: .085; mix-blend-mode: multiply; }
+  .jeton code { font-family: var(--police-chiffres); font-weight: 700; font-size: .74rem; color: var(--encre); white-space: nowrap; }
+  .espaces { display: flex; flex-direction: column; gap: .14rem; margin-top: .32rem; }
+  .espace { display: flex; align-items: center; gap: .5rem; }
+  .espace i { height: .42rem; flex: none; background: linear-gradient(180deg, var(--or-clair), var(--or-fonce)); border-radius: .1rem; box-shadow: 0 1px 1px rgba(0, 0, 0, .25); }
+  .espace span { font-family: var(--police-chiffres); font-weight: 700; font-size: .66rem; color: var(--encre-douce); white-space: nowrap; }
+  .ombres { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; margin-top: .42rem; }
+  .ombre { height: 2.1rem; border-radius: .3rem; display: grid; place-items: center; font-family: var(--police-cartel); font-weight: 700; font-size: .48rem; letter-spacing: .1em; text-transform: uppercase; }
+  .ombre--carte { background: linear-gradient(165deg, #fdf9f0, #efe5d1); border: 1px solid rgba(160, 124, 72, .62); box-shadow: var(--ombre-carte); color: var(--encre-douce); }
+  .ombre--bouton { background: linear-gradient(180deg, #9c3433 0%, #7a2021 46%, #591417 100%); border: 1px solid #2a0709; color: #f8e9cb; box-shadow: var(--ombre-bouton), inset 0 1px 0 rgba(255, 230, 195, .4); }
+  .ombre--plaque { background: linear-gradient(170deg, #5c3c22 0%, #3c2514 45%, #24140b 100%); border: 1px solid #170c07; color: var(--or-pale); box-shadow: var(--ombre-plaque), inset 0 1px 0 rgba(255, 228, 190, .28); }
+  .ombres__cle { display: flex; justify-content: space-between; font-family: var(--police-texte); font-style: italic; font-size: .64rem; color: var(--encre-pale); margin-top: .25rem; }
+  .regles { margin-top: .42rem; display: flex; flex-direction: column; gap: .26rem; }
+  .regles li { display: flex; gap: .45rem; font-family: var(--police-texte); font-size: .82rem; line-height: 1.24; color: var(--encre-douce); }
+  .regles li b { flex: none; width: 1.05rem; height: 1.05rem; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #f7e8c8 0%, #d9bc82 46%, #96743f 100%); border: 1px solid #7a5a2c; color: #3a2712; font-family: var(--police-cartel); font-size: .52rem; margin-top: .08rem; }
+  .regles li em { color: var(--encre); font-weight: 600; }
+  .grille-vars .regles { margin-top: 0; }
+  .bloc { margin-top: .55rem; }
+  .bloc:first-of-type { margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="ecran planche">
+  <i class="fleurons"></i>
+
+  <header class="planche__entete">
+    <div class="sur-titre">tokens.css — source de vérité</div>
+    <h1>Variables de style</h1>
+    <p>Couleurs, typographies, filets, espaces et ombres : tout le reste en découle.</p>
+  </header>
+
+  <div class="grille-vars">
+
+    <!-- COLONNE 1 : COULEURS -->
+    <section class="fiche">
+      <div class="fiche__titre">Couleurs</div>
+
+      <div class="groupe-titre">Papiers &amp; encres</div>
+      <div class="coul"><span class="coul__pastille" style="background:#F4EFE6"></span><div class="coul__nom"><b>Parchemin</b><small>fond de référence, panneaux</small></div><code>#F4EFE6</code></div>
+      <div class="coul"><span class="coul__pastille" style="background:#E6DEC8"></span><div class="coul__nom"><b>Kraft</b><small>fonds secondaires, pages du carnet</small></div><code>#E6DEC8</code></div>
+      <div class="coul"><span class="coul__pastille" style="background:#FBF4E4"></span><div class="coul__nom"><b>Ivoire</b><small>texte et chiffres sur fond sombre</small></div><code>#FBF4E4</code></div>
+      <div class="coul"><span class="coul__pastille" style="background:#2B2118"></span><div class="coul__nom"><b>Encre</b><small>texte principal · encre douce #5B4936</small></div><code>#2B2118</code></div>
+
+      <div class="groupe-titre">Actions &amp; ornements</div>
+      <div class="coul"><span class="coul__pastille" style="background:#7A2021"></span><div class="coul__nom"><b>Carmin</b><small>actions, sceaux, lettrines</small></div><code>#7A2021</code></div>
+      <div class="coul"><span class="coul__pastille" style="background:linear-gradient(180deg,#B0403A,#551214)"></span><div class="coul__nom"><b>Carmin verni</b><small>dégradé des boutons principaux</small></div><code>#B0403A → #551214</code></div>
+      <div class="coul"><span class="coul__pastille" style="background:#B5945B"></span><div class="coul__nom"><b>Or vieilli</b><small>filets, cadres, ornements</small></div><code>#B5945B</code></div>
+      <div class="coul"><span class="coul__pastille" style="background:#E1C68F"></span><div class="coul__nom"><b>Or clair</b><small>textes et filets sur fond sombre</small></div><code>#E1C68F</code></div>
+
+      <div class="groupe-titre">Matières &amp; statuts</div>
+      <div class="coul"><span class="coul__pastille" style="background:linear-gradient(160deg,#6E4828,#2A180D)"></span><div class="coul__nom"><b>Bois laqué</b><small>plaques, cadres, boutons secondaires</small></div><code>#6E4828 → #2A180D</code></div>
+      <div class="coul"><span class="coul__pastille" style="background:#5A1618"></span><div class="coul__nom"><b>Bordeaux verni</b><small>plaques d'apparat, sceaux profonds</small></div><code>#5A1618</code></div>
+      <div class="coul"><span class="coul__pastille" style="background:#3E5148"></span><div class="coul__nom"><b>Vert sauge</b><small>acquis, installé, sauvegarde</small></div><code>#3E5148</code></div>
+      <div class="coul"><span class="coul__pastille" style="background:#1C2430"></span><div class="coul__nom"><b>Bleu de Prusse</b><small>pistes de jauges et de curseurs</small></div><code>#1C2430</code></div>
+
+      <div class="groupe-titre">Dégradés des boutons</div>
+      <div class="degrades">
+        <div class="degrade" style="background:linear-gradient(180deg,#9C3433 0%,#7A2021 46%,#591417 100%)"></div>
+        <div class="degrade" style="background:linear-gradient(180deg,#644125 0%,#452A17 52%,#2C180D 100%)"></div>
+        <div class="degrade" style="background:linear-gradient(180deg,#FDF9F0 0%,#F2E8D4 55%,#E3D4B6 100%)"></div>
+      </div>
+      <div class="degrades__cle">Carmin · Bois · Parchemin</div>
+    </section>
+
+    <!-- COLONNE 2 : TYPOGRAPHIE -->
+    <section class="fiche">
+      <div class="fiche__titre">Typographie</div>
+
+      <div class="police">
+        <div class="police__tete"><b>Playfair Display</b><span>titres · graisse 800–900</span></div>
+        <div class="police__specimen" style="font-family:var(--police-titre);font-weight:800;font-size:1.95rem;">L'échoppe est à moi.</div>
+      </div>
+      <div class="police">
+        <div class="police__tete"><b>Bodoni Moda</b><span>prix, caisse, compteurs · chiffres tabulaires</span></div>
+        <div class="police__specimen" style="font-family:var(--police-chiffres);font-weight:700;font-size:1.72rem;font-variant-numeric:tabular-nums lining-nums;">202 € · 352 € · 39 %</div>
+      </div>
+      <div class="police">
+        <div class="police__tete"><b>Cinzel</b><span>cartels, boutons, enseignes · interlettre 0,14–0,24 em</span></div>
+        <div class="police__specimen" style="font-family:var(--police-cartel);font-weight:700;font-size:.98rem;letter-spacing:.16em;">MIRROR SHINE · CAISSE</div>
+      </div>
+      <div class="police">
+        <div class="police__tete"><b>EB Garamond</b><span>texte courant, dialogues · graisse 500–600</span></div>
+        <div class="police__specimen" style="font-family:var(--police-texte);font-size:1.1rem;">Le lustre se gagne en trois gestes, sans une éclaboussure. <span style="font-style:italic;">« Approchez, monsieur ! »</span></div>
+      </div>
+      <div class="police" style="border-bottom:0;">
+        <div class="police__tete"><b>Libre Baskerville</b><span>chapeaux, étiquettes · italique et petites capitales</span></div>
+        <div class="police__specimen" style="font-family:var(--police-chapeau);font-variant-caps:small-caps;font-weight:700;letter-spacing:.1em;font-size:1.05rem;color:var(--carmin);">La Comtesse <span style="font-variant-caps:normal;font-weight:400;font-style:italic;letter-spacing:0;color:var(--encre-douce);font-size:.86rem;">— cliente fidèle</span></div>
+      </div>
+
+      <div class="groupe-titre" style="margin-top:.42rem;">Échelle typographique (rem)</div>
+      <div class="echelle">
+        <div class="echelle__item"><i style="font-size:2.05rem;">A</i><span>2,05</span></div>
+        <div class="echelle__item"><i style="font-size:1.45rem;">A</i><span>1,45</span></div>
+        <div class="echelle__item"><i style="font-size:1.18rem;">A</i><span>1,18</span></div>
+        <div class="echelle__item"><i style="font-size:1.06rem;">A</i><span>1,06</span></div>
+        <div class="echelle__item"><i style="font-size:.92rem;">A</i><span>0,92</span></div>
+        <div class="echelle__item"><i style="font-size:.7rem;">A</i><span>0,70</span></div>
+        <div class="echelle__item"><i style="font-size:.55rem;">A</i><span>0,55</span></div>
+      </div>
+      <div class="jetons" style="margin-top:.55rem;">
+        <div class="jeton"><span>--interlettre-cartel</span><code>0,14 em</code></div>
+        <div class="jeton"><span>--interlettre-caps</span><code>0,09 em</code></div>
+      </div>
+      <div class="groupe-titre">Usages</div>
+      <ol class="regles">
+        <li><b>1</b><span><em>Titres :</em> Playfair 800, casse normale, 2,05 rem.</span></li>
+        <li><b>2</b><span><em>Cartels &amp; boutons :</em> Cinzel 700, capitales, interlettre 0,14 em.</span></li>
+        <li><b>3</b><span><em>Texte &amp; chiffres :</em> EB Garamond 500 (1,06–1,2 rem), Bodoni 700 tabulaire.</span></li>
+      </ol>
+    </section>
+
+    <!-- COLONNE 3 : FILETS, ESPACES & OMBRES -->
+    <section class="fiche">
+      <div class="fiche__titre">Filets, espaces &amp; ombres</div>
+
+      <div class="groupe-titre">Cadres &amp; filets</div>
+      <div class="panneau" style="padding:.55rem .85rem .58rem;border-radius:.4rem;">
+        <i class="fleurons" style="--fleurons-taille:1.25rem;"></i>
+        <div class="rangee entre" style="align-items:center;">
+          <div>
+            <span class="sur-titre" style="font-size:.48rem;">Panneau</span>
+            <div class="titre--petit" style="font-size:.95rem;margin-top:.06rem;">Double filet or + coins à fleurons</div>
+          </div>
+          <span class="etat etat--ok">Acquis</span>
+        </div>
+      </div>
+      <div class="jetons">
+        <div class="jeton"><span>--filet</span><code>1 px</code></div>
+        <div class="jeton"><span>--filet-double</span><code>0,30 rem</code></div>
+        <div class="jeton"><span>--rayon-petit</span><code>0,22 rem</code></div>
+        <div class="jeton"><span>--rayon-cadre</span><code>0,52 rem</code></div>
+        <div class="jeton"><span>--fleurons-taille</span><code>2,05 rem</code></div>
+        <div class="jeton"><span>--padding-panneau</span><code>1,55 × 1,9 rem</code></div>
+      </div>
+
+      <div class="groupe-titre">Espacements</div>
+      <div class="espaces">
+        <div class="espace"><i style="width:.25rem"></i><span>--es-1 · 0,25 rem — 4 px</span></div>
+        <div class="espace"><i style="width:.5rem"></i><span>--es-2 · 0,50 rem — 8 px</span></div>
+        <div class="espace"><i style="width:.75rem"></i><span>--es-3 · 0,75 rem — 12 px</span></div>
+        <div class="espace"><i style="width:1rem"></i><span>--es-4 · 1,00 rem — 16 px</span></div>
+        <div class="espace"><i style="width:1.5rem"></i><span>--es-5 · 1,50 rem — 24 px</span></div>
+        <div class="espace"><i style="width:2rem"></i><span>--es-6 · 2,00 rem — 32 px</span></div>
+        <div class="espace"><i style="width:3rem"></i><span>--es-7 · 3,00 rem — 48 px</span></div>
+      </div>
+
+      <div class="groupe-titre">Ombres</div>
+      <div class="ombres">
+        <div class="ombre ombre--carte">Carte</div>
+        <div class="ombre ombre--bouton">Bouton</div>
+        <div class="ombre ombre--plaque">Plaque</div>
+      </div>
+      <div class="ombres__cle"><span>--ombre-carte</span><span>--ombre-bouton</span><span>--ombre-plaque</span></div>
+
+      <div class="groupe-titre">Règles d'or</div>
+      <ol class="regles">
+        <li><b>1</b><span><em>Un seul carmin par écran</em> pour l'action principale ; le reste passe par le bois ou le parchemin.</span></li>
+        <li><b>2</b><span><em>L'or ne porte jamais de texte long :</em> filets, ornements, chiffres sur fond sombre.</span></li>
+        <li><b>3</b><span><em>Aucune icône générique :</em> sceaux, médaillons à lettre, ornements typographiques.</span></li>
+        <li><b>4</b><span><em>Le grain de papier reste à 8,5 % :</em> on le sent, on ne le voit pas.</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <footer class="planche__pied">MIRROR SHINE — Variables de style · à recopier dans le thème Godot (Theme) ou dans le CSS de l'interface · Polices : Playfair Display, Bodoni Moda, Cinzel, EB Garamond, Libre Baskerville (licence OFL).</footer>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

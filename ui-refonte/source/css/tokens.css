@@ -1,0 +1,132 @@
+/* ==========================================================================
+   MIRROR SHINE — Variables de style « Campagne éditoriale 1880 »
+   Base de conception : écran 1280 × 720 (1rem = 16px).
+   À 1920 × 1080, 1rem = 24px : la mise en page est identique, agrandie × 1,5.
+   ========================================================================== */
+
+@font-face { font-family: "Playfair Display"; src: url("../polices/PlayfairDisplay.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
+@font-face { font-family: "Playfair Display"; src: url("../polices/PlayfairDisplay-Italic.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Cinzel"; src: url("../polices/Cinzel.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
+@font-face { font-family: "EB Garamond"; src: url("../polices/EBGaramond.ttf") format("truetype"); font-weight: 400 800; font-style: normal; }
+@font-face { font-family: "EB Garamond"; src: url("../polices/EBGaramond-Italic.ttf") format("truetype"); font-weight: 400 800; font-style: italic; }
+@font-face { font-family: "Libre Baskerville"; src: url("../polices/LibreBaskerville.ttf") format("truetype"); font-weight: 400 700; font-style: normal; }
+@font-face { font-family: "Libre Baskerville"; src: url("../polices/LibreBaskerville-Italic.ttf") format("truetype"); font-weight: 400 700; font-style: italic; }
+@font-face { font-family: "Bodoni Moda"; src: url("../polices/BodoniModa.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
+
+:root {
+  /* ---------------------------------------------------------------------
+     COULEURS
+     --------------------------------------------------------------------- */
+  /* Papiers & parchemins */
+  --parchemin:        #F4EFE6; /* crème — fond de référence */
+  --parchemin-clair:  #FBF7EF; /* cartes surélevées */
+  --parchemin-ombre:  #E9DFCC; /* bas de carte, papier vieilli */
+  --kraft:            #E6DEC8; /* papier kraft — fonds secondaires */
+  --kraft-fonce:      #D3C4A4; /* plis, champs, pieds de page */
+
+  /* Encres */
+  --encre:            #2B2118; /* sépia — texte principal */
+  --encre-douce:      #5B4936; /* texte secondaire */
+  --encre-pale:       #8B775D; /* légendes, mentions */
+  --ivoire:           #FBF4E4; /* texte sur fond sombre */
+
+  /* Rouge carmin — actions */
+  --carmin:           #7A2021;
+  --carmin-clair:     #9A3232;
+  --carmin-vif:       #B0403A;
+  --carmin-fonce:     #551214;
+  --carmin-nuit:      #360A0C;
+
+  /* Or vieilli — filets & ornements */
+  --or:               #B5945B;
+  --or-clair:         #E1C68F;
+  --or-pale:          #F0DEB8;
+  --or-fonce:         #8A6A38;
+  --or-nuit:          #5C4524;
+
+  /* Bois laqué & bordeaux verni */
+  --bois:             #4A2F1B;
+  --bois-clair:       #6A4527;
+  --bois-fonce:       #2E1B0F;
+  --bois-nuit:        #1C1009;
+  --bordeaux:         #5A1618;
+  --bordeaux-clair:   #7E2426;
+  --bordeaux-fonce:   #3A0C0E;
+
+  /* Accents de statut */
+  --vert:             #3E5148;
+  --vert-clair:       #5E7A6B;
+  --vert-fonce:       #29382F;
+  --nuit:             #1C2430; /* fond des jauges, bleu de Prusse */
+  --nuit-2:           #10161F;
+
+  /* ---------------------------------------------------------------------
+     TYPOGRAPHIE
+     --------------------------------------------------------------------- */
+  --police-titre:     "Playfair Display", "Bodoni Moda", Georgia, serif; /* titres, chiffres d'apparat */
+  --police-cartel:    "Cinzel", "Playfair Display", Georgia, serif;      /* cartouches, boutons, petites capitales */
+  --police-texte:     "EB Garamond", "Libre Baskerville", Georgia, serif;/* texte courant, dialogues */
+  --police-chapeau:   "Libre Baskerville", "EB Garamond", Georgia, serif;/* chapeaux, étiquettes */
+  --police-chiffres:  "Bodoni Moda", "Playfair Display", Georgia, serif; /* prix, caisse, compteurs (chiffres tabulaires) */
+
+  --graisse-normale:  500;
+  --graisse-forte:    700;
+  --interlettre-cartel: 0.14em;
+  --interlettre-caps:   0.09em;
+
+  /* Échelle typographique (en rem, base 16 px à 720p) */
+  --t-petit:   0.70rem;  /* légendes, petites capitales */
+  --t-courant: 0.92rem;  /* étiquettes, boutons */
+  --t-texte:   1.06rem;  /* texte courant */
+  --t-para:    1.18rem;  /* paragraphes, dialogues */
+  --t-sous:    1.45rem;  /* sous-titres */
+  --t-titre:   2.05rem;  /* titres de panneau */
+  --t-apparat: 2.85rem;  /* titres d'écran */
+  --t-lettrine: 3.9rem;  /* lettrine */
+
+  /* ---------------------------------------------------------------------
+     FILETS, CADRES, RAYONS
+     --------------------------------------------------------------------- */
+  --filet:           1px;                /* filet simple */
+  --filet-double:    0.30rem;            /* écart du double filet (≈ 5 px) */
+  --filet-or:        rgba(181, 148, 91, 0.95);
+  --filet-or-doux:   rgba(181, 148, 91, 0.38);
+  --filet-encre:     rgba(43, 33, 24, 0.22);
+  --rayon-petit:     0.22rem;
+  --rayon:           0.34rem;
+  --rayon-cadre:     0.52rem;
+  --rayon-rond:      99rem;
+  --fleurons-taille: 2.05rem;
+
+  /* ---------------------------------------------------------------------
+     ESPACEMENTS (grille de 4 px à 720p : 0,25 rem)
+     --------------------------------------------------------------------- */
+  --es-1: 0.25rem;
+  --es-2: 0.50rem;
+  --es-3: 0.75rem;
+  --es-4: 1.00rem;
+  --es-5: 1.50rem;
+  --es-6: 2.00rem;
+  --es-7: 3.00rem;
+  --es-8: 4.00rem;
+
+  --marge-ecran: 1.5rem;
+  --padding-panneau: 1.55rem 1.9rem;
+
+  /* ---------------------------------------------------------------------
+     OMBRES & RELIEFS
+     --------------------------------------------------------------------- */
+  --ombre-panneau: 0 0.9rem 2rem rgba(14, 8, 4, 0.55), 0 0.2rem 0.45rem rgba(14, 8, 4, 0.42);
+  --ombre-carte:   0 0.3rem 0.7rem rgba(14, 8, 4, 0.22), 0 0.08rem 0.2rem rgba(14, 8, 4, 0.18);
+  --ombre-plaque:  0 0.55rem 1.25rem rgba(6, 3, 2, 0.58), 0 0.12rem 0.3rem rgba(6, 3, 2, 0.45);
+  --ombre-bouton:  0 0.2rem 0 var(--carmin-nuit), 0 0.5rem 0.85rem rgba(8, 4, 2, 0.42);
+  --ombre-bouton-bois: 0 0.2rem 0 #150B06, 0 0.5rem 0.85rem rgba(8, 4, 2, 0.42);
+  --ombre-bouton-parchemin: 0 0.16rem 0 var(--or-fonce), 0 0.4rem 0.7rem rgba(8, 4, 2, 0.32);
+  --lueur-or:      0 0 0.9rem rgba(225, 198, 143, 0.35);
+
+  /* ---------------------------------------------------------------------
+     GRAIN DE PAPIER (motif SVG, à poser en superposition multiply)
+     --------------------------------------------------------------------- */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .11  0 0 0 0 .06  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacite: 0.085;
+}

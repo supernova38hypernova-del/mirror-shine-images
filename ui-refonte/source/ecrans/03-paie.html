@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Paie hebdomadaire</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  .ecran { display: grid; place-items: center; }
+  .paie-cadre { position: relative; z-index: 2; width: 43.5rem; }
+  .panneau--paie { padding: 1.7rem 2.2rem 1.5rem; }
+  .recap { border-radius: .5rem; padding: 1rem 1.35rem .95rem; }
+  .recap__val { display: block; font-family: var(--police-chiffres); font-weight: 800; font-size: 1.95rem; line-height: 1; color: var(--ivoire); margin-top: .3rem; text-shadow: 0 2px 3px rgba(0,0,0,.5); white-space: nowrap; }
+  .recap__val small { font-family: var(--police-titre); font-size: .82em; font-weight: 700; }
+  .recap__val--or { color: var(--or-pale); }
+  .recap__op { font-family: var(--police-chiffres); font-weight: 600; font-size: 1.5rem; color: var(--or-clair); opacity: .85; margin-top: 1.15rem; }
+
+  .compte { border-top: 1.5px solid var(--or-fonce); border-bottom: 1.5px solid var(--or-fonce); background: linear-gradient(180deg, rgba(255,252,244,.5), rgba(238,228,208,.35)); border-radius: .2rem; padding: 0 .85rem .2rem; margin-top: 1.1rem; }
+  .compte__section { font-family: var(--police-cartel); font-weight: 700; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: var(--or-fonce); padding: .55rem .1rem .3rem; }
+  .ligne { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .48rem .1rem; border-top: 1px dotted rgba(138, 106, 56, .62); }
+  .ligne b { display: block; font-family: var(--police-texte); font-weight: 700; font-size: 1.2rem; line-height: 1.14; color: var(--encre); }
+  .ligne > div > small { display: block; font-family: var(--police-texte); font-style: italic; font-size: .88rem; color: var(--encre-douce); margin-top: .05rem; }
+  .ligne .prix { font-size: 1.28rem; flex: none; }
+  .ligne .prix small { display: inline; font-family: var(--police-chiffres); font-style: normal; font-size: .64em; margin: 0 0 0 .14em; }
+  .ligne--total { border-top: 1.5px solid var(--or-fonce); margin-top: .1rem; padding: .55rem .1rem .5rem; }
+  .ligne--total b { font-family: var(--police-cartel); font-weight: 700; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
+
+  .sceau-paie { position: absolute; right: -1.9rem; bottom: 4.4rem; transform: rotate(-11deg); z-index: 6; filter: drop-shadow(0 .45rem .6rem rgba(6,3,2,.45)); }
+  .sceau-paie .sceau > span { font-size: .86rem; letter-spacing: .12em; }
+  .sceau-paie .sceau > span small { font-size: .62em; margin-top: .15rem; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="fond fond--flou" style="background-image:url(../img/boutique.png)"></div>
+  <div class="voile voile--panneau" style="background:radial-gradient(110% 85% at 50% 46%, rgba(20,12,6,.42) 0%, rgba(14,8,4,.8) 72%, rgba(8,4,2,.94) 100%);"></div>
+
+  <div class="bois-cadre paie-cadre">
+    <section class="panneau panneau--paie">
+      <i class="fleurons"></i>
+
+      <header class="centre-texte">
+        <div class="sur-titre">Samedi soir · Semaine 7 · L'échoppe</div>
+        <h1 class="titre" style="font-size:2.4rem;margin-top:.3rem;">La paie de la semaine</h1>
+        <div class="filet-titre" style="width:62%;margin:.65rem auto 0;"><i></i></div>
+        <p class="sous-titre" style="margin-top:.5rem;">Le percepteur passe au comptoir ; chaque sou doit trouver sa place.</p>
+      </header>
+
+      <div class="compte">
+        <div class="compte__section">Charges de la semaine</div>
+
+        <div class="ligne">
+          <div><b>Loyer de l'échoppe</b><small>Palier II — quai de Conti</small></div>
+          <span class="prix">90 <small>€</small></span>
+        </div>
+        <div class="ligne">
+          <div><b>Salaire de Léon</b><small>Apprenti — quatre jours cette semaine</small></div>
+          <span class="prix">40 <small>€</small></span>
+        </div>
+        <div class="ligne">
+          <div><b>Salaire de Rose</b><small>Confirmée — cinq jours cette semaine</small></div>
+          <span class="prix">70 <small>€</small></span>
+        </div>
+        <div class="ligne ligne--total">
+          <div><b>Total des charges</b></div>
+          <span class="prix prix--carmin">200 <small>€</small></span>
+        </div>
+      </div>
+
+      <div class="plaque plaque--bois recap" style="margin-top:1.05rem;">
+        <div class="rangee entre" style="position:relative;z-index:1;">
+          <div>
+            <span class="sur-titre sur-titre--or" style="font-size:.56rem;">Caisse avant paie</span>
+            <span class="recap__val">352 <small>€</small></span>
+          </div>
+          <span class="recap__op">−</span>
+          <div>
+            <span class="sur-titre sur-titre--or" style="font-size:.56rem;">Charges</span>
+            <span class="recap__val">200 <small>€</small></span>
+          </div>
+          <span class="recap__op">=</span>
+          <div>
+            <span class="sur-titre sur-titre--or" style="font-size:.56rem;">Solde après paie</span>
+            <span class="recap__val recap__val--or">152 <small>€</small></span>
+          </div>
+        </div>
+      </div>
+
+      <p class="centre-texte ital texte-doux" style="font-size:1.02rem;margin-top:.85rem;line-height:1.25;">« Tout est réglé, monsieur. Samedi prochain, même heure, même cérémonie. »</p>
+
+      <footer class="rangee entre" style="margin-top:.95rem;">
+        <button class="btn btn--parchemin"><span class="touche">K</span> Ouvrir le carnet</button>
+        <button class="btn btn--carmin btn--lg"><span class="touche">Entrée</span> Payer 200 €</button>
+      </footer>
+
+      <div class="sceau-paie">
+        <span class="sceau sceau--carmin sceau--lg"><span>Payé<small>Semaine 7</small></span><i class="goutte"></i></span>
+      </div>
+    </section>
+  </div>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

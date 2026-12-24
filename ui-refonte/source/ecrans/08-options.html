@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Options</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  .panneau--options { position: absolute; left: 14rem; top: 2.5rem; width: 52rem; padding: 1.45rem 2rem 1.35rem; }
+  .options-entete { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+  .options-entete .titre { font-size: 2.25rem; line-height: 1; margin-top: .15rem; }
+  .options-entete .sous-titre { margin-top: .25rem; }
+
+  .opt-section { margin-top: .95rem; }
+  .opt-titre { display: flex; align-items: baseline; gap: .6rem; }
+  .opt-titre .num { font-family: var(--police-titre); font-weight: 800; font-size: 1.05rem; color: var(--carmin); }
+  .opt-titre h2 { font-family: var(--police-cartel); font-weight: 700; font-size: .74rem; letter-spacing: .17em; text-transform: uppercase; color: var(--encre); }
+  .opt-titre small { font-family: var(--police-texte); font-style: italic; font-size: .9rem; color: var(--encre-douce); margin-left: .1rem; }
+
+  /* Qualité graphique */
+  .qualites { display: flex; gap: .7rem; margin-top: .55rem; }
+  .qualite { position: relative; flex: 1; display: flex; align-items: flex-start; gap: .65rem; text-align: left; padding: .7rem .75rem .72rem; border-radius: .32rem; border: 1px solid rgba(160, 124, 72, .62); background: linear-gradient(165deg, #fdf9f0 0%, #f4ecdc 60%, #ecdcc0 100%); box-shadow: var(--ombre-carte), inset 0 0 0 .1rem rgba(255, 253, 248, .7); cursor: pointer; }
+  .qualite .radio { margin-top: .12rem; }
+  .qualite b { display: block; font-family: var(--police-titre); font-weight: 700; font-size: 1.16rem; line-height: 1.1; color: var(--encre); }
+  .qualite small { display: block; font-family: var(--police-texte); font-size: .87rem; line-height: 1.24; color: var(--encre-douce); margin-top: .22rem; }
+  .qualite__choisi { display: inline-block; margin-top: .35rem; }
+  .qualite.est-choisi { border-color: var(--carmin); background: linear-gradient(165deg, #fffdf8 0%, #f9f1e0 55%, #f0e0c4 100%); box-shadow: 0 0 0 .12rem var(--carmin), 0 .3rem 0 var(--carmin-nuit), 0 .65rem 1rem rgba(8, 4, 2, .35), inset 0 0 0 .12rem rgba(255, 253, 248, .7); }
+
+  /* Son */
+  .options-son { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; margin-top: .5rem; }
+  .reglage__tete { display: flex; align-items: baseline; justify-content: space-between; }
+  .reglage__tete label { font-family: var(--police-chapeau); font-weight: 700; font-size: 1rem; color: var(--encre); }
+  .reglage__val { font-family: var(--police-chiffres); font-weight: 700; font-size: 1.1rem; color: var(--carmin); }
+  .reglage > small { display: block; font-family: var(--police-texte); font-style: italic; font-size: .84rem; color: var(--encre-douce); margin-top: -.1rem; line-height: 1.25; }
+
+  /* Affichage */
+  .options-affichage { margin-top: .45rem; border-top: 1px dotted rgba(138, 106, 56, .55); }
+  .ligne-opt { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: .55rem .1rem; border-bottom: 1px dotted rgba(138, 106, 56, .55); }
+  .ligne-opt b { display: block; font-family: var(--police-chapeau); font-weight: 700; font-size: 1rem; color: var(--encre); line-height: 1.2; }
+  .ligne-opt small { display: block; font-family: var(--police-texte); font-size: .88rem; color: var(--encre-douce); line-height: 1.25; margin-top: .08rem; }
+  .ligne-opt .select { width: 17rem; flex: none; height: 2.35rem; font-size: 1rem; }
+  .ligne-opt .etat { margin-right: .2rem; }
+
+  .options-pied { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .95rem; }
+  .options-pied p { font-family: var(--police-texte); font-style: italic; font-size: .9rem; color: var(--encre-douce); }
+  .options-pied p b { font-style: normal; font-weight: 700; color: var(--encre); }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="fond fond--flou" style="background-image:url(../img/grand-magasin.png)"></div>
+  <div class="voile voile--panneau"></div>
+
+  <main class="panneau panneau--options">
+    <i class="fleurons"></i>
+
+    <header class="options-entete">
+      <div>
+        <div class="sur-titre">Réglages du jeu</div>
+        <h1 class="titre">Options</h1>
+        <div class="sous-titre">Chaque réglage s'applique aussitôt.</div>
+      </div>
+      <button class="btn btn--parchemin"><span class="touche">Échap</span> Retour</button>
+    </header>
+
+    <div class="filet-titre" style="margin-top:.65rem;"><i></i></div>
+
+    <!-- I — Qualité graphique -->
+    <section class="opt-section">
+      <div class="opt-titre"><span class="num">I.</span><h2>Qualité graphique</h2><small>La finesse des ombres et des reflets.</small></div>
+      <div class="qualites">
+        <button class="qualite">
+          <span class="radio case"></span>
+          <span>
+            <b>Bas</b>
+            <small>Pour les vieux GPU : ombres coupées, pas de flou.</small>
+          </span>
+        </button>
+        <button class="qualite est-choisi">
+          <span class="radio case est-coche"></span>
+          <span>
+            <b>Moyen</b>
+            <small>Le réglage conseillé : ombres douces, reflets simples.</small>
+            <span class="qualite__choisi"><span class="pastille pastille--carmin">Choisi</span></span>
+          </span>
+        </button>
+        <button class="qualite">
+          <span class="radio case"></span>
+          <span>
+            <b>Haut</b>
+            <small>Ombres fines, reflets complets, 60 images par seconde.</small>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- II — Son -->
+    <section class="opt-section">
+      <div class="opt-titre"><span class="num">II.</span><h2>Son</h2><small>Les volumes de la musique et des effets.</small></div>
+      <div class="options-son">
+        <div class="reglage">
+          <div class="reglage__tete"><label>Musique</label><span class="reglage__val">65 %</span></div>
+          <div class="curseur" style="--v:65"><div class="curseur__piste"><div class="curseur__remplissage"></div></div><div class="curseur__bouton"></div></div>
+          <small>L'accordéon et le piano du salon, en sourdine derrière la rue.</small>
+        </div>
+        <div class="reglage">
+          <div class="reglage__tete"><label>Sons</label><span class="reglage__val">80 %</span></div>
+          <div class="curseur" style="--v:80"><div class="curseur__piste"><div class="curseur__remplissage"></div></div><div class="curseur__bouton"></div></div>
+          <small>Brosses, cirage, sonnerie de la caisse et rumeur du quai.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- III — Affichage -->
+    <section class="opt-section">
+      <div class="opt-titre"><span class="num">III.</span><h2>Affichage</h2><small>L'écran et la fenêtre.</small></div>
+      <div class="options-affichage">
+        <div class="ligne-opt">
+          <div>
+            <b>Plein écran</b>
+            <small>Le jeu occupe tout l'écran, sans bordure de fenêtre.</small>
+          </div>
+          <div class="rangee gap-3">
+            <span class="etat etat--ok">Activé</span>
+            <span class="interrupteur est-actif" role="switch" aria-checked="true"><i></i><span>ON</span><span>OFF</span></span>
+          </div>
+        </div>
+        <div class="ligne-opt">
+          <div>
+            <b>Résolution</b>
+            <small>Le format 16:9 est conseillé : la scène est dessinée pour lui.</small>
+          </div>
+          <div class="select">1920 × 1080&nbsp;&nbsp;·&nbsp;&nbsp;16:9</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="options-pied">
+      <button class="btn btn--parchemin btn--sm" style="height:2.35rem;">Réinitialiser les réglages</button>
+      <p><b>Rien n'est définitif :</b> revenez ici quand vous voulez.</p>
+      <button class="btn btn--carmin btn--lg"><span class="touche">Entrée</span> Appliquer et revenir</button>
+    </footer>
+  </main>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

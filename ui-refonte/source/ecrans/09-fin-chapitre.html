@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MIRROR SHINE — Fin de chapitre</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/ui.css">
+<style>
+  .ecran { display: grid; place-items: center; }
+  .fond--chapitre { filter: blur(.14rem) saturate(1.02) brightness(.9); transform: scale(1.04); }
+  .voile--chapitre { background:
+      radial-gradient(100% 88% at 50% 46%, rgba(20, 12, 6, .34) 0%, rgba(12, 7, 4, .78) 70%, rgba(8, 4, 2, .93) 100%),
+      linear-gradient(180deg, rgba(20, 12, 6, .35), rgba(12, 7, 4, .55)); }
+
+  .chapitre-cadre { position: relative; z-index: 4; width: 47rem; margin-top: 1rem; }
+  .ruban-haut { position: absolute; top: -1.28rem; left: 0; right: 0; display: flex; justify-content: center; z-index: 7; isolation: isolate; pointer-events: none; }
+  .panneau--chapitre { padding: 2.35rem 2.6rem 1.7rem; text-align: center; }
+  .fin-texte { font-family: var(--police-texte); font-size: 1.16rem; line-height: 1.44; color: var(--encre); text-align: left; margin-top: 1rem; }
+  .fin-recap { margin-top: 1.15rem; border-radius: .45rem; padding: .85rem 1.15rem .8rem; }
+  .fin-recap__stats { display: flex; align-items: flex-end; justify-content: space-between; gap: .8rem; }
+  .fin-recap .stat__val { font-size: 1.36rem; }
+  .fin-recap__jauge { margin-top: .7rem; }
+  .fin-recap__jauge .cartel { display: flex; align-items: center; justify-content: space-between; color: rgba(251, 244, 228, .82); font-size: .56rem; letter-spacing: .15em; margin-bottom: .35rem; }
+  .fin-recap__jauge .cartel b { color: var(--or-pale); font-weight: 700; }
+  .fin-actions { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1.15rem; }
+  .sceau-fin { position: absolute; right: -1.9rem; bottom: 1.35rem; transform: rotate(8deg); z-index: 6; filter: drop-shadow(0 .45rem .6rem rgba(6, 3, 2, .5)); }
+  .sceau-fin .sceau > span { font-size: .78rem; letter-spacing: .1em; }
+</style>
+</head>
+<body>
+<div class="ecran">
+  <div class="fond fond--chapitre" style="background-image:url(../img/grand-magasin.png)"></div>
+  <div class="voile voile--chapitre"></div>
+
+  <div class="bois-cadre chapitre-cadre">
+    <section class="panneau panneau--chapitre">
+      <i class="fleurons"></i>
+
+      <div class="ruban-haut">
+        <span class="ruban ruban--carmin ruban--lg">Chapitre II — L'échoppe</span>
+      </div>
+
+      <div class="sur-titre">Fin du chapitre II</div>
+      <h1 class="titre" style="font-size:2.9rem;margin-top:.35rem;line-height:1.04;">L'échoppe est à moi.</h1>
+      <div class="filet-titre" style="width:64%;margin:.75rem auto 0;"><i></i></div>
+
+      <p class="fin-texte lettrine">Les clefs de l'échoppe sont dans ma poche. Sur la vitrine, mon nom commence à se lire, et Mme Berthe m'a promis de parler de moi à ses amies du faubourg. Le quai de Conti sent la cire et le bois neuf : ici, je ne suis plus un passant.</p>
+
+      <div class="plaque plaque--bois fin-recap">
+        <div class="fin-recap__stats" style="position:relative;z-index:1;">
+          <div class="stat"><span class="stat__cle">Caisse</span><span class="stat__val">312 <small>€</small></span></div>
+          <div class="stat"><span class="stat__cle">Clients servis</span><span class="stat__val">26</span></div>
+          <div class="stat"><span class="stat__cle">Semaines</span><span class="stat__val">7</span></div>
+          <div class="stat"><span class="stat__cle">Réputation</span><span class="stat__val">14</span></div>
+        </div>
+        <div class="fin-recap__jauge" style="position:relative;z-index:1;">
+          <div class="cartel"><span>Prochain palier — La boutique, rue de la Paix</span><b>312 / 900 €</b></div>
+          <div class="jauge" style="--v:35" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+            <div class="jauge__piste"><div class="jauge__remplissage"></div></div>
+            <div class="jauge__cadran">35%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fin-actions">
+        <button class="btn btn--parchemin btn--lg"><span class="touche">K</span> Voir le carnet</button>
+        <button class="btn btn--carmin btn--lg"><span class="touche">Entrée</span> Continuer — Chapitre III</button>
+      </div>
+
+      <div class="sceau-fin">
+        <span class="sceau sceau--carmin sceau--lg"><span>Chapitre II<small>Clos</small></span><i class="goutte"></i></span>
+      </div>
+    </section>
+  </div>
+
+  <div class="bruit"></div>
+</div>
+</body>
+</html>

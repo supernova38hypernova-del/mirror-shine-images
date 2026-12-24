@@ -1,0 +1,609 @@
+/* ==========================================================================
+   MIRROR SHINE — Composants d'interface « Campagne éditoriale 1880 »
+   Dépend de tokens.css. Base : écran 80rem × 45rem (1280×720 à 16px/rem ;
+   1920×1080 à 24px/rem).
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: calc(100vw / 80); }
+body {
+  background: #120c08;
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-weight: var(--graisse-normale);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; }
+
+/* --------------------------------------------------------------------------
+   ÉCRAN & FONDS
+   -------------------------------------------------------------------------- */
+.ecran {
+  position: relative;
+  width: 80rem;
+  height: 45rem;
+  overflow: hidden;
+  background: #140d08;
+  isolation: isolate;
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: var(--t-texte);
+  line-height: 1.35;
+}
+.fond { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 0; }
+.fond--flou { filter: blur(.3rem) saturate(.92) sepia(.1) brightness(.92); transform: scale(1.045); }
+.fond--voile::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(112% 88% at 50% 44%, rgba(28, 16, 9, .3) 0%, rgba(18, 10, 5, .72) 70%, rgba(11, 6, 3, .9) 100%),
+    linear-gradient(180deg, rgba(16, 9, 5, .3), rgba(16, 9, 5, .55));
+}
+.voile { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.voile--panneau { background: radial-gradient(110% 85% at 50% 46%, rgba(22, 13, 7, .32) 0%, rgba(15, 8, 4, .74) 72%, rgba(9, 5, 3, .92) 100%); }
+.bruit {
+  position: absolute; inset: 0; z-index: 80; pointer-events: none;
+  background-image: var(--grain); background-size: 13.75rem 13.75rem;
+  opacity: var(--grain-opacite); mix-blend-mode: multiply;
+}
+.vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 0 7rem 1.2rem rgba(10, 5, 2, .62); }
+
+/* --------------------------------------------------------------------------
+   TYPOGRAPHIE
+   -------------------------------------------------------------------------- */
+.sur-titre {
+  font-family: var(--police-cartel); font-weight: 700; font-size: 0.68rem;
+  letter-spacing: 0.24em; text-transform: uppercase; color: var(--or-fonce); line-height: 1.2;
+}
+.panneau .sur-titre { color: var(--carmin); }
+.sur-titre--or, .panneau .sur-titre--or { color: var(--or-clair); }
+.titre {
+  font-family: var(--police-titre); font-weight: 800; font-size: var(--t-titre);
+  line-height: 1.06; letter-spacing: 0.005em; color: var(--encre);
+}
+.titre--apparat { font-size: var(--t-apparat); font-weight: 900; }
+.titre--sous { font-size: var(--t-sous); font-weight: 700; line-height: 1.15; }
+.titre--petit { font-size: 1.22rem; font-weight: 700; line-height: 1.18; }
+.sous-titre { font-family: var(--police-chapeau); font-size: 0.86rem; color: var(--encre-douce); font-style: italic; }
+.texte-doux { color: var(--encre-douce); }
+.texte-pale { color: var(--encre-pale); }
+.ital { font-style: italic; }
+.petites-capitales {
+  font-family: var(--police-chapeau); font-variant-caps: small-caps; letter-spacing: 0.09em;
+}
+.cartel {
+  font-family: var(--police-cartel); font-weight: 700; font-size: 0.66rem;
+  letter-spacing: 0.17em; text-transform: uppercase;
+}
+.chiffres { font-family: var(--police-chiffres); font-weight: 700; font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0.01em; }
+.chiffre { font-family: var(--police-chiffres); font-weight: 700; font-variant-numeric: tabular-nums lining-nums; line-height: 1; letter-spacing: 0.005em; }
+.euros small { font-size: 0.72em; font-weight: 600; margin-left: 0.1em; }
+
+.lettrine::first-letter {
+  float: left;
+  font-family: var(--police-titre); font-weight: 900; font-size: 3.2rem; line-height: 0.8;
+  padding: 0.26rem 0.42rem 0.14rem 0.34rem; margin: 0.2rem 0.62rem 0 0;
+  color: var(--carmin); text-shadow: 0 1px 0 rgba(255, 248, 232, 0.75);
+  background: linear-gradient(160deg, #FCF7EC, #EADFC8);
+  border: 1px solid var(--or);
+  border-radius: 0.2rem;
+  box-shadow: inset 0 0 0 0.14rem rgba(255, 252, 244, 0.7), inset 0 0 0 0.2rem rgba(181, 148, 91, 0.35), 0 0.14rem 0.28rem rgba(8, 4, 2, 0.22);
+}
+
+.filet-titre { display: flex; align-items: center; gap: 0.7rem; width: 100%; }
+.filet-titre::before, .filet-titre::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(181, 148, 91, 0), rgba(181, 148, 91, 0.9));
+}
+.filet-titre::after { background: linear-gradient(270deg, rgba(181, 148, 91, 0), rgba(181, 148, 91, 0.9)); }
+.filet-titre i {
+  width: 0.46rem; height: 0.46rem; background: var(--carmin); transform: rotate(45deg);
+  box-shadow: 0 0 0 0.13rem var(--parchemin-clair), 0 0 0 0.17rem var(--or); flex: none;
+}
+.filet-titre--or::before { background: linear-gradient(90deg, rgba(225, 198, 143, 0), rgba(225, 198, 143, 0.85)); }
+.filet-titre--or::after { background: linear-gradient(270deg, rgba(225, 198, 143, 0), rgba(225, 198, 143, 0.85)); }
+.filet-titre--or i { background: var(--or-clair); box-shadow: 0 0 0 0.13rem #3a1f12, 0 0 0 0.17rem rgba(225, 198, 143, 0.6); }
+.sep { width: 26rem; height: 1.05rem; margin: 0 auto; background: url("../decors/filet-or.svg") center / contain no-repeat; }
+.sep--or-clair { background-image: url("../decors/filet-or-clair.svg"); }
+.sep--plein { width: 100%; background-size: 100% 100%; }
+
+/* --------------------------------------------------------------------------
+   PANNEAUX, CADRES, PLAQUES
+   -------------------------------------------------------------------------- */
+.panneau {
+  position: relative;
+  color: var(--encre);
+  isolation: isolate;
+  background:
+    radial-gradient(130% 90% at 18% 0%, rgba(255, 253, 247, 0.92) 0%, rgba(255, 253, 247, 0) 55%),
+    radial-gradient(120% 110% at 100% 100%, rgba(150, 112, 62, 0.24) 0%, rgba(150, 112, 62, 0) 58%),
+    linear-gradient(160deg, #F8F3EA 0%, #F2EADB 48%, #E9DEC8 100%);
+  border: 1px solid var(--or-fonce);
+  border-radius: var(--rayon-cadre);
+  box-shadow: var(--ombre-panneau), inset 0 0 0 0.14rem rgba(255, 251, 241, 0.65), inset 0 0 2.4rem rgba(120, 86, 40, 0.16);
+  padding: var(--padding-panneau);
+}
+.panneau::before {
+  content: ""; position: absolute; inset: 0.34rem; border: 1px solid rgba(181, 148, 91, 0.92);
+  border-radius: 0.3rem; pointer-events: none; z-index: 2;
+}
+.panneau::after {
+  content: ""; position: absolute; inset: 0.5rem; border: 1px solid rgba(181, 148, 91, 0.34);
+  border-radius: 0.2rem; pointer-events: none; z-index: 2;
+}
+.panneau > * { position: relative; z-index: 3; }
+.panneau--kraft {
+  background:
+    radial-gradient(120% 90% at 16% 0%, rgba(255, 252, 240, 0.65) 0%, rgba(255, 252, 240, 0) 55%),
+    linear-gradient(160deg, #EFE7D4 0%, #E6DEC8 50%, #D8CBAE 100%);
+}
+.panneau--serre { padding: 1.2rem 1.5rem; }
+
+.fleurons {
+  position: absolute; inset: 0.06rem; z-index: 1; pointer-events: none; opacity: 0.96;
+  background:
+    url("../decors/fleuron-hg.svg") left top / var(--fleurons-taille) no-repeat,
+    url("../decors/fleuron-hd.svg") right top / var(--fleurons-taille) no-repeat,
+    url("../decors/fleuron-bg.svg") left bottom / var(--fleurons-taille) no-repeat,
+    url("../decors/fleuron-bd.svg") right bottom / var(--fleurons-taille) no-repeat;
+}
+.fleurons--or-clair {
+  filter: brightness(1.55) saturate(0.8) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.65));
+}
+
+.bois-cadre {
+  position: relative; padding: 0.62rem; border-radius: 0.72rem; border: 1px solid #1b0e08;
+  background:
+    linear-gradient(180deg, rgba(255, 220, 170, 0.22) 0%, rgba(255, 220, 170, 0) 16%, rgba(0, 0, 0, 0) 82%, rgba(0, 0, 0, 0.3) 100%),
+    repeating-linear-gradient(91deg, rgba(255, 214, 160, 0.06) 0 0.08rem, rgba(0, 0, 0, 0.13) 0.08rem 0.21rem, rgba(255, 214, 160, 0.025) 0.21rem 0.31rem),
+    linear-gradient(160deg, #6e4828 0%, #4a2f1b 42%, #2a180d 100%);
+  box-shadow: 0 1.1rem 2.5rem rgba(8, 4, 2, 0.62), 0 0.25rem 0.5rem rgba(8, 4, 2, 0.45), inset 0 1px 0 rgba(255, 222, 176, 0.32), inset 0 0 0 0.1rem rgba(181, 148, 91, 0.35);
+}
+.bois-cadre > .panneau {
+  border-radius: 0.34rem;
+  box-shadow: inset 0 0 0 0.14rem rgba(255, 251, 241, 0.65), inset 0 0 2.2rem rgba(120, 86, 40, 0.18), 0 0.1rem 0.3rem rgba(0, 0, 0, 0.35);
+}
+
+.plaque {
+  position: relative; color: var(--ivoire); border-radius: 0.55rem; border: 1px solid #2a0709;
+  background:
+    linear-gradient(180deg, rgba(255, 225, 180, 0.18) 0%, rgba(255, 225, 180, 0) 30%),
+    radial-gradient(130% 170% at 16% 0%, #812629 0%, #5a1618 46%, #390c0e 100%);
+  box-shadow: var(--ombre-plaque), inset 0 1px 0 rgba(255, 232, 200, 0.3);
+  padding: 1.05rem 1.3rem;
+}
+.plaque::before { content: ""; position: absolute; inset: 0.28rem; border: 1px solid rgba(225, 198, 143, 0.72); border-radius: 0.32rem; pointer-events: none; }
+.plaque::after { content: ""; position: absolute; inset: 0.43rem; border: 1px solid rgba(225, 198, 143, 0.26); border-radius: 0.22rem; pointer-events: none; }
+.plaque > * { position: relative; z-index: 1; }
+.plaque--bois {
+  border-color: #170c07;
+  background:
+    linear-gradient(180deg, rgba(255, 225, 180, 0.18) 0%, rgba(255, 225, 180, 0) 28%),
+    repeating-linear-gradient(92deg, rgba(255, 214, 160, 0.05) 0 0.09rem, rgba(0, 0, 0, 0.13) 0.09rem 0.22rem, rgba(255, 214, 160, 0.02) 0.22rem 0.32rem),
+    linear-gradient(170deg, #5c3c22 0%, #3c2514 45%, #24140b 100%);
+  box-shadow: var(--ombre-plaque), inset 0 1px 0 rgba(255, 228, 190, 0.28);
+}
+.plaque--nuit {
+  border-color: #06090e;
+  background:
+    linear-gradient(180deg, rgba(180, 205, 235, 0.14) 0%, rgba(180, 205, 235, 0) 30%),
+    radial-gradient(130% 170% at 16% 0%, #2b3648 0%, #1c2430 48%, #10161f 100%);
+}
+.plaque--fine { padding: 0.62rem 1.15rem; }
+
+.carte {
+  position: relative;
+  background: linear-gradient(165deg, #fdf9f0 0%, #f6efe0 60%, #efe5d1 100%);
+  border: 1px solid rgba(160, 124, 72, 0.62);
+  border-radius: 0.3rem;
+  box-shadow: var(--ombre-carte), inset 0 0 0 0.1rem rgba(255, 253, 248, 0.7);
+}
+.carte--liseret { border-left: 0.26rem solid var(--or); }
+.carte--carmin { border-left-color: var(--carmin); }
+.carte--vert { border-left-color: var(--vert); }
+.carte--achete { background: linear-gradient(165deg, #f3ecdd 0%, #ebe1cc 100%); }
+
+/* --------------------------------------------------------------------------
+   BOUTONS
+   -------------------------------------------------------------------------- */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: 2.45rem; padding: 0 1.5rem; flex: none;
+  font-family: var(--police-cartel); font-weight: 700; font-size: 0.76rem; letter-spacing: 0.13em;
+  text-transform: uppercase; line-height: 1; white-space: nowrap; text-decoration: none;
+  color: var(--ivoire); border-radius: 0.36rem; border: 1px solid transparent; cursor: pointer;
+  user-select: none; transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.btn::before { content: ""; position: absolute; inset: 0.2rem; border-radius: 0.22rem; border: 1px solid rgba(240, 214, 160, 0.6); pointer-events: none; z-index: 2; }
+.btn::after { content: ""; position: absolute; inset: 0.33rem; border-radius: 0.15rem; border: 1px solid rgba(240, 214, 160, 0.22); pointer-events: none; z-index: 2; }
+.btn > * { position: relative; z-index: 3; }
+
+.btn--carmin {
+  color: #f8e9cb; text-shadow: 0 1px 0 rgba(40, 6, 8, 0.9);
+  background:
+    linear-gradient(180deg, rgba(255, 224, 180, 0.36) 0%, rgba(255, 224, 180, 0.08) 26%, rgba(255, 224, 180, 0) 48%),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.035) 0 0.08rem, rgba(0, 0, 0, 0.06) 0.08rem 0.2rem, rgba(255, 255, 255, 0.02) 0.2rem 0.3rem),
+    linear-gradient(180deg, #9c3433 0%, #7a2021 46%, #591417 100%);
+  border-color: #2a0709;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 195, 0.42), inset 0 -0.22rem 0.3rem rgba(26, 4, 6, 0.55), var(--ombre-bouton);
+}
+.btn--carmin::before { border-color: rgba(240, 214, 160, 0.75); }
+.btn--carmin:hover, .btn--carmin.est-survol {
+  filter: brightness(1.1) saturate(1.06); transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 205, 0.52), inset 0 -0.22rem 0.3rem rgba(26, 4, 6, 0.5), 0 0.26rem 0 var(--carmin-nuit), 0 0.68rem 1.1rem rgba(8, 4, 2, 0.5), 0 0 0 0.08rem rgba(225, 198, 143, 0.28);
+}
+.btn--carmin:active, .btn--carmin.est-appui {
+  filter: brightness(0.9); transform: translateY(2px);
+  box-shadow: inset 0 0.16rem 0.4rem rgba(18, 4, 5, 0.78), inset 0 -0.05rem 0.1rem rgba(0, 0, 0, 0.4), 0 0 0 var(--carmin-nuit), 0 0.08rem 0.18rem rgba(8, 4, 2, 0.3);
+}
+
+.btn--bois {
+  color: #f3e3c3; text-shadow: 0 1px 0 rgba(20, 10, 5, 0.9);
+  background:
+    linear-gradient(180deg, rgba(255, 218, 165, 0.26) 0%, rgba(255, 218, 165, 0) 42%),
+    repeating-linear-gradient(91deg, rgba(255, 214, 160, 0.07) 0 0.07rem, rgba(0, 0, 0, 0.15) 0.07rem 0.2rem, rgba(255, 214, 160, 0.03) 0.2rem 0.29rem),
+    linear-gradient(180deg, #644125 0%, #452a17 52%, #2c180d 100%);
+  border-color: #170c07;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 180, 0.32), inset 0 -0.22rem 0.3rem rgba(12, 6, 3, 0.6), var(--ombre-bouton-bois);
+}
+.btn--bois:hover, .btn--bois.est-survol {
+  filter: brightness(1.14) saturate(1.02); transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 188, 0.42), inset 0 -0.22rem 0.3rem rgba(12, 6, 3, 0.55), 0 0.26rem 0 #150b06, 0 0.68rem 1.1rem rgba(8, 4, 2, 0.5);
+}
+.btn--bois:active, .btn--bois.est-appui {
+  filter: brightness(0.9); transform: translateY(2px);
+  box-shadow: inset 0 0.16rem 0.4rem rgba(8, 4, 2, 0.8), 0 0 0 #150b06, 0 0.08rem 0.18rem rgba(8, 4, 2, 0.3);
+}
+
+.btn--parchemin {
+  color: var(--encre); text-shadow: 0 1px 0 rgba(255, 250, 238, 0.75);
+  background: linear-gradient(180deg, #fdf9f0 0%, #f2e8d4 55%, #e3d4b6 100%);
+  border-color: #987a49;
+  box-shadow: inset 0 1px 0 #fffdf8, inset 0 -0.2rem 0.32rem rgba(116, 86, 42, 0.2), var(--ombre-bouton-parchemin);
+}
+.btn--parchemin::before { border-color: rgba(150, 116, 62, 0.62); }
+.btn--parchemin::after { border-color: rgba(150, 116, 62, 0.28); }
+.btn--parchemin:hover, .btn--parchemin.est-survol {
+  filter: brightness(1.035); transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #fffdf8, inset 0 -0.2rem 0.32rem rgba(116, 86, 42, 0.16), 0 0.2rem 0 var(--or-fonce), 0 0.55rem 0.9rem rgba(8, 4, 2, 0.38);
+}
+.btn--parchemin:active, .btn--parchemin.est-appui {
+  filter: brightness(0.95); transform: translateY(2px);
+  box-shadow: inset 0 0.14rem 0.32rem rgba(90, 66, 34, 0.42), 0 0 0 var(--or-fonce), 0 0.06rem 0.14rem rgba(8, 4, 2, 0.3);
+}
+
+.btn:disabled, .btn.est-inactif {
+  cursor: default; opacity: 0.5; filter: grayscale(0.4) brightness(0.94); transform: none !important;
+  text-shadow: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0.1rem 0.2rem rgba(0, 0, 0, 0.25);
+}
+.btn--parchemin:disabled, .btn--parchemin.est-inactif { opacity: 0.72; }
+.btn:focus-visible, .btn-rond:focus-visible { outline: 0.13rem solid var(--or-clair); outline-offset: 0.16rem; }
+
+.btn--sm { height: 1.95rem; padding: 0 0.95rem; font-size: 0.62rem; letter-spacing: 0.1em; }
+.btn--sm::before { inset: 0.16rem; } .btn--sm::after { inset: 0.26rem; }
+.btn--lg { height: 2.95rem; padding: 0 2.1rem; font-size: 0.9rem; letter-spacing: 0.15em; }
+.btn--xl { height: 3.25rem; padding: 0 2.5rem; font-size: 0.98rem; letter-spacing: 0.15em; }
+.btn--bloc { display: flex; width: 100%; }
+
+.touche {
+  display: inline-grid; place-items: center; min-width: 1.32rem; height: 1.32rem; padding: 0 0.28rem;
+  font-family: var(--police-cartel); font-weight: 700; font-size: 0.6rem; letter-spacing: 0.02em; line-height: 1;
+  color: var(--or-pale); text-shadow: none;
+  background: linear-gradient(180deg, #3a2515, #22140b);
+  border: 1px solid rgba(225, 198, 143, 0.6); border-radius: 0.2rem;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.2), 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+.btn--parchemin .touche, .touche--claire {
+  color: var(--encre); background: linear-gradient(180deg, #f7eedb, #e3d3b3); border-color: rgba(138, 106, 56, 0.65);
+  box-shadow: inset 0 1px 0 #fffdf7, 0 1px 0 rgba(110, 84, 44, 0.45);
+}
+.touche--seule { vertical-align: middle; }
+
+.btn-rond {
+  position: relative; display: inline-grid; place-items: center; width: 3.2rem; height: 3.2rem; flex: none;
+  border-radius: 50%; border: 0.16rem solid #6e5229; color: var(--or-pale);
+  font-family: var(--police-cartel); font-weight: 700; font-size: 0.58rem; letter-spacing: 0.08em; text-align: center; line-height: 1.08;
+  background: radial-gradient(circle at 36% 28%, #7a512e 0%, #4a2f1b 42%, #24140a 100%);
+  box-shadow: inset 0 0 0 0.13rem rgba(225, 198, 143, 0.6), inset 0 0.14rem 0.2rem rgba(255, 225, 180, 0.28), inset 0 -0.2rem 0.3rem rgba(8, 4, 2, 0.65), 0 0.32rem 0.6rem rgba(8, 4, 2, 0.5);
+  cursor: pointer;
+}
+.btn-rond::before { content: ""; position: absolute; inset: 0.22rem; border-radius: 50%; border: 1px solid rgba(225, 198, 143, 0.36); }
+.btn-rond > * { position: relative; z-index: 1; }
+.btn-rond--or {
+  background: radial-gradient(circle at 36% 28%, #f9ebcd 0%, #ddbd80 42%, #8a6a38 100%);
+  color: #3b2712; text-shadow: 0 1px 0 rgba(255, 245, 220, 0.55); border-color: #5c421f;
+  box-shadow: inset 0 0.08rem 0.12rem rgba(255, 255, 255, 0.7), inset 0 -0.16rem 0.22rem rgba(80, 52, 20, 0.5), 0 0.3rem 0.55rem rgba(8, 4, 2, 0.5);
+}
+.btn-rond--carmin {
+  background: radial-gradient(circle at 36% 28%, #b0403a 0%, #7a2021 46%, #430e10 100%);
+  color: #f8e9cb; border-color: #2a0709;
+  box-shadow: inset 0 0 0 0.12rem rgba(240, 214, 160, 0.6), inset 0 0.12rem 0.16rem rgba(255, 220, 180, 0.3), inset 0 -0.18rem 0.28rem rgba(20, 4, 5, 0.6), 0 0.3rem 0.55rem rgba(8, 4, 2, 0.5);
+}
+.btn-rond--lg { width: 4.2rem; height: 4.2rem; font-size: 0.64rem; }
+
+/* --------------------------------------------------------------------------
+   JAUGES & CADRANS
+   -------------------------------------------------------------------------- */
+.jauge { position: relative; display: flex; align-items: center; height: 1.75rem; padding-right: 2.12rem; filter: drop-shadow(0 0.18rem 0.22rem rgba(0, 0, 0, 0.4)); }
+.jauge__piste {
+  position: relative; flex: 1; height: 0.98rem; border-radius: 99rem; overflow: hidden;
+  background: linear-gradient(180deg, #0c121b 0%, #222c3c 55%, #0f151e 100%);
+  border: 0.11rem solid var(--or);
+  box-shadow: inset 0 0.14rem 0.3rem rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(42, 26, 12, 0.9), inset 0 0 0 0.14rem rgba(0, 0, 0, 0.35);
+}
+.jauge__piste::before, .jauge__piste::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 0.34rem; z-index: 2;
+  background: linear-gradient(90deg, #6e5229, #e1c68f 45%, #6e5229);
+}
+.jauge__piste::before { left: 0; } .jauge__piste::after { right: 0; }
+.jauge__remplissage {
+  position: absolute; left: 0.22rem; top: 0.14rem; bottom: 0.14rem; width: calc((100% - 0.44rem) * var(--v, 0) / 100);
+  border-radius: 99rem; min-width: 0.4rem;
+  background: linear-gradient(180deg, #f8e3b4 0%, #dcbb7c 28%, #b5945b 62%, #8a6a38 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 225, 0.85), inset 0 -0.16rem 0.2rem rgba(70, 45, 15, 0.6), 0 0 0.45rem rgba(240, 200, 130, 0.35);
+}
+.jauge__remplissage::after {
+  content: ""; position: absolute; left: 0.4rem; right: 0.4rem; top: 0.07rem; height: 30%;
+  border-radius: 99rem; background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0));
+}
+.jauge--vert .jauge__remplissage { background: linear-gradient(180deg, #a8cdb0 0%, #5e7a6b 40%, #3e5148 75%, #29382f 100%); box-shadow: inset 0 1px 0 rgba(235, 255, 240, 0.7), inset 0 -0.16rem 0.2rem rgba(15, 28, 22, 0.6), 0 0 0.45rem rgba(120, 170, 140, 0.3); }
+.jauge--carmin .jauge__remplissage { background: linear-gradient(180deg, #c8594f 0%, #9a3232 35%, #7a2021 65%, #4c1012 100%); box-shadow: inset 0 1px 0 rgba(255, 225, 205, 0.6), inset 0 -0.16rem 0.2rem rgba(30, 4, 6, 0.65), 0 0 0.45rem rgba(190, 80, 70, 0.35); }
+.jauge--nuit .jauge__remplissage { background: linear-gradient(180deg, #c9d3e2 0%, #7f8ea6 35%, #3b4960 70%, #1c2430 100%); box-shadow: inset 0 1px 0 rgba(235, 242, 255, 0.55), inset 0 -0.16rem 0.2rem rgba(5, 10, 18, 0.7); }
+.jauge__cadran {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 2.15rem; height: 2.15rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #f9edd2 0%, #ddbe86 46%, #8a6a38 100%);
+  border: 0.13rem solid #6e5229;
+  box-shadow: 0 0.16rem 0.32rem rgba(0, 0, 0, 0.55), inset 0 0.08rem 0.12rem rgba(255, 255, 255, 0.65);
+  font-family: var(--police-chiffres); font-weight: 700; font-size: 0.56rem; color: #3a2714; letter-spacing: -0.02em;
+}
+.jauge__cadran::before { content: ""; position: absolute; inset: 0.17rem; border-radius: 50%; border: 1px solid rgba(90, 60, 25, 0.55); }
+.jauge--fine .jauge__piste { height: 0.74rem; }
+.jauge--fine .jauge__cadran { width: 1.8rem; height: 1.8rem; font-size: 0.5rem; }
+.jauge--fine { height: 1.6rem; }
+
+.jauge-cotes { display: flex; justify-content: space-between; padding: 0 0.25rem; margin-top: 0.28rem; font-family: var(--police-cartel); font-weight: 600; font-size: 0.56rem; letter-spacing: 0.1em; color: var(--or-fonce); }
+.plaque .jauge-cotes, .plaque-cotes { color: rgba(225, 198, 143, 0.7); }
+
+/* --------------------------------------------------------------------------
+   CURSEURS, INTERRUPTEURS, CASES, CHAMPS
+   -------------------------------------------------------------------------- */
+.curseur { position: relative; height: 2.2rem; display: flex; align-items: center; }
+.curseur__piste {
+  position: relative; flex: 1; height: 0.88rem; border-radius: 99rem;
+  background: linear-gradient(180deg, #0c121b 0%, #222c3c 55%, #0f151e 100%);
+  border: 0.1rem solid var(--or-fonce);
+  box-shadow: inset 0 0.12rem 0.28rem rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(240, 220, 180, 0.35), 0 0.18rem 0.3rem rgba(0, 0, 0, 0.35);
+  margin: 0 1.05rem;
+}
+.curseur__remplissage {
+  position: absolute; left: 0.14rem; top: 0.13rem; bottom: 0.13rem; width: calc((100% - 0.28rem) * var(--v, 0) / 100);
+  border-radius: 99rem; min-width: 0.35rem;
+  background: linear-gradient(180deg, #f3dcab 0%, #c9a566 55%, #96743f 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.75), inset 0 -0.12rem 0.2rem rgba(70, 45, 15, 0.5);
+}
+.curseur__bouton {
+  position: absolute; left: calc(1.05rem + (100% - 2.1rem) * var(--v, 0) / 100); top: 50%;
+  width: 2.15rem; height: 2.15rem; margin: -1.075rem 0 0 -1.075rem; border-radius: 50%;
+  border: 0.13rem solid #5c421f;
+  background: radial-gradient(circle at 36% 28%, #f9ecce 0%, #ddbd80 42%, #8a6a38 100%);
+  box-shadow: inset 0 0.08rem 0.12rem rgba(255, 255, 255, 0.75), inset 0 -0.14rem 0.2rem rgba(80, 52, 20, 0.55), 0 0.22rem 0.4rem rgba(0, 0, 0, 0.55);
+}
+.curseur__bouton::before { content: ""; position: absolute; inset: 0.32rem; border-radius: 50%; border: 1px solid rgba(92, 66, 31, 0.65); }
+.curseur__bouton::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.4rem; height: 0.4rem; margin: -0.2rem 0 0 -0.2rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b0403a, #7a2021 62%, #551214); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 235, 200, 0.5); }
+
+.interrupteur {
+  position: relative; display: inline-flex; align-items: center; width: 5.6rem; height: 2.5rem; flex: none;
+  border-radius: 99rem; border: 1px solid #2a180d;
+  background: linear-gradient(180deg, #2a1a0f, #3f2a18);
+  box-shadow: inset 0 0.15rem 0.3rem rgba(0, 0, 0, 0.68), 0 0 0 0.1rem rgba(181, 148, 91, 0.7), 0 0.25rem 0.5rem rgba(0, 0, 0, 0.42);
+  font-family: var(--police-cartel); font-weight: 700; font-size: 0.62rem; letter-spacing: 0.12em;
+}
+.interrupteur span { position: relative; z-index: 1; width: 50%; text-align: center; color: #8a6f45; transition: color 0.15s; }
+.interrupteur span:nth-of-type(2) { color: var(--or-pale); }
+.interrupteur i {
+  position: absolute; top: 0.2rem; left: 0.22rem; width: 2.25rem; height: 1.98rem; border-radius: 99rem;
+  background: radial-gradient(circle at 36% 28%, #f9ecce 0%, #ddbd80 45%, #8a6a38 100%);
+  box-shadow: inset 0 0.08rem 0.12rem rgba(255, 255, 255, 0.78), inset 0 -0.14rem 0.2rem rgba(80, 52, 20, 0.5), 0 0.16rem 0.3rem rgba(0, 0, 0, 0.55);
+}
+.interrupteur.est-actif { background: linear-gradient(180deg, #842829, #4a1012); box-shadow: inset 0 0.15rem 0.3rem rgba(0, 0, 0, 0.6), 0 0 0 0.1rem rgba(225, 198, 143, 0.8), 0 0.25rem 0.5rem rgba(0, 0, 0, 0.42); }
+.interrupteur.est-actif i { left: 3.08rem; }
+.interrupteur.est-actif span:nth-of-type(1) { color: var(--ivoire); font-weight: 800; }
+.interrupteur.est-actif span:nth-of-type(2) { color: rgba(225, 198, 143, .42); }
+
+.case {
+  position: relative; display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; flex: none;
+  border-radius: 0.2rem; border: 1px solid var(--or-fonce);
+  background: linear-gradient(180deg, #fbf6ec, #eadfc8);
+  box-shadow: inset 0 0.1rem 0.2rem rgba(90, 66, 34, 0.25), 0 1px 0 #fff;
+}
+.case.est-cochee::after { content: ""; width: 0.62rem; height: 0.34rem; border-left: 0.14rem solid var(--carmin); border-bottom: 0.14rem solid var(--carmin); transform: rotate(-45deg) translate(0.05rem, -0.08rem); }
+.radio { border-radius: 50%; }
+.radio.est-coche::after { content: ""; width: 0.58rem; height: 0.58rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b0403a, #7a2021 60%, #551214); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); }
+
+.select {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; height: 2.5rem; padding: 0 0.9rem;
+  font-family: var(--police-texte); font-size: 1.04rem; color: var(--encre); border-radius: 0.3rem; border: 1px solid var(--or-fonce);
+  background: linear-gradient(180deg, #fbf6ec, #ede1c9);
+  box-shadow: inset 0 0 0 0.15rem rgba(255, 252, 244, 0.62), inset 0 0 0 0.23rem rgba(181, 148, 91, 0.28), 0 0.18rem 0.35rem rgba(8, 4, 2, 0.25);
+}
+.select::after { content: ""; width: 0.5rem; height: 0.5rem; flex: none; border-right: 0.12rem solid var(--or-fonce); border-bottom: 0.12rem solid var(--or-fonce); transform: rotate(45deg) translateY(-0.16rem); }
+
+/* --------------------------------------------------------------------------
+   RUBANS
+   -------------------------------------------------------------------------- */
+.ruban {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 2.55rem; padding: 0.42rem 2.7rem;
+  font-family: var(--police-cartel); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.17em; text-transform: uppercase; line-height: 1.15;
+  color: var(--encre);
+  background: linear-gradient(180deg, #fefaf1 0%, #f4ead4 48%, #e3d3b2 100%);
+  border-top: 1px solid #a98a55; border-bottom: 1px solid #a98a55;
+  box-shadow: 0 0.35rem 0.65rem rgba(12, 7, 4, 0.38), inset 0 1px 0 #fffdf8, inset 0 -0.22rem 0.3rem rgba(120, 90, 45, 0.18);
+}
+.ruban::before, .ruban::after {
+  content: ""; position: absolute; top: 0.42rem; height: 100%; width: 2.1rem; z-index: -1;
+  background: linear-gradient(180deg, #e0cc9f 0%, #b99b66 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 250, 235, 0.5), 0 0.25rem 0.45rem rgba(10, 6, 3, 0.35);
+}
+.ruban::before { left: -1.6rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.8rem 50%); }
+.ruban::after { right: -1.6rem; clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 50%, 100% 100%, 0 100%); }
+.ruban--carmin {
+  color: #f8e9cb; text-shadow: 0 1px 0 rgba(36, 6, 8, 0.85);
+  background: linear-gradient(180deg, #97312f 0%, #7a2021 46%, #591417 100%);
+  border-top-color: #c39a62; border-bottom-color: #3a0c0e;
+  box-shadow: 0 0.35rem 0.65rem rgba(12, 7, 4, 0.42), inset 0 1px 0 rgba(255, 232, 195, 0.35), inset 0 -0.22rem 0.3rem rgba(30, 5, 7, 0.45);
+}
+.ruban--carmin::before, .ruban--carmin::after { background: linear-gradient(180deg, #551417, #3a0c0e); }
+.ruban--vert { color: #f3ead6; background: linear-gradient(180deg, #50695d, #3e5148 48%, #2b3a33); border-top-color: #b7a377; border-bottom-color: #1b2621; }
+.ruban--vert::before, .ruban--vert::after { background: linear-gradient(180deg, #2f4038, #1d2924); }
+.ruban--or { color: #3a2712; background: linear-gradient(180deg, #f5e3bd 0%, #e1c68f 50%, #c9a566 100%); border-top-color: #f7e9c8; border-bottom-color: #8a6a38; }
+.ruban--or::before, .ruban--or::after { background: linear-gradient(180deg, #b5945b, #8a6a38); }
+.ruban--lg { min-height: 3rem; font-size: 0.92rem; padding: 0.45rem 3.1rem; }
+.ruban--sm { min-height: 2.05rem; padding: 0.3rem 2.2rem; font-size: 0.64rem; }
+.ruban--sm::before, .ruban--sm::after { width: 1.7rem; top: 0.32rem; }
+.ruban--sm::before { left: -1.3rem; } .ruban--sm::after { right: -1.3rem; }
+
+/* --------------------------------------------------------------------------
+   SCEAUX DE CIRE & MÉDAILLONS
+   -------------------------------------------------------------------------- */
+.sceau {
+  --taille: 4.3rem; --cire: #7a2021; --cire-claire: #ad423c; --cire-fonce: #450d10; --gravure: #f7e2bd;
+  position: relative; display: inline-grid; place-items: center; width: var(--taille); height: var(--taille); flex: none;
+  border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%;
+  background: radial-gradient(circle at 34% 27%, var(--cire-claire) 0%, var(--cire) 46%, var(--cire-fonce) 100%);
+  color: var(--gravure); font-family: var(--police-cartel); font-weight: 700; text-align: center; line-height: 1.05;
+  box-shadow: inset 0.16rem 0.2rem 0.34rem rgba(255, 205, 175, 0.3), inset -0.22rem -0.26rem 0.42rem rgba(18, 3, 5, 0.68), 0 0.28rem 0.5rem rgba(8, 4, 2, 0.5), 0 0 0 0.05rem rgba(30, 8, 8, 0.55);
+}
+.sceau::before {
+  content: ""; position: absolute; inset: 0.42rem; border-radius: 48% 52% 50% 50% / 50% 50% 52% 48%;
+  border: 0.09rem solid color-mix(in srgb, var(--gravure) 55%, transparent);
+  box-shadow: inset 0 0.08rem 0.15rem rgba(0, 0, 0, 0.45), 0 0.08rem 0.12rem rgba(255, 215, 185, 0.25);
+}
+.sceau::after { content: ""; position: absolute; inset: 0.8rem; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--gravure) 32%, transparent); pointer-events: none; }
+.sceau > span { position: relative; z-index: 1; font-size: calc(var(--taille) * 0.155); letter-spacing: 0.1em; text-shadow: 0 1px 1px rgba(25, 4, 6, 0.85), 0 -1px 0 rgba(255, 225, 190, 0.22); padding: 0 0.4rem; }
+.sceau > span small { display: block; font-size: 0.72em; letter-spacing: 0.16em; opacity: 0.9; }
+.sceau > span.gros { font-family: var(--police-titre); font-weight: 900; font-size: calc(var(--taille) * 0.34); letter-spacing: 0; }
+.sceau > i.goutte {
+  position: absolute; right: -0.16em; bottom: -0.1em; width: 0.62em; height: 0.52em; z-index: -1;
+  border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%;
+  background: radial-gradient(circle at 35% 30%, var(--cire-claire), var(--cire) 55%, var(--cire-fonce));
+  box-shadow: 0 0.16rem 0.3rem rgba(8, 4, 2, 0.5);
+}
+.sceau--or { --cire: #b5945b; --cire-claire: #ecd2a0; --cire-fonce: #7a5a2c; --gravure: #3a2712; }
+.sceau--vert { --cire: #3e5148; --cire-claire: #637f70; --cire-fonce: #22302a; }
+.sceau--nuit { --cire: #232a36; --cire-claire: #434e5f; --cire-fonce: #0d1117; }
+.sceau--carmin { --cire: #7a2021; --cire-claire: #ad423c; --cire-fonce: #450d10; }
+.sceau--sm { --taille: 3rem; }
+.sceau--xs { --taille: 2.1rem; }
+.sceau--lg { --taille: 5.6rem; }
+.sceau--xl { --taille: 7.2rem; }
+.sceau--ombre { filter: drop-shadow(0 0.4rem 0.55rem rgba(6, 3, 2, 0.5)); }
+
+.medaillon {
+  position: relative; width: 7rem; height: 8.6rem; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 38% 28%, #fcf5e4 0%, #efe2c8 55%, #d8c39a 100%);
+  border: 0.26rem solid #7a5a2c;
+  box-shadow: 0 0 0 0.11rem #e1c68f, 0 0 0 0.32rem #4a3418, 0 0 0 0.42rem rgba(181, 148, 91, 0.55), inset 0 0 0 0.14rem rgba(255, 255, 255, 0.7), inset 0 0 1.6rem rgba(138, 106, 56, 0.42), 0 0.6rem 1rem rgba(0, 0, 0, 0.45);
+  overflow: hidden; isolation: isolate;
+}
+.medaillon::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 46%, rgba(181, 148, 91, 0.34) 0deg 1.6deg, rgba(181, 148, 91, 0) 1.6deg 8deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 46%, transparent 0 40%, #000 64% 100%);
+  mask-image: radial-gradient(circle at 50% 46%, transparent 0 40%, #000 64% 100%);
+}
+.medaillon::after { content: ""; position: absolute; inset: 0.36rem; border-radius: 50%; border: 1px solid rgba(138, 106, 56, 0.65); box-shadow: inset 0 0 0 0.1rem rgba(255, 250, 236, 0.65); }
+.medaillon b { position: relative; z-index: 1; font-family: var(--police-titre); font-weight: 900; font-size: 3.9rem; line-height: 1; color: var(--carmin); text-shadow: 0 1px 0 rgba(255, 248, 230, 0.85); }
+.medaillon b::after { content: ""; display: block; width: 2.2rem; height: 1px; margin: 0.25rem auto 0; background: var(--or); }
+.medaillon--rond { width: 6.4rem; height: 6.4rem; }
+
+/* --------------------------------------------------------------------------
+   ÉTIQUETTES, TOAST, BULLES, ÉTATS, PRIX
+   -------------------------------------------------------------------------- */
+.toast {
+  display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.42rem 1.4rem 0.42rem 0.55rem;
+  background: linear-gradient(180deg, #fcf8ee, #efe4cd); border: 1px solid var(--or-fonce); border-radius: 0.34rem;
+  box-shadow: 0 0.5rem 0.95rem rgba(8, 4, 2, 0.48), inset 0 0 0 0.13rem rgba(255, 252, 244, 0.72), inset 0 0 0 0.21rem rgba(181, 148, 91, 0.34);
+  font-family: var(--police-texte); font-size: 1.04rem; color: var(--encre); line-height: 1.2;
+}
+.toast .sceau { --taille: 1.9rem; }
+.toast b { font-family: var(--police-cartel); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--carmin); margin-right: 0.35rem; }
+
+.etiquette {
+  display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.3rem 0.85rem 0.3rem 0.55rem; width: fit-content;
+  background: linear-gradient(180deg, #fcf7ec, #eee2c9); border: 1px solid rgba(138, 106, 56, 0.8); border-radius: 0.24rem;
+  font-family: var(--police-chapeau); font-size: 0.72rem; color: var(--encre); line-height: 1.2;
+  box-shadow: 0 0.3rem 0.6rem rgba(8, 4, 2, 0.4), inset 0 0 0 0.1rem rgba(255, 252, 244, 0.65), inset 0.2rem 0 0 -0.12rem transparent;
+}
+.etiquette--client { border-left: 0.24rem solid var(--or); }
+.etiquette--passant { border-left: 0.24rem solid var(--vert); }
+.etiquette--neutre { border-left: 0.24rem solid var(--bois-clair); }
+
+.bulle {
+  position: relative; padding: 0.72rem 0.95rem 0.78rem 1.15rem;
+  background: linear-gradient(180deg, #fdf9f0, #f1e6d0); border: 1px solid rgba(138, 106, 56, 0.78); border-radius: 0.3rem;
+  box-shadow: 0 0.42rem 0.85rem rgba(8, 4, 2, 0.45), inset 0 0 0 0.11rem rgba(255, 252, 244, 0.65);
+}
+.bulle::before { content: ""; position: absolute; left: 0.3rem; top: 0.34rem; bottom: 0.34rem; width: 0.22rem; border-radius: 99rem; background: linear-gradient(180deg, var(--or-clair), var(--or-fonce)); }
+.bulle--carmin::before { background: linear-gradient(180deg, var(--carmin-vif), var(--carmin-fonce)); }
+.bulle--vert::before { background: linear-gradient(180deg, var(--vert-clair), var(--vert-fonce)); }
+.bulle__qui { font-family: var(--police-cartel); font-weight: 700; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--or-fonce); margin-bottom: 0.16rem; }
+.bulle--carmin .bulle__qui { color: var(--carmin); }
+.bulle--vert .bulle__qui { color: var(--vert); }
+.bulle__txt { font-family: var(--police-texte); font-style: italic; font-size: 1.06rem; color: var(--encre); line-height: 1.26; }
+
+.etat { display: inline-flex; align-items: center; gap: 0.38rem; font-family: var(--police-cartel); font-weight: 700; font-size: 0.6rem; letter-spacing: 0.13em; text-transform: uppercase; white-space: nowrap; }
+.etat::before { content: ""; width: 0.42rem; height: 0.42rem; flex: none; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0.09rem rgba(255, 255, 255, 0.55), 0 0 0 0.14rem currentColor; }
+.etat--ok { color: var(--vert); } .etat--non { color: var(--carmin); } .etat--attente { color: var(--encre-pale); } .etat--or { color: var(--or-fonce); }
+
+.prix { font-family: var(--police-chiffres); font-weight: 700; font-variant-numeric: tabular-nums lining-nums; font-size: 1.3rem; color: var(--encre); white-space: nowrap; letter-spacing: 0.01em; }
+.prix small { font-size: 0.64em; font-weight: 600; color: var(--encre-douce); margin-left: 0.14em; }
+.prix--or { color: var(--or-fonce); }
+.prix--carmin { color: var(--carmin); }
+
+.pastille {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.16rem 0.62rem; border-radius: 99rem;
+  font-family: var(--police-cartel); font-weight: 700; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--encre-douce); background: linear-gradient(180deg, #f7eedb, #e8dabd); border: 1px solid rgba(160, 124, 72, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 253, 246, 0.8);
+}
+.pastille--or { color: #3a2712; background: linear-gradient(180deg, #f3e0b8, #d9bc82); border-color: #8a6a38; }
+.pastille--carmin { color: #f8e9cb; background: linear-gradient(180deg, #96302f, #6a1b1d); border-color: #3a0c0e; text-shadow: 0 1px 0 rgba(30, 4, 6, 0.7); }
+.pastille--vert { color: #eef3e6; background: linear-gradient(180deg, #50695d, #34463d); border-color: #22302a; }
+
+/* --------------------------------------------------------------------------
+   STATISTIQUES SUR FOND SOMBRE
+   -------------------------------------------------------------------------- */
+.stat { display: flex; flex-direction: column; gap: .18rem; }
+.stat__cle { font-family: var(--police-cartel); font-weight: 700; font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(225, 198, 143, .78); }
+.stat__val { font-family: var(--police-chiffres); font-weight: 700; font-size: 1.16rem; line-height: 1; color: var(--ivoire); font-variant-numeric: tabular-nums lining-nums; }
+.stat__val small { font-family: var(--police-texte); font-size: .84em; font-weight: 500; color: rgba(251, 244, 228, .72); }
+.stat + .stat { padding-left: .85rem; border-left: 1px solid rgba(225, 198, 143, .22); }
+
+/* --------------------------------------------------------------------------
+   UTILITAIRES DE MISE EN PAGE
+   -------------------------------------------------------------------------- */
+.rangee { display: flex; align-items: center; }
+.rangee--haut { align-items: flex-start; }
+.rangee--bas { align-items: flex-end; }
+.entre { justify-content: space-between; }
+.centre { justify-content: center; }
+.colonne { display: flex; flex-direction: column; }
+.pousse { flex: 1 1 auto; min-width: 0; }
+.gap-1 { gap: 0.25rem; } .gap-2 { gap: 0.5rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; } .gap-5 { gap: 1.5rem; } .gap-6 { gap: 2rem; }
+.mt-1 { margin-top: 0.25rem; } .mt-2 { margin-top: 0.5rem; } .mt-3 { margin-top: 0.75rem; } .mt-4 { margin-top: 1rem; } .mt-5 { margin-top: 1.5rem; }
+.droite { text-align: right; } .centre-texte { text-align: center; }
+.flex-none { flex: none; }
+.pleine-largeur { width: 100%; }
+
+/* --------------------------------------------------------------------------
+   RÈGLES COMMUNES AUX PLANCHES (composants, variables)
+   -------------------------------------------------------------------------- */
+html body { overflow: hidden; }
+

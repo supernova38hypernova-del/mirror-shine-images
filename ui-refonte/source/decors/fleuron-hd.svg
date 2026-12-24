@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" fill="none"><g transform="translate(110,0) scale(-1,1)"><g stroke="#B5945B" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 102V30C8 17.8 17.8 8 30 8H102" stroke-width="3"/>
+    <path d="M19 94V34C19 25.7 25.7 19 34 19H94" stroke-width="1.3" opacity=".8"/>
+    <path d="M8 30C8 17.8 17.8 8 30 8c7 0 12.5 4.2 12.5 10.5 0 5-3.6 8.5-8.4 8.5-3.5 0-6.3-2.8-6.3-6.3 0-2.8 2.1-4.9 4.9-4.9" stroke-width="2"/>
+    <path d="M30 8c12.2 0 22 9.8 22 22 0 7-4.2 12.5-10.5 12.5-5 0-8.5-3.6-8.5-8.4 0-3.5 2.8-6.3 6.3-6.3 2.8 0 4.9 2.1 4.9 4.9" stroke-width="2"/>
+    <circle cx="8" cy="8" r="6.2" fill="#B5945B" stroke="none"/><circle cx="8" cy="8" r="2.5" fill="#F4EFE6" stroke="none"/>
+    <path d="M48 8c5-8 15-8 20 0-6-3.5-14-3.5-20 0Z" fill="#B5945B" stroke="none"/>
+    <path d="M59 8c6-11 19-11 25 0-7-4.5-18-4.5-25 0Z" fill="#B5945B" stroke="none" opacity=".7"/>
+    <path d="M8 48c-8 5-8 15 0 20-3.5-6-3.5-14 0-20Z" fill="#B5945B" stroke="none"/>
+    <path d="M8 59c-11 6-11 19 0 25-4.5-7-4.5-18 0-25Z" fill="#B5945B" stroke="none" opacity=".7"/>
+    <circle cx="84" cy="8" r="2" fill="#B5945B" stroke="none"/><circle cx="8" cy="84" r="2" fill="#B5945B" stroke="none"/>
+    <path d="M90 8c6 0 6 9 0 9-4 0-4-5.5 0-5.5" stroke-width="1.8"/><path d="M8 90c0 6 9 6 9 0 0-4-5.5-4-5.5 0" stroke-width="1.8"/>
+</g></g></svg>
