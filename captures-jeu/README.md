@@ -2,6 +2,7 @@
 
 Captures 1280×720 rendues par le jeu Godot 4.8 (`--rendering-driver opengl3` sous Xvfb + llvmpipe), sans retouche. Dossier par passe :
 
+- `passe16/` — **passe 16** : restes visuels de la passe 15 (miroir de l'échoppe avec verre de secours chaud hors champ puis vrai reflet, lambris vert bouteille recalibré, présentoir central et vitres de la coque de la boutique en verre transparent) — deux captures 1280 × 720, comparatifs p15 → p16 et deux cartes du « carnet de grand-père » (version 165 cartes) + `README.md`.
 - `passe15/` — **passe 15** : 4 bugs de la passe 14 corrigés (caméra recadrée en trois quarts à l'entrée d'une salle sans moitié d'écran noire — façade nord masquée dans l'échoppe ; plus de « Mauvais outil » avec ESPACE maintenue entre deux étapes ; chaussure et brosse au cadre de l'établi ; cibles 3D sous un panneau HUD non cliquables), boucle narrative « Le carnet de grand-père » (17 étapes, 9 dialogues, accroches GLB réelles), rendu rapproché des Blender (horizon de toits parisiens, enduits marbrés + bronze + vitres du grand magasin, acajou et cuirs grainés) — `comparatifs/` (6 planches avant/après côte à côte), `controle/` (7 captures HUD, histoire, entrées des salles) + `README.md`.
 - `passe14/` — **passe 14** : ombres cube moins chères (atlas 512 par salle + capsule d'ombre sous chaque personnage, −25 % échoppe et grand magasin), miroirs MSAA 2×, audio réel capté et analysé au spectre, souris réelle `xdotool`, partie complète au clavier et à la souris (8 captures) — `avant/`, `apres/`, `apres_msaa0/` + crops, `partie/`, `audio/` (mix, extraits, spectres, résultats) + `README.md`.
 - `passe13/` — **passe 13** : miroirs plus nets (480×270, netteté 0,35, sans MSAA), ombres cube allégées (une lampe à ombre par salle, fausses ombres douces des lustres), verre transparent en boutique, stock de 3 à 5 articles par présentoir, meubles M3 des paliers 2–3 — `avant/` (09, 10) et `apres/` (05, 07, 08, 09, 10) + `README.md`.
@@ -10,6 +11,17 @@ Captures 1280×720 rendues par le jeu Godot 4.8 (`--rendering-driver opengl3` so
 - `passe10/` — **passe 10** : noms flottants retirés, lookdev chaud — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe9/` — **passe 9** : contrôle à l'œil (12 images) + `README.md`.
 - Passe 8 : 6 images à la racine (tableau en bas de page).
+
+## Passe 16 — résumé (détail : `passe16/README.md`)
+
+| Image | Ce qu'elle montre |
+|---|---|
+| `p16_05_echoppe.png` | échoppe (même caméra que `capture_p13` plan 05) : le miroir du fond reflète la pièce, lambris vert bouteille, papier peint, porte sur la rue |
+| `p16_07_boutique.png` | boutique (plan 07) : présentoir central en verre transparent avec ses articles (plus de bloc blanc lumineux), miroir doré, cabine, rayon vitré, comptoir |
+| `comparaison_echoppe_p15_p16.png`, `comparaison_boutique_p15_p16.png` | haut : capture p15 (autre caméra) — miroir en panneau noir / présentoir central blanc lumineux ; bas : capture p16 |
+| `carte_berthe_p16.png`, `carte_prologue_p16.png` | rue : cartes « MME BERTHE · 1/13 » et « LOUIS · 1/11 » du carnet (dialogues relus en 165 cartes), nom seulement dans la carte, bandeau d'objectif |
+
+Passe 16 : « Le carnet de grand-père » mesuré au bot xdotool (165 cartes, 23 min 27 s), accroche de la caisse du grand magasin, animations des PNJ, musique des 4 lieux, restes visuels p15. Sondes : `probe_p16.gd` 112 OK, `probe_p15.gd` 74 OK, `probe_p15_souris.gd` 48 OK, 23 suites vertes (dépôt du jeu, `docs/steam/tests-h24/BUGS_H24.md`, Passe 16).
 
 ## Passe 15 — résumé (détail : `passe15/README.md`)
 
