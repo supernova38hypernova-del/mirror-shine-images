@@ -1,0 +1,22 @@
+name: import-persos
+on:
+  push:
+    paths: ['.github/workflows/persos-nouveaux-import.yml']
+permissions:
+  contents: write
+jobs:
+  imp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          mkdir -p persos-nouveaux
+          curl -fsSL --retry 3 -o persos-nouveaux/test.png "https://www.codebuff.com/api/v1/generate-image/b598c908-ec43-42a5-a861-a092b04a80c2.jpg"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add persos-nouveaux
+          git rm -q .github/workflows/persos-nouveaux-import.yml
+          git commit -m "Test import persos-nouveaux"
+          git push
