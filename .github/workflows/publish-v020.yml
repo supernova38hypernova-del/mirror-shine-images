@@ -1,0 +1,51 @@
+name: publish-jeu-v020
+on:
+  push:
+    branches:
+      - release/jeu-v0.2.0
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          show-progress: false
+      - name: Telecharger, verifier et assembler
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/parts /tmp/out
+          python3 -c "import json;[print(u+' '+s+' '+n) for u,s,n in json.load(open('.release/parts.json'))]" > /tmp/parts.txt
+          wc -l /tmp/parts.txt
+          cd /tmp/parts
+          while read -r page sha name; do
+            ok=0
+            for try in 1 2 3 4 5; do
+              rm -f /tmp/page.html "$name"
+              dl=""
+              if curl -fsSL -A "Mozilla/5.0" -m 120 -o /tmp/page.html "$page"; then
+                dl=$(grep -oE 'https://tmpfiles\.org/dl/[A-Za-z0-9./_-]+' /tmp/page.html | head -1 || true)
+              fi
+              if [ -n "$dl" ] && curl -fsSL -A "Mozilla/5.0" -m 600 -o "$name" "$dl" && echo "$sha  $name" | sha256sum -c -; then ok=1; break; fi
+              echo "RETRY $name try=$try dl=$dl"
+              sleep 10
+            done
+            if [ "$ok" != "1" ]; then echo "PART_FAILED $name"; exit 1; fi
+            echo "PART_OK $name $(stat -c%s $name)"
+          done < /tmp/parts.txt
+          cat /tmp/parts/mirror-shine-v0.2.0-windows-x64-part-*.bin > /tmp/out/MIRROR-SHINE-v0.2.0-windows-x64.zip
+          echo "d931500b5cea64c2a20451ff3b92ba6a96d16b4ee64c31f009b871ee5d3985f5  /tmp/out/MIRROR-SHINE-v0.2.0-windows-x64.zip" | sha256sum -c -
+          ls -l /tmp/out/
+          unzip -l /tmp/out/MIRROR-SHINE-v0.2.0-windows-x64.zip
+          echo "ASSEMBLE_DONE"
+      - name: Creer la release jeu-v0.2.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release create jeu-v0.2.0 "/tmp/out/MIRROR-SHINE-v0.2.0-windows-x64.zip#MIRROR-SHINE-v0.2.0-windows-x64.zip" --repo "$GITHUB_REPOSITORY" --target main --title "MIRROR SHINE - Shoeshine Stories - jeu v0.2.0 (Windows x64)" --notes-file .release/notes.md
+          echo "RELEASE_DONE"
+          gh release view jeu-v0.2.0 --repo "$GITHUB_REPOSITORY" --json url,assets
