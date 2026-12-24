@@ -405,3 +405,35 @@ body { background: var(--parchemin); }
 [data-theme="sombre"] .plaque .sur-titre, [data-theme="sombre"] .plaque .sur-titre--or { color: var(--or-clair) !important; }
 .btn-rond--pause { background: var(--surface-3) !important; color: var(--texte) !important; border: 1px solid var(--trait-or) !important; }
 [data-theme="sombre"] .amelio__acte .cartel, [data-theme="sombre"] .meuble__acte .cartel { color: var(--or-clair) !important; }
+
+/* 11. Contraste : textes sur fond coloré (bouton caisse, bulles carmin, sceaux d'or, barre résultat) */
+.btn-caisse { background: var(--accent) !important; color: var(--accent-texte) !important; border-color: var(--accent-appui) !important; }
+.btn-caisse:hover, .btn-caisse.est-survol { background: var(--accent-survol) !important; }
+.btn-caisse:active, .btn-caisse.est-appui { background: var(--accent-appui) !important; }
+.btn-caisse__txt small { color: var(--or-pale) !important; }
+.btn-caisse__txt b { color: var(--accent-texte) !important; }
+.bulle--carmin .bulle__qui { color: var(--or-clair) !important; }
+.bulle--carmin .bulle__txt { color: var(--accent-texte) !important; }
+.bulle--vert .bulle__qui { color: var(--or-clair) !important; }
+.bulle--vert .bulle__txt { color: var(--ivoire) !important; }
+.b-resultat { background: var(--plaque-fond) !important; color: var(--plaque-texte) !important; border: 1px solid var(--bois-nuit) !important; border-radius: var(--rayon-petit) !important; }
+.b-resultat b { color: var(--or-clair) !important; }
+.sur-titre, .sur-titre--or { color: var(--texte-3) !important; }
+.panneau .sur-titre, .panneau .sur-titre--or, .carte .sur-titre { color: var(--texte-3) !important; }
+.plaque .sur-titre, .plaque .sur-titre--or, .bois-cadre .sur-titre, .bois-cadre .sur-titre--or,
+[data-theme="sombre"] .plaque .sur-titre, [data-theme="sombre"] .plaque .sur-titre--or { color: var(--or-clair) !important; }
+.amelio__acte .cartel, .meuble__acte .cartel { color: var(--or-nuit) !important; }
+[data-theme="sombre"] .amelio__acte .cartel, [data-theme="sombre"] .meuble__acte .cartel { color: var(--or-clair) !important; }
+.choix__tag { color: var(--texte-3) !important; }
+.sceau--or, .sceau-carnet { background: var(--or-clair) !important; color: var(--bois-nuit) !important; border-color: var(--or-fonce) !important; box-shadow: inset 0 0 0 1px var(--or-fonce) !important; }
+.sceau--or *, .sceau-carnet * { color: var(--bois-nuit) !important; }
+.medaillon { background: var(--surface-3) !important; color: var(--texte) !important; border: 1px solid var(--trait-or) !important; box-shadow: none !important; }
+[data-theme="sombre"] .medaillon { color: var(--or-clair) !important; }
+.banc .medaillon { background: var(--surface-3) !important; color: var(--texte) !important; }
+[data-theme="sombre"] .banc .medaillon { color: var(--or-clair) !important; }
+/* 12. Précisions : sur-titres des cadres papier, médaillons dans les blocs de thème imbriqués */
+.sur-titre, .sur-titre--or, .bois-cadre .sur-titre, .bois-cadre .sur-titre--or,
+.bois-cadre .panneau .sur-titre, .bois-cadre .panneau .sur-titre--or { color: var(--texte-3) !important; }
+.plaque .sur-titre, .plaque .sur-titre--or, .plaque--bois .sur-titre, .plaque--nuit .sur-titre { color: var(--or-clair) !important; }
+.medaillon, .banc .medaillon, [data-theme="sombre"] .medaillon, [data-theme="sombre"] .banc .medaillon { background: var(--surface-3) !important; color: var(--texte) !important; border: 1px solid var(--trait-or) !important; box-shadow: none !important; }
+.bois-cadre .plaque .sur-titre, .bois-cadre .plaque .sur-titre--or, .plaque .sur-titre, .plaque .sur-titre--or { color: var(--or-clair) !important; }
