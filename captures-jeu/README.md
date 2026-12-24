@@ -2,6 +2,7 @@
 
 Captures 1280×720 rendues par le jeu Godot 4.8 (`--rendering-driver opengl3` sous Xvfb + llvmpipe), sans retouche. Dossier par passe :
 
+- `passe15/` — **passe 15** : 4 bugs de la passe 14 corrigés (caméra recadrée en trois quarts à l'entrée d'une salle sans moitié d'écran noire — façade nord masquée dans l'échoppe ; plus de « Mauvais outil » avec ESPACE maintenue entre deux étapes ; chaussure et brosse au cadre de l'établi ; cibles 3D sous un panneau HUD non cliquables), boucle narrative « Le carnet de grand-père » (17 étapes, 9 dialogues, accroches GLB réelles), rendu rapproché des Blender (horizon de toits parisiens, enduits marbrés + bronze + vitres du grand magasin, acajou et cuirs grainés) — `comparatifs/` (6 planches avant/après côte à côte), `controle/` (7 captures HUD, histoire, entrées des salles) + `README.md`.
 - `passe14/` — **passe 14** : ombres cube moins chères (atlas 512 par salle + capsule d'ombre sous chaque personnage, −25 % échoppe et grand magasin), miroirs MSAA 2×, audio réel capté et analysé au spectre, souris réelle `xdotool`, partie complète au clavier et à la souris (8 captures) — `avant/`, `apres/`, `apres_msaa0/` + crops, `partie/`, `audio/` (mix, extraits, spectres, résultats) + `README.md`.
 - `passe13/` — **passe 13** : miroirs plus nets (480×270, netteté 0,35, sans MSAA), ombres cube allégées (une lampe à ombre par salle, fausses ombres douces des lustres), verre transparent en boutique, stock de 3 à 5 articles par présentoir, meubles M3 des paliers 2–3 — `avant/` (09, 10) et `apres/` (05, 07, 08, 09, 10) + `README.md`.
 - `passe12/` — **passe 12** : papier peint de l'échoppe (UV planaires, plus d'étirement), carte normale du grand magasin, vrais miroirs temps réel (échoppe, boutique, grand magasin), ombres portées en cube sur les meubles au sol — `avant/` et `apres/` (8 plans chacun) + `README.md`.
@@ -9,6 +10,18 @@ Captures 1280×720 rendues par le jeu Godot 4.8 (`--rendering-driver opengl3` so
 - `passe10/` — **passe 10** : noms flottants retirés, lookdev chaud — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe9/` — **passe 9** : contrôle à l'œil (12 images) + `README.md`.
 - Passe 8 : 6 images à la racine (tableau en bas de page).
+
+## Passe 15 — résumé (détail : `passe15/README.md`)
+
+| Planche (avant → après) | Ce qui change |
+|---|---|
+| `R1_rue_bout` | fond de rue vide → horizon de toits parisiens dans la brume (dôme, flèche) + panorama réécrit |
+| `R2_gm_ensemble`, `R3_gm_galerie` | enduits marbrés triplanaires, bronze des miroirs, vitres à reflet |
+| `R4_bois_etabli` | acajou plus riche, brosse et chaussure brune au cadre |
+| `R5_cuir_echoppe` | cuirs grainés (`rue_cuir_n`, 9 DEFS cuir/chaussure) |
+| `R6_boutique` | contrôle, peu touchée |
+
+4 bugs corrigés : caméra recadrée en trois quarts à l'entrée des salles sans moitié d'écran noire (façade `rue_facade_nord_vert_bouteille` masquée dans l'échoppe) ; plus de « Mauvais outil » si ESPACE reste tenue au changement d'étape ; chaussure visible au cadre de l'établi dès l'ouverture ; cibles 3D sous un panneau HUD non cliquables (carte de dialogue cliquable). Histoire : « Le carnet de grand-père », 17 étapes, 5 chapitres + épilogue, 9 dialogues, accroches objets/PNJ GLB réels, bourses 300 / 900 / 3 000 € remises en dialogue. Mesures llvmpipe : horizon et acajou dans le bruit, cuirs +5 %, grand magasin +7 % ; ombres et miroirs p14 inchangés. Sondes : `probe_p15` 58 OK, `probe_p15_souris` 48 OK (xdotool), 21 suites vertes.
 
 ## Passe 14 — résumé (détail : `passe14/README.md`)
 
