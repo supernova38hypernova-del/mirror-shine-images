@@ -1,1 +1,21 @@
-PLACEHOLDER
+name: p15-images
+on:
+  push:
+    paths:
+      - '.github/workflows/p15_images.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publier la passe 15
+        env:
+          SCRIPT_URL: 'https://tmpfiles.org/dl/1798080713.67bab2afd1f3917f/wqAYm9L7ZDMw/p15_images.sh'
+        run: |
+          set -euo pipefail
+          curl -fsSL -m 60 -o /tmp/p15_images.sh "$SCRIPT_URL"
+          bash /tmp/p15_images.sh
