@@ -1,0 +1,24 @@
+name: p19 images
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p19_img_push.yml'
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Appliquer les captures passe 19
+        run: |
+          set -euo pipefail
+          cd /tmp
+          curl -sSL --retry 3 -o p19_images.tgz 'https://tmpfiles.org/dl/1798129831.89dc7479c71e7385/w9AFm0purIAh/p19_images.tgz'
+          curl -sSL --retry 3 -o p19_img_push.sh 'https://tmpfiles.org/dl/1798129830.1689b3bd253befc0/weAdmapsC9xL/p19_img_push.sh'
+          ls -la /tmp/p19_images.tgz /tmp/p19_img_push.sh
+          bash /tmp/p19_img_push.sh
