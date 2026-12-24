@@ -31,8 +31,8 @@ jobs:
       - name: Récupérer les sources (archive vérifiée)
         run: |
           if [ ! -d ui-refonte/source/ecrans ] || [ -f ui-refonte/source/.maj ]; then
-            curl -fsSL --retry 3 --retry-delay 3 -o /tmp/ui-refonte-source.zip "https://filebin.net/mirror-shine-uirefonte-2-8c41d9/ui-refonte-source.zip"
-            echo "631ac837703f5acc7c294e582f5238c53e9e6d463ede7fab001c35ec23a9310e  /tmp/ui-refonte-source.zip" | sha256sum -c -
+            curl -fsSL --retry 3 --retry-delay 3 -o /tmp/ui-refonte-source.zip "https://filebin.net/mirror-shine-uirefonte-3-7185/ui-refonte-source.zip"
+            echo "6fe05ea1ea170e3bef41e57dc4c82a35fefe52f06a889dbef55f27f027a17224  /tmp/ui-refonte-source.zip" | sha256sum -c -
             unzip -q -o /tmp/ui-refonte-source.zip -d ui-refonte/source/
             echo "Sources extraites."
           else
