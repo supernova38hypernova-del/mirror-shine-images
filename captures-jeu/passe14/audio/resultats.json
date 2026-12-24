@@ -1,0 +1,394 @@
+{
+ "duree_s": 185.28,
+ "evenements": {
+  "caisse": {
+   "trouves": [
+    {
+     "t": 159.267,
+     "corr": 0.877
+    }
+   ],
+   "attendu": 1,
+   "spectre": {
+    "rms_dbfs": -22.0,
+    "peak": 13247,
+    "centroide_hz": 3138,
+    "dominante_hz": 1760,
+    "bandes": {
+     "grave <250 Hz": 0.065,
+     "médium 250–2000 Hz": 0.275,
+     "aigu >2000 Hz": 0.66
+    }
+   }
+  },
+  "cloche_porte": {
+   "trouves": [
+    {
+     "t": 72.436,
+     "corr": 0.946
+    },
+    {
+     "t": 112.165,
+     "corr": 1.0
+    },
+    {
+     "t": 123.555,
+     "corr": 0.98
+    },
+    {
+     "t": 176.949,
+     "corr": 1.0
+    }
+   ],
+   "attendu": 4,
+   "spectre": {
+    "rms_dbfs": -24.1,
+    "peak": 11422,
+    "centroide_hz": 1552,
+    "dominante_hz": 1318,
+    "bandes": {
+     "grave <250 Hz": 0.037,
+     "médium 250–2000 Hz": 0.802,
+     "aigu >2000 Hz": 0.16
+    }
+   }
+  },
+  "seuil_echoppe": {
+   "trouves": [
+    {
+     "t": 70.625,
+     "corr": 0.897
+    },
+    {
+     "t": 121.36,
+     "corr": 0.819
+    }
+   ],
+   "attendu": 2,
+   "spectre": {
+    "rms_dbfs": -18.5,
+    "peak": 18138,
+    "centroide_hz": 300,
+    "dominante_hz": 196,
+    "bandes": {
+     "grave <250 Hz": 0.631,
+     "médium 250–2000 Hz": 0.358,
+     "aigu >2000 Hz": 0.011
+    }
+   }
+  },
+  "achat": {
+   "trouves": [
+    {
+     "t": 121.186,
+     "corr": 0.622
+    }
+   ],
+   "attendu": 1,
+   "spectre": {
+    "rms_dbfs": -18.5,
+    "peak": 14811,
+    "centroide_hz": 694,
+    "dominante_hz": 196,
+    "bandes": {
+     "grave <250 Hz": 0.406,
+     "médium 250–2000 Hz": 0.565,
+     "aigu >2000 Hz": 0.029
+    }
+   }
+  },
+  "boniment_ok": {
+   "trouves": [
+    {
+     "t": 68.28,
+     "corr": 0.928
+    }
+   ],
+   "attendu": 1,
+   "spectre": {
+    "rms_dbfs": -24.4,
+    "peak": 9625,
+    "centroide_hz": 814,
+    "dominante_hz": 880,
+    "bandes": {
+     "grave <250 Hz": 0.036,
+     "médium 250–2000 Hz": 0.96,
+     "aigu >2000 Hz": 0.004
+    }
+   }
+  },
+  "pas": [
+   {
+    "region": "pas_rue",
+    "pas": [
+     {
+      "t": 64.1,
+      "corr": 0.869,
+      "gabarit": "pas_2@0.99"
+     },
+     {
+      "t": 64.518,
+      "corr": 0.828,
+      "gabarit": "pas_3@1.06"
+     },
+     {
+      "t": 65.099,
+      "corr": 0.882,
+      "gabarit": "pas_1@0.98"
+     },
+     {
+      "t": 65.47,
+      "corr": 0.78,
+      "gabarit": "pas_2@0.94"
+     },
+     {
+      "t": 65.865,
+      "corr": 0.857,
+      "gabarit": "pas_3@1.04"
+     },
+     {
+      "t": 66.167,
+      "corr": 0.862,
+      "gabarit": "pas_1@0.94"
+     },
+     {
+      "t": 66.422,
+      "corr": 0.799,
+      "gabarit": "pas_2@0.98"
+     },
+     {
+      "t": 66.701,
+      "corr": 0.857,
+      "gabarit": "pas_3@1.05"
+     },
+     {
+      "t": 67.003,
+      "corr": 0.849,
+      "gabarit": "pas_1@0.94"
+     }
+    ],
+    "nb": 9
+   },
+   {
+    "region": "pas_echoppe",
+    "pas": [
+     {
+      "t": 96.167,
+      "corr": 0.923,
+      "gabarit": "pas_2@1.00"
+     },
+     {
+      "t": 97.281,
+      "corr": 0.918,
+      "gabarit": "pas_3@1.04"
+     },
+     {
+      "t": 98.721,
+      "corr": 0.908,
+      "gabarit": "pas_1@0.96"
+     },
+     {
+      "t": 100.207,
+      "corr": 0.903,
+      "gabarit": "pas_2@1.07"
+     },
+     {
+      "t": 102.367,
+      "corr": 0.869,
+      "gabarit": "pas_3@0.95"
+     }
+    ],
+    "nb": 5
+   }
+  ],
+  "pas_spectre": {
+   "rms_dbfs": -30.7,
+   "peak": 4347,
+   "centroide_hz": 401,
+   "dominante_hz": 93,
+   "bandes": {
+    "grave <250 Hz": 0.807,
+    "médium 250–2000 Hz": 0.157,
+    "aigu >2000 Hz": 0.036
+   }
+  },
+  "dialogues": {
+   "t_boniment_ok": 68.28,
+   "amplitude_boniment_ok": 0.5,
+   "top": [
+    {
+     "t": 68.161,
+     "dialogue": 3,
+     "pitch": 1.26,
+     "corr_residu": 0.15
+    },
+    {
+     "t": 68.19,
+     "dialogue": 1,
+     "pitch": 0.9,
+     "corr_residu": 0.113
+    },
+    {
+     "t": 68.209,
+     "dialogue": 1,
+     "pitch": 0.92,
+     "corr_residu": 0.19
+    },
+    {
+     "t": 68.221,
+     "dialogue": 1,
+     "pitch": 0.94,
+     "corr_residu": 0.298
+    },
+    {
+     "t": 68.236,
+     "dialogue": 2,
+     "pitch": 1.26,
+     "corr_residu": 0.079
+    },
+    {
+     "t": 68.239,
+     "dialogue": 2,
+     "pitch": 1.24,
+     "corr_residu": 0.092
+    },
+    {
+     "t": 68.241,
+     "dialogue": 2,
+     "pitch": 1.0,
+     "corr_residu": 0.14
+    },
+    {
+     "t": 68.242,
+     "dialogue": 1,
+     "pitch": 0.96,
+     "corr_residu": 0.46
+    }
+   ],
+   "appel": {
+    "t": 68.257,
+    "dialogue": 1,
+    "pitch": 0.98,
+    "corr_residu": 0.693
+   },
+   "reponse": {
+    "t": 68.28,
+    "dialogue": 2,
+    "pitch": 1.16,
+    "corr_residu": 0.415
+   }
+  },
+  "dialogue_spectre": {
+   "rms_dbfs": -22.4,
+   "peak": 9623,
+   "centroide_hz": 827,
+   "dominante_hz": 880,
+   "bandes": {
+    "grave <250 Hz": 0.015,
+    "médium 250–2000 Hz": 0.983,
+    "aigu >2000 Hz": 0.002
+   }
+  }
+ },
+ "ambiances": {
+  "nb_fenetres": 265,
+  "seul_rue": 63,
+  "seul_interieur": 172,
+  "les_deux": 0,
+  "aucune": 30,
+  "segments_rue": [
+   [
+    53.2,
+    67.8
+   ],
+   [
+    68.8,
+    70.2
+   ],
+   [
+    73.2,
+    74.2
+   ],
+   [
+    113.8,
+    120.8
+   ],
+   [
+    124.2,
+    125.2
+   ],
+   [
+    178.2,
+    184.8
+   ]
+  ],
+  "segments_interieur": [
+   [
+    75.2,
+    111.8
+   ],
+   [
+    125.8,
+    158.8
+   ],
+   [
+    160.2,
+    176.8
+   ]
+  ],
+  "corr_rue_min_max": [
+   0.33,
+   0.98
+  ],
+  "corr_int_min_max": [
+   0.36,
+   0.98
+  ],
+  "corr_croisee_rue_pendant_int_max": 0.15,
+  "corr_croisee_int_pendant_rue_max": 0.14,
+  "corr_croisee_rue_pendant_int_moy": 0.13,
+  "corr_croisee_int_pendant_rue_moy": 0.12,
+  "extrait_rue": [
+   53.2,
+   67.8
+  ],
+  "extrait_interieur": [
+   75.2,
+   111.8
+  ]
+ },
+ "extraits": {
+  "extrait_pas_rue.wav": 3.7,
+  "extrait_dialogue_boniment.wav": 2.1,
+  "extrait_caisse_vente.wav": 1.95,
+  "extrait_cloche_porte.wav": 1.95,
+  "extrait_ambiance_rue.wav": 3.0,
+  "extrait_ambiance_interieur.wav": 3.0,
+  "extrait_transition_echoppe.wav": 8.5,
+  "extrait_retour_rue.wav": 8.0
+ },
+ "spec_ambiances": {
+  "rue": {
+   "rms_dbfs": -39.2,
+   "peak": 1726,
+   "centroide_hz": 644,
+   "dominante_hz": 9,
+   "bandes": {
+    "grave <250 Hz": 0.589,
+    "médium 250–2000 Hz": 0.347,
+    "aigu >2000 Hz": 0.064
+   }
+  },
+  "interieur": {
+   "rms_dbfs": -40.8,
+   "peak": 1400,
+   "centroide_hz": 540,
+   "dominante_hz": 39,
+   "bandes": {
+    "grave <250 Hz": 0.587,
+    "médium 250–2000 Hz": 0.369,
+    "aigu >2000 Hz": 0.044
+   }
+  }
+ }
+}

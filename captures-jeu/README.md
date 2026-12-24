@@ -2,12 +2,24 @@
 
 Captures 1280×720 rendues par le jeu Godot 4.8 (`--rendering-driver opengl3` sous Xvfb + llvmpipe), sans retouche. Dossier par passe :
 
+- `passe14/` — **passe 14** : ombres cube moins chères (atlas 512 par salle + capsule d'ombre sous chaque personnage, −25 % échoppe et grand magasin), miroirs MSAA 2×, audio réel capté et analysé au spectre, souris réelle `xdotool`, partie complète au clavier et à la souris (8 captures) — `avant/`, `apres/`, `apres_msaa0/` + crops, `partie/`, `audio/` (mix, extraits, spectres, résultats) + `README.md`.
 - `passe13/` — **passe 13** : miroirs plus nets (480×270, netteté 0,35, sans MSAA), ombres cube allégées (une lampe à ombre par salle, fausses ombres douces des lustres), verre transparent en boutique, stock de 3 à 5 articles par présentoir, meubles M3 des paliers 2–3 — `avant/` (09, 10) et `apres/` (05, 07, 08, 09, 10) + `README.md`.
 - `passe12/` — **passe 12** : papier peint de l'échoppe (UV planaires, plus d'étirement), carte normale du grand magasin, vrais miroirs temps réel (échoppe, boutique, grand magasin), ombres portées en cube sur les meubles au sol — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe11/` — **passe 11** : finitions de look (ciel raccordé à la brume, papier peint à motif de l'échoppe, grand magasin habillé — verres transparents, bois, laiton, tapis —, ombres portées, ambiance d'intérieur) et H24-14 — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe10/` — **passe 10** : noms flottants retirés, lookdev chaud — `avant/` et `apres/` (8 plans chacun) + `README.md`.
 - `passe9/` — **passe 9** : contrôle à l'œil (12 images) + `README.md`.
 - Passe 8 : 6 images à la racine (tableau en bas de page).
+
+## Passe 14 — résumé (détail : `passe14/README.md`)
+
+| Plan | Avant → Après |
+|---|---|
+| `05_echoppe` | atlas 1024, personnages v2 projetants, miroir sans MSAA → atlas 512 + capsule d'ombre sous chaque personnage, ombres des meubles conservées, miroir MSAA 2× (diff moy. 1,14/255) |
+| `07_boutique` | idem, reflet plus lissé, verre et ombres inchangés (diff moy. 3,93/255) |
+| `08_grand_magasin` | idem, ombres des colonnes, présentoirs et clientes conservées (diff moy. 1,60/255) |
+| `partie/01…08` | rue au départ, boniment LE PRÊTRE, établi « Lisser », fin « L'échoppe est à toi. », échoppe, boutique, vente au présentoir (Pinceau à cirage 9 €), grand magasin |
+
+Ombres llvmpipe (médianes, ms/image) : échoppe 1 551 → 1 169 (−25 %), grand magasin 1 059 → 795 (−25 %) ; portée réduite et `BAKE_STATIC` sans gain ; sans ombre 730 / 647. Miroirs : MSAA 2× +121 ms échoppe (362 → 483) et +268 ms grand magasin (449 → 717). Audio : `mix_p14.wav` 185,28 s capté par ALSA, 0 fenêtre où les deux ambiances se superposent (265 fenêtres), caisse / cloche ×4 / seuil ×2 / achat / boniment / dialogues / pas retrouvés par corrélation. Souris réelle : `probe_p14_souris.gd` 54 OK (bug corrigé : porte du n° 14 cliquable côté rue) ; `partie_p14.gd` 8 captures, 0 souci ; `probe_p14.gd` 39 OK ; suites 415 / 174 / 126 / 1 335 OK ; `probe_p12` 62 OK, `probe_p13` 132 OK, `probe_p11` 29 OK, `probe_p4` 15/15 — 0 `SCRIPT ERROR`.
 
 ## Passe 13 — résumé (détail : `passe13/README.md`)
 
