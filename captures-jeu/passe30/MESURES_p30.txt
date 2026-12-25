@@ -1,0 +1,66 @@
+MESURES PASSE 30 — MIRROR SHINE
+
+=== 1. VISAGES : arêtes vives avant/après (prim peau) ===
+dame_agee              zone= 6670/44268 dmax=4.0mm | peau >25° 1076→1026  >45°  442→ 425 | zone joues >25°   73→  27  >45°   14→   2
+comtesse               zone= 6955/44236 dmax=4.0mm | peau >25° 1026→1009  >45°  455→ 426 | zone joues >25°   80→  67  >45°   45→  17
+artiste                zone= 6886/44224 dmax=4.0mm | peau >25° 1103→1110  >45°  474→ 433 | zone joues >25°   78→  84  >45°   62→  21
+jeune_fille            zone= 7030/44258 dmax=4.0mm | peau >25° 1102→1110  >45°  478→ 437 | zone joues >25°   76→  82  >45°   62→  21
+client_barbu           zone= 6173/31813 dmax=4.0mm | peau >25°  998→1000  >45°  171→ 166 | zone joues >25°   27→  30  >45°   18→  17
+client_employe         zone= 5101/31813 dmax=4.0mm | peau >25°  984→ 983  >45°  163→ 163 | zone joues >25°    0→   0  >45°    0→   0
+client_jeune_elegant   zone= 4958/31813 dmax=3.8mm | peau >25°  971→ 968  >45°  164→ 161 | zone joues >25°    3→   0  >45°    3→   0
+client_militaire       zone= 5987/31813 dmax=3.8mm | peau >25°  973→ 976  >45°  162→ 160 | zone joues >25°   19→  21  >45°   11→   9
+client_ouvrier         zone= 6560/31813 dmax=4.0mm | peau >25°  994→ 989  >45°  167→ 159 | zone joues >25°   50→  45  >45°   26→  18
+client_vieux_monsieur  zone= 6067/31813 dmax=4.0mm | peau >25° 1008→1005  >45°  178→ 176 | zone joues >25°   12→  10  >45°    4→   2
+passant_artiste        zone= 5170/31813 dmax=4.0mm | peau >25°  995→ 994  >45°  166→ 166 | zone joues >25°    0→   0  >45°    0→   0
+passant_banquier       zone= 5766/31813 dmax=3.9mm | peau >25°  977→ 975  >45°  169→ 167 | zone joues >25°    7→   6  >45°    1→   0
+passant_bourgeois      zone= 6417/31813 dmax=4.0mm | peau >25° 1007→1008  >45°  168→ 165 | zone joues >25°   28→  31  >45°   18→  15
+passant_camelot        zone= 5248/31814 dmax=4.0mm | peau >25°  995→ 992  >45°  174→ 174 | zone joues >25°    3→   0  >45°    0→   0
+passant_etudiant       zone= 4933/31813 dmax=3.7mm | peau >25°  982→ 982  >45°  158→ 158 | zone joues >25°    0→   0  >45°    0→   0
+passant_notaire        zone= 5554/31813 dmax=4.0mm | peau >25°  984→ 984  >45°  168→ 166 | zone joues >25°    2→   2  >45°    0→   0
+passant_ouvrier2       zone= 6041/31813 dmax=4.0mm | peau >25°  992→ 995  >45°  165→ 165 | zone joues >25°   19→  21  >45°   12→  11
+passant_prestre        zone= 5339/31814 dmax=3.8mm | peau >25°  998→ 993  >45°  170→ 170 | zone joues >25°    3→   0  >45°    0→   0
+VISAGES30_BUILD ok
+
+=== 1bis. VISAGES : vérification 5 poses (0 triangle retourné, 0 sommet sous le sol) ===
+dame_agee              OK  | verts déplacés  1355 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+comtesse               OK  | verts déplacés  1528 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+artiste                OK  | verts déplacés  1257 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+jeune_fille            OK  | verts déplacés  1233 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+client_barbu           OK  | verts déplacés  5122 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+client_employe         OK  | verts déplacés  4080 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+client_jeune_elegant   OK  | verts déplacés  3997 dmax 3.8mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+client_militaire       OK  | verts déplacés  4889 dmax 3.8mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+client_ouvrier         OK  | verts déplacés  5431 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+client_vieux_monsieur  OK  | verts déplacés  4757 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+passant_artiste        OK  | verts déplacés  4084 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+passant_banquier       OK  | verts déplacés  4705 dmax 3.9mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+passant_bourgeois      OK  | verts déplacés  5209 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+passant_camelot        OK  | verts déplacés  4209 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+passant_etudiant       OK  | verts déplacés  3954 dmax 3.7mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+passant_notaire        OK  | verts déplacés  4399 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+passant_ouvrier2       OK  | verts déplacés  4859 dmax 4.0mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+passant_prestre        OK  | verts déplacés  4313 dmax 3.8mm | autres prims modifiés 0 | nouveaux retournés 0, nouveaux sous-sol 0
+VISAGES30_VERIF bad=0
+
+=== 2. PANNEAU : contraste WCAG sur captures ===
+Contraste WCAG de l'en-tête du panneau (captures 1280x720, profil Moyen, 12 h 30, ciel llvmpipe)
+2 m avant : texte Y= 19  fond Y=103  contraste 3.30:1
+2 m apres : texte Y=144  fond Y=  2  contraste 6.85:1
+8 m avant : texte Y=nan  fond Y=139  contraste nan:1
+8 m apres : texte Y=203  fond Y= 28  contraste 10.50:1
+Hauteur de capitale : 5,6 cm avant -> 11,3 cm apres (x2,02) ; largeur du mot 0,61 m -> 0,99 m (x1,62)
+A 8 m en 1280x720 : en-tete ~64 px de large x 5 a 6 px de haut (avant ~3 px) ; en 1920x1080 : ~8 px ; en 3840x2160 : ~16 px
+
+=== 3. MIROIRS : FPS llvmpipe (banc alterné, médiane de 3, 5 images) ===
+P30B MiroirEchoppe | base (480, 270) net 0.35 : 1.14 i/s (mesures 0.90/1.14/1.14) | proche (720, 405) net 0.80 (joueur à 0,9 m) : 0.62 i/s (mesures 0.51/0.62/1.02) | écart +84.0 % (base 1.14 → 0.62 i/s)
+P30B MiroirBoutique | base (480, 270) net 0.35 : 1.38 i/s (mesures 1.16/1.38/1.95) | proche (720, 405) net 0.80 (joueur à 0,9 m) : 1.41 i/s (mesures 1.19/1.41/1.42) | écart -2.5 % (base 1.38 → 1.41 i/s)
+P30B MiroirGrandMagasin | base (480, 270) net 0.35 : 1.35 i/s (mesures 1.26/1.35/1.63) | proche (720, 405) net 0.80 (joueur à 0,9 m) : 0.90 i/s (mesures 0.85/0.90/0.99) | écart +49.8 % (base 1.35 → 0.90 i/s)
+P30B FIN
+
+=== 3bis. MIROIRS : résolutions mesurées ===
+MiroirEchoppe | avant: res (480, 270) net 0.35 proche=false | proche: res (720, 405) net 0.80 proche=true | retour loin: res (480, 270) net 0.35 proche=false
+MiroirEchoppe | llvmpipe cam à 0,95 m du miroir | base 0.75 i/s puis 1.08 i/s (7 images chacune) | mode proche (joueur 0,9 m) 0.70 i/s (7 images) | coût +6.7 % (base retenue 0.75 i/s)
+MiroirBoutique | avant: res (480, 270) net 0.35 proche=false | proche: res (720, 405) net 0.80 proche=true | retour loin: res (480, 270) net 0.35 proche=false
+MiroirBoutique | llvmpipe cam à 0,95 m du miroir | base 1.94 i/s puis 2.30 i/s (7 images chacune) | mode proche (joueur 0,9 m) 1.75 i/s (7 images) | coût +10.6 % (base retenue 1.94 i/s)
+MiroirGrandMagasin | avant: res (480, 270) net 0.35 proche=false | proche: res (720, 405) net 0.80 proche=true | retour loin: res (480, 270) net 0.35 proche=false
+MiroirGrandMagasin | llvmpipe cam à 0,95 m du miroir | base 1.76 i/s puis 1.74 i/s (7 images chacune) | mode proche (joueur 0,9 m) 0.87 i/s (7 images) | coût +102.2 % (base retenue 1.76 i/s)

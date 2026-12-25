@@ -1,0 +1,6 @@
+MiroirEchoppe | avant: res (480, 270) net 0.35 proche=false | proche: res (720, 405) net 0.80 proche=true | retour loin: res (480, 270) net 0.35 proche=false
+MiroirEchoppe | llvmpipe cam à 0,95 m du miroir | base 0.75 i/s puis 1.08 i/s (7 images chacune) | mode proche (joueur 0,9 m) 0.70 i/s (7 images) | coût +6.7 % (base retenue 0.75 i/s)
+MiroirBoutique | avant: res (480, 270) net 0.35 proche=false | proche: res (720, 405) net 0.80 proche=true | retour loin: res (480, 270) net 0.35 proche=false
+MiroirBoutique | llvmpipe cam à 0,95 m du miroir | base 1.94 i/s puis 2.30 i/s (7 images chacune) | mode proche (joueur 0,9 m) 1.75 i/s (7 images) | coût +10.6 % (base retenue 1.94 i/s)
+MiroirGrandMagasin | avant: res (480, 270) net 0.35 proche=false | proche: res (720, 405) net 0.80 proche=true | retour loin: res (480, 270) net 0.35 proche=false
+MiroirGrandMagasin | llvmpipe cam à 0,95 m du miroir | base 1.76 i/s puis 1.74 i/s (7 images chacune) | mode proche (joueur 0,9 m) 0.87 i/s (7 images) | coût +102.2 % (base retenue 1.76 i/s)
