@@ -1,0 +1,32 @@
+name: v080 release
+on:
+  push:
+    branches: [freebuff/v080-release]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Televerser l'asset v0.8.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/parts && cd /tmp/parts
+          for u in https://tmpfiles.org/w6A5qHbbIM7G/p80_0.bin https://tmpfiles.org/wSAtqiblI8hi/p80_1.bin https://tmpfiles.org/wbAZq1btFSWZ/p80_2.bin https://tmpfiles.org/wCAsq0bUFjrG/p80_3.bin https://tmpfiles.org/w5A3q1b9OsjY/p80_4.bin https://tmpfiles.org/wUAhqJbFOqN6/p80_5.bin https://tmpfiles.org/wRAlqIbPDxuW/p80_6.bin https://tmpfiles.org/w4ARq8b5DLOG/p80_7.bin https://tmpfiles.org/wwA4q1bkS2lF/p80_8.bin; do
+            name="${u##*/}"
+            page=$(curl -fsSL "$u")
+            link=$(printf '%s' "$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+' | head -1)
+            test -n "$link"
+            curl -fsSL -o "$name" "$link"
+          done
+          ls -l
+          cat p80_0.bin p80_1.bin p80_2.bin p80_3.bin p80_4.bin p80_5.bin p80_6.bin p80_7.bin p80_8.bin > /tmp/MIRROR-SHINE-v0.8.0-windows-x64.zip
+          echo "81d343d1d59fc9973d4224e9423cf6317f7fe047840176f966fddb878b4d4594  /tmp/MIRROR-SHINE-v0.8.0-windows-x64.zip" | sha256sum -c -
+          gh release upload jeu-v0.8.0 /tmp/MIRROR-SHINE-v0.8.0-windows-x64.zip --clobber --repo supernova38hypernova-del/mirror-shine-images
+          gh release view jeu-v0.8.0 --repo supernova38hypernova-del/mirror-shine-images
