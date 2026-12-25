@@ -1,0 +1,27 @@
+Passe 29 — mesures (llvmpipe + Xvfb :98 ; work/p29/verif_build.py, doigts_build.py, panneau_caisse.py)
+
+1) Robes — 9 clientes, champ « out » (crêtes bombées dr = +A·cr, ourlet creux dy = +B·(1-cr), N=6, Y 0,70→0,30)
+clientes         A(m)   B(m)  | rayons ourlet | ymin assis | étirés assis | hors assis | creux assis (z centre - flancs)
+artiste          0,057  0,030 | 0,310         | 0,017      | 778          | 0          | +0,065 +0,092 +0,122 +0,090
+jeune_fille      0,048  0,025 | 0,245         | 0,037      | 566          | 0          | +0,065 +0,087 +0,094 +0,106
+comtesse         0,060  0,032 | 0,337         | 0,016      | 1622         | 0          | +0,055 +0,062 +0,059 +0,081
+mme_berthe       0,044  0,026 | 0,247         | 0,039      | 1862         | 0          | +0,071 +0,071 +0,081 +0,098
+boulangere       0,044  0,026 | 0,242         | 0,035      | 1563         | 0          | +0,066 +0,059 +0,076 +0,090
+bourgeoise       0,044  0,026 | 0,261         | 0,038      | 1080         | 0          | +0,056 +0,061 +0,072 +0,074
+cliente_elegante 0,053  0,032 | 0,296         | 0,034      | 479          | 0          | +0,078 +0,096 +0,116 +0,128
+dame_agee        0,044  0,026 | 0,250         | 0,036      | 1053         | 0          | +0,088 ... +0,068 (percentiles bruités)
+dame_pressee     0,039  0,023 | 0,224         | 0,039      | 1783         | 0          | +0,063 +0,080 +0,120 ... (percentiles bruités)
+  (z_max de la robe principale ; 0 sommet sous le sol (y<0,012) sur les 5 poses, 0 triangle étiré (>x5) hors assis.)
+
+2) Mains — 14 personnages masculins V2, même maillage (11 785 sommets / main, 100 % Hand.L / Hand.R)
+  Δx max 13,7 mm sur les pulpes ; Δz max 6,0 mm ; 0 triangle retourné ; 0 os / poids / clip modifié.
+  pulpe annulaire (y<0,702, z 0,036–0,068) : |x| moyen 0,2880 -> 0,2765  (-11,5 mm de recul)
+  écart index/majeur (y 0,712–0,722) : centroïdes z 0,0305 -> 0,0336  (+3,1 mm)
+  amplitude max de la déformation d'aire : x0,76..x3,73 sur triangles < 0,6 mm² au bord index/majeur.
+
+3) Panneau CAISSE (ensemble_grand_magasin.glb, nœud caisse_centrale_13, mesh 0) — translation (+0,28, 0, -0,22) m
+  lettres + liseré or (prim 3) : 7 comp., 7 903 sommets | x 0,229..0,731 z -0,139..-0,052 -> x 0,509..1,011 z -0,359..-0,272
+  panneau noir (prim 6)        : 1 comp.,   96 sommets | x 0,244..0,716 z -0,122..-0,048 -> x 0,524..0,996 z -0,342..-0,268
+  pieds laiton (prim 2)        : 2 comp.,  160 sommets | x 0,309..0,651 z -0,117..-0,093 -> x 0,589..0,931 z -0,337..-0,313
+  Projection à l'entrée du GM (caméra de jeu 1280x720) : [456..562, 198..263] -> [544..662, 192..265] (~+90 px à droite).
+  HUD gauche : panneau OBJECTIF x 28..385, bannière haute y 18..72 -> panneau dégagé (aucun recouvrement).
