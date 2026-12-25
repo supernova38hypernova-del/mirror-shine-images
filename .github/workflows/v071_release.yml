@@ -1,0 +1,32 @@
+name: v071 release
+on:
+  push:
+    branches: [freebuff/v071-release]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Televerser l'asset v0.7.1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/parts && cd /tmp/parts
+          for u in https://tmpfiles.org/wWAtqn7w0uy8/part_0.bin https://tmpfiles.org/wbAfqS767GfP/part_1.bin https://tmpfiles.org/woAnq87Q7BJg/part_2.bin https://tmpfiles.org/wYAHqr7D7gS4/part_3.bin https://tmpfiles.org/wFAgqH7C7E8m/part_4.bin https://tmpfiles.org/wEAEqq7py1MA/part_5.bin https://tmpfiles.org/whAKql7dy2XA/part_6.bin https://tmpfiles.org/w0Abqv78y7zT/part_7.bin https://tmpfiles.org/wmA4qw7nyUm8/part_8.bin; do
+            name="${u##*/}"
+            page=$(curl -fsSL "$u")
+            link=$(printf '%s' "$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+' | head -1)
+            test -n "$link"
+            curl -fsSL -o "$name" "$link"
+          done
+          ls -l
+          cat part_0.bin part_1.bin part_2.bin part_3.bin part_4.bin part_5.bin part_6.bin part_7.bin part_8.bin > /tmp/MIRROR-SHINE-v0.7.1-windows-x64.zip
+          echo "fbbe3c335280a3ed614700b836af99d2c5282317fd2a55ee9268535bc803b404  /tmp/MIRROR-SHINE-v0.7.1-windows-x64.zip" | sha256sum -c -
+          gh release upload jeu-v0.7.1 /tmp/MIRROR-SHINE-v0.7.1-windows-x64.zip --clobber --repo supernova38hypernova-del/mirror-shine-images
+          gh release view jeu-v0.7.1 --repo supernova38hypernova-del/mirror-shine-images
